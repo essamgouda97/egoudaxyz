@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0a07">
+<meta name="robots" content="noindex">
+<title>Essam Gouda, journey prototype</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/handjet-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/vendor/three/three.module.min.js">
+<style>
+@font-face { font-family: "Handjet"; src: url("/fonts/handjet-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Handjet"; src: url("/fonts/handjet-arabic.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Geologica"; src: url("/fonts/geologica-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: dark; --fox: #a6ffcb; --birch: #e9e4d8; --lichen: #8fa58a; --chant: #f2a03d; }
+html { background: #0d0a07; }
+body { margin: 0; color: var(--birch); font-family: "Geologica", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+canvas#world { position: fixed; inset: 0; width: 100vw; height: 100lvh; display: block; }
+.track { position: relative; height: 620vh; pointer-events: none; }
+.stop[data-stop="0"] { max-width: min(60rem, 90vw); }
+.stop { position: fixed; left: clamp(1.25rem, 5vw, 5rem); bottom: clamp(5rem, 14vh, 9rem); max-width: min(30rem, 86vw); opacity: 0; pointer-events: none; will-change: opacity, transform; }
+.stop.on { pointer-events: auto; }
+.stop h1, .stop h2 { margin: 0; font-family: "Handjet", sans-serif; font-weight: 500; line-height: 0.95; }
+.stop h1 { font-size: clamp(4rem, 2rem + 9vw, 9rem); font-weight: 600; }
+.stop h2 { font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem); }
+.stop p { margin: 0.8rem 0 0; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem); line-height: 1.5; text-shadow: 0 0 1.2rem #0d0a07, 0 0 0.4rem #0d0a07; }
+.stop .ar { display: block; text-align: left; font-size: 0.4em; color: var(--lichen); letter-spacing: 0; margin-top: 0.2em; font-weight: 400; }
+.stop small { display: block; margin-top: 0.8rem; color: var(--lichen); font-size: 0.9rem; }
+.stop a { color: var(--fox); }
+.mail { display: inline-block; margin-top: 1rem; font-family: "Handjet", sans-serif; font-size: clamp(1.8rem, 1.2rem + 2.5vw, 3rem); text-decoration: none; }
+.top { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 1.1rem clamp(1.25rem, 5vw, 5rem); font-size: 0.95rem; z-index: 2; }
+.top a { color: var(--lichen); text-decoration: none; }
+.top a:hover { color: var(--fox); }
+.progress { position: fixed; right: clamp(1rem, 3vw, 2.5rem); top: 50%; translate: 0 -50%; display: grid; gap: 0.7rem; z-index: 2; }
+.progress i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3a3127; transition: background-color 0.6s, box-shadow 0.6s; }
+.progress i.on { background: var(--fox); box-shadow: 0 0 0.6rem var(--fox); }
+.hint { position: fixed; bottom: 1.4rem; left: 0; right: 0; text-align: center; color: var(--lichen); font-size: 0.85rem; transition: opacity 0.8s; }
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="top"><span style="font-family:Handjet;font-size:1.3rem">egouda</span><span><a href="/resume/">Resume</a></span></div>
+<nav class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></nav>
+
+<section class="stop" data-stop="0"><h1>Essam Gouda<span class="ar" lang="ar" dir="rtl">عصام جودة</span></h1><p>ML engineer. Everything I build grows out of one machine in my house. Scroll down into it.</p></section>
+<section class="stop" data-stop="1"><h2>Estimation Arena</h2><p>Bots play the card game Estimation every night. Mine taught itself by self-play, and it's ranked first.</p><small>Live. <a href="https://essamgouda97.github.io/estimation-arena/">Watch the ladder</a></small></section>
+<section class="stop" data-stop="2"><h2>Microduck</h2><p>A small walking robot. Rust owns the motors; learned policies choose where it goes.</p><small>Building with Rust and PPO in MuJoCo</small></section>
+<section class="stop" data-stop="3"><h2>The machine</h2><p>Forty self-hosted apps on one server, the root of everything above. This page is served from it.</p><small>Live on Docker and a Cloudflare Tunnel</small></section>
+<section class="stop" data-stop="4"><h2>Let's grow something</h2><p>AI consulting, prototypes and production-ready apps through Bokra Labs.</p><a class="mail" href="mailto:egouda@bokralabs.com">egouda@bokralabs.com</a></section>
+
+<p class="hint" id="hint">Scroll to descend</p>
+<div class="track" aria-hidden="true"></div>
+<script type="module" src="/lab/journey.js"></script>
+</body>
+</html>
