@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#15100b">
 <title>Essam Gouda: I grow whole systems out of one machine</title>
-<meta name="description" content="Essam Gouda is an ML engineer who builds complete systems, from hardware to interface: agents, models, self-hosted infrastructure and the products on top. AI consulting, prototypes and production-ready apps.">
+<meta name="description" content="Essam Gouda is an ML engineer who builds complete systems, from hardware to interface: agents, models, self-hosted infrastructure and the products on top.">
 <link rel="canonical" href="https://egouda.xyz/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/handjet-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -109,12 +109,6 @@ p { margin: 0; text-wrap: pretty; }
 .roots span { font-family: var(--display); font-size: 1.3rem; color: var(--chanterelle); line-height: 1.2; }
 .work h2 { font-size: clamp(2.6rem, 1.4rem + 5vw, 5.5rem); max-width: 14ch; }
 .work > p { margin-top: 1rem; color: var(--lichen); max-width: 34rem; }
-.offers { list-style: none; padding: 0; margin: 2.5rem 0 0; border-top: 1px solid var(--rule); }
-.offers a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; transition: padding 0.5s cubic-bezier(.2,.7,.2,1), color 0.4s; }
-.offers a:hover { padding-inline-start: 1rem; }
-.offers strong { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem); line-height: 1; }
-.offers small { grid-column: 1; font-size: 1rem; color: var(--lichen); }
-.offers em { grid-row: 1 / span 2; grid-column: 2; font-style: normal; color: var(--foxfire); font-weight: 500; }
 .mail { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; margin-top: 2.5rem; }
 .mail a.addr { font-family: var(--display); font-size: clamp(1.8rem, 1.1rem + 3vw, 3.4rem); color: var(--foxfire); text-decoration: none; overflow-wrap: anywhere; }
 .mail button { font: inherit; color: var(--birch); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0.5rem 1rem; min-block-size: 2.75rem; min-inline-size: 9.5em; text-align: center; cursor: pointer; transition: color 0.3s, border-color 0.3s; }  /* fixed width: the label changes, the button doesn't move */
@@ -141,12 +135,12 @@ footer { padding: 2rem var(--gutter) 3rem; color: var(--lichen); font-size: 0.9r
   <canvas id="grow" aria-hidden="true"></canvas>
   <div class="top">
     <a class="mark" href="/">egouda</a>
-    <nav aria-label="Sections"><a href="#work">Work</a><a href="#who">About</a><a class="keep" href="/resume/">Resume</a><a class="keep" href="#hire">Hire me</a></nav>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#who">About</a><a class="keep" href="/resume/">Resume</a><a class="keep" href="#hire">Contact</a></nav>
   </div>
   <div class="name">
     <h1>Essam Gouda<span class="ar" lang="ar" dir="rtl">عصام جودة</span></h1>
     <p>ML engineer. I grow whole systems, from the hardware to the screen you use, out of one machine.</p>
-    <div class="acts"><a class="btn" href="#hire">Work with me</a><a class="btn quiet" href="/resume/">Resume</a></div>
+    <div class="acts"><a class="btn" href="#hire">Say hi</a><a class="btn quiet" href="/resume/">Resume</a></div>
   </div>
   <p class="hint">Scroll to follow the growth</p>
 </header>
@@ -269,13 +263,8 @@ footer { padding: 2rem var(--gutter) 3rem; color: var(--lichen); font-size: 0.9r
   </section>
 
   <section class="band work" id="hire" aria-labelledby="hire-title">
-    <h2 id="hire-title">Let's grow something</h2>
-    <p>Through Bokra Labs, I help teams turn AI ideas into things that run. Pick what you need and it opens an email.</p>
-    <ul class="offers">
-      <li><a href="mailto:egouda@bokralabs.com?subject=AI%20consulting&amp;body=Hi%20Essam%2C%0A%0AWhat%20we%20do%3A%0AWhere%20we%20think%20AI%20could%20help%3A%0ATimeline%3A%0A"><strong>AI consulting</strong><small>Where AI actually pays off in your work, and what not to build.</small><em>Email</em></a></li>
-      <li><a href="mailto:egouda@bokralabs.com?subject=Prototype&amp;body=Hi%20Essam%2C%0A%0AThe%20idea%3A%0AWho%20will%20use%20it%3A%0AWhen%20we%20need%20it%3A%0A"><strong>Prototypes</strong><small>A working prototype in days, not a slide deck.</small><em>Email</em></a></li>
-      <li><a href="mailto:egouda@bokralabs.com?subject=Production%20app&amp;body=Hi%20Essam%2C%0A%0AWhat%20we%20want%20to%20ship%3A%0AWhat%20exists%20today%3A%0ATimeline%3A%0A"><strong>Production-ready apps</strong><small>Agents and ML systems that run, get monitored and stay maintainable.</small><em>Email</em></a></li>
-    </ul>
+    <h2 id="hire-title">Want to chat tech?</h2>
+    <p>Ideas, agents, robots, self-hosting, anything. My inbox is open.</p>
     <div class="mail"><a class="addr" href="mailto:egouda@bokralabs.com">egouda@bokralabs.com</a><button type="button" id="copy">Copy address</button><span id="copied" role="status" class="sr"></span></div>
   </section>
 </main>

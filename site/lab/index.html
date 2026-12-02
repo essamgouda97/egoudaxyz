@@ -36,6 +36,8 @@ canvas#world { position: fixed; inset: 0; width: 100vw; height: 100lvh; display:
 .progress { position: fixed; right: clamp(1rem, 3vw, 2.5rem); top: 50%; translate: 0 -50%; display: grid; gap: 0.7rem; z-index: 2; }
 .progress i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3a3127; transition: background-color 0.6s, box-shadow 0.6s; }
 .progress i.on { background: var(--fox); box-shadow: 0 0 0.6rem var(--fox); }
+.nogl canvas#world, .nogl .track, .nogl .progress, .nogl .hint { display: none; }
+.nogl .stop { position: static; opacity: 1; margin: 4rem clamp(1.25rem, 5vw, 5rem); }
 .hint { position: fixed; bottom: 1.4rem; left: 0; right: 0; text-align: center; color: var(--lichen); font-size: 0.85rem; transition: opacity 0.8s; }
 </style>
 </head>
@@ -48,7 +50,7 @@ canvas#world { position: fixed; inset: 0; width: 100vw; height: 100lvh; display:
 <section class="stop" data-stop="1"><h2>Estimation Arena</h2><p>Bots play the card game Estimation every night. Mine taught itself by self-play, and it's ranked first.</p><small>Live. <a href="https://essamgouda97.github.io/estimation-arena/">Watch the ladder</a></small></section>
 <section class="stop" data-stop="2"><h2>Microduck</h2><p>A small walking robot. Rust owns the motors; learned policies choose where it goes.</p><small>Building with Rust and PPO in MuJoCo</small></section>
 <section class="stop" data-stop="3"><h2>The machine</h2><p>Forty self-hosted apps on one server, the root of everything above. This page is served from it.</p><small>Live on Docker and a Cloudflare Tunnel</small></section>
-<section class="stop" data-stop="4"><h2>Let's grow something</h2><p>AI consulting, prototypes and production-ready apps through Bokra Labs.</p><a class="mail" href="mailto:egouda@bokralabs.com">egouda@bokralabs.com</a></section>
+<section class="stop" data-stop="4"><h2>Want to chat tech?</h2><p>Ideas, agents, robots, self-hosting, anything. My inbox is open.</p><a class="mail" href="mailto:egouda@bokralabs.com">egouda@bokralabs.com</a></section>
 
 <p class="hint" id="hint">Scroll to descend</p>
 <div class="track" aria-hidden="true"></div>
