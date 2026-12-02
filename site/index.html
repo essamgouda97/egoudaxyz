@@ -44,8 +44,8 @@ canvas#world { position: fixed; inset: 0; width: 100vw; height: 100lvh; display:
 .top { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 1.1rem clamp(1.25rem, 5vw, 5rem); font-size: 0.95rem; z-index: 2; }
 .top a { color: var(--lichen); text-decoration: none; }
 .top a:hover { color: var(--fox); }
-.progress { position: fixed; right: clamp(1rem, 3vw, 2.5rem); top: 50%; translate: 0 -50%; display: grid; gap: 0.7rem; z-index: 2; }
-.progress i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3a3127; transition: background-color 0.6s, box-shadow 0.6s; }
+.progress { position: fixed; right: clamp(0.9rem, 3vw, 2.5rem); top: 50%; translate: 0 -50%; display: grid; gap: 0.6rem; z-index: 2; }
+.progress i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3a3127; cursor: pointer; transition: background-color 0.6s, box-shadow 0.6s; }
 .progress i.on { background: var(--fox); box-shadow: 0 0 0.6rem var(--fox); }
 .nogl canvas#world, .nogl .track, .nogl .progress, .nogl .hint { display: none; }
 .nogl .stop { position: static; opacity: 1; margin: 4rem clamp(1.25rem, 5vw, 5rem); }
@@ -55,16 +55,22 @@ canvas#world { position: fixed; inset: 0; width: 100vw; height: 100lvh; display:
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
 <div class="top"><span style="font-family:Handjet;font-size:1.3rem">egouda</span><span><a href="/resume/">Resume</a>&nbsp;&nbsp;&nbsp;<a href="mailto:egouda@bokralabs.com">Contact</a></span></div>
-<nav class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></nav>
+<nav class="progress" aria-label="Stops"><i role="button" tabindex="0" aria-label="Stop 1"></i><i role="button" tabindex="0" aria-label="Stop 2"></i><i role="button" tabindex="0" aria-label="Stop 3"></i><i role="button" tabindex="0" aria-label="Stop 4"></i><i role="button" tabindex="0" aria-label="Stop 5"></i><i role="button" tabindex="0" aria-label="Stop 6"></i><i role="button" tabindex="0" aria-label="Stop 7"></i><i role="button" tabindex="0" aria-label="Stop 8"></i><i role="button" tabindex="0" aria-label="Stop 9"></i><i role="button" tabindex="0" aria-label="Stop 10"></i><i role="button" tabindex="0" aria-label="Stop 11"></i></nav>
 
 <section class="stop" data-stop="0"><h1>Essam Gouda<span class="ar" lang="ar" dir="rtl">عصام جودة</span></h1><p>ML engineer. Everything I build grows out of one machine in my house. Scroll down into it.</p></section>
 <section class="stop" data-stop="1"><h2>Estimation Arena</h2><p>Bots play the card game Estimation every night. Mine taught itself by self-play, and it's ranked first.</p><small>Live. <a href="https://essamgouda97.github.io/estimation-arena/">Watch the ladder</a></small></section>
-<section class="stop" data-stop="2"><h2>Microduck</h2><p>A small walking robot. Rust owns the motors; learned policies choose where it goes.</p><small>Building with Rust and PPO in MuJoCo</small></section>
-<section class="stop" data-stop="3"><h2>The machine</h2><p>Forty self-hosted apps on one server, the root of everything above. This page is served from it.</p><small>Live on Docker and a Cloudflare Tunnel</small></section>
-<section class="stop" data-stop="4"><h2>Want to chat tech?</h2><p>Ideas, agents, robots, self-hosting, anything. My inbox is open.</p><a class="mail" href="mailto:egouda@bokralabs.com">egouda@bokralabs.com</a></section>
+<section class="stop" data-stop="2"><h2>Home Twin</h2><p>A true-scale 3D twin of my home. It switches the lamps and finds my devices room by room over Bluetooth.</p><small>Live and private, on three.js and Home Assistant</small></section>
+<section class="stop" data-stop="3"><h2>ggCAD</h2><p>Describe a part and it builds real CAD, checks it against the printer, and reads my Bluetooth caliper.</p><small>Building with CadQuery, agents and Web Bluetooth</small></section>
+<section class="stop" data-stop="4"><h2>Microduck</h2><p>A small walking robot. Rust owns the motors; learned policies choose where it goes.</p><small>Building with Rust and PPO in MuJoCo. Robot model by Pollen Robotics, CC BY-NC-SA</small></section>
+<section class="stop" data-stop="5"><h2>Inside a Model</h2><p>Interactive lessons on what a small language model does inside, running on my own GPU.</p><small>Research in PyTorch and interpretability</small></section>
+<section class="stop" data-stop="6"><h2>GG Research</h2><p>Agents scout Kaggle problems and run experiments in isolation. Weak ideas fade, strong ones breed.</p><small>Research with agents and evolutionary search</small></section>
+<section class="stop" data-stop="7"><h2>Mizan</h2><p>Egypt's budget, debt and parliament in one place, every figure cited, refreshed by agents.</p><small>Rebuilding</small></section>
+<section class="stop" data-stop="8"><h2>Recharj</h2><p>Power-bank rental stations around Calgary. I built and run the public site.</p><small>Live. <a href="https://recharj.ca/">Visit recharj.ca</a></small></section>
+<section class="stop" data-stop="9"><h2>The machine</h2><p>Forty self-hosted apps on one server, the root of everything above. This page is served from it.</p><small>Live on Docker and a Cloudflare Tunnel</small></section>
+<section class="stop" data-stop="10"><h2>Want to chat tech?</h2><p>Ideas, agents, robots, self-hosting, anything. My inbox is open.</p><a class="mail" href="mailto:egouda@bokralabs.com">egouda@bokralabs.com</a></section>
 
 <p class="hint" id="hint">Scroll to descend</p>
-<div class="track" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div></div>
-<script type="module" src="/journey.js?v=5"></script>
+<div class="track" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<script type="module" src="/journey.js?v=11"></script>
 </body>
 </html>

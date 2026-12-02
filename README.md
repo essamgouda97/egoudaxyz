@@ -33,3 +33,6 @@ deploy and verify commands. Merge to `main`, then deploy that exact commit.
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --print-to-pdf=site/resume/Essam-Gouda-Resume.pdf http://127.0.0.1:8765/resume/`
   and check it is still one page.
 - Contact: egouda@bokralabs.com (Bokra Labs).
+- `site/models/microduck.bin` is the real Microduck robot (Pollen Robotics, CC BY-NC-SA,
+  credited on the page), merged and simplified by `tools/export_microduck.py` on the home
+  server with the microduck lab's MuJoCo venv (see the script's docstring).
