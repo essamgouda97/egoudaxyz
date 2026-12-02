@@ -13,7 +13,9 @@ const smooth = (u) => u * u * u * (u * (u * 6 - 15) + 10); // smootherstep: rest
 
 /* ---------- renderer, scene, bloom ---------- */
 const canvas = document.getElementById('world');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+catch (error) { document.documentElement.classList.add('nogl'); throw error; } // no WebGL: the text shows as a plain page
 renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene();
@@ -51,6 +53,8 @@ function mycelium() {
   const tunnel = camPath.getSpacedPoints(80);
   for (let i = food.length - 1; i >= 0; i--) if (tunnel.some((c) => c.distanceToSquared(food[i]) < 15 * 15)) food.splice(i, 1);
   for (let i = food.length - 1; i >= 0; i--) { const f = food[i]; if (f.distanceToSquared(new THREE.Vector3(32, -10, 10)) < 7 * 7 || f.distanceToSquared(new THREE.Vector3(-16, -32, 4)) < 6 * 6) food.splice(i, 1); }
+  // A guaranteed trunk straight up from the server, so growth always has somewhere to start.
+  for (let y = -50; y < 16; y += 2.2) food.push(new THREE.Vector3(Math.sin(y * 0.11) * 3 + (R() - 0.5), y, Math.cos(y * 0.09) * 2 + (R() - 0.5)));
   const nodes = [{ p: new THREE.Vector3(0, -52, 0), parent: -1, depth: 0 }];
   const CELL = 10, grid = new Map(), keyOf = (v) => `${Math.floor(v.x / CELL)},${Math.floor(v.y / CELL)},${Math.floor(v.z / CELL)}`;
   const add = (n) => { nodes.push(n); const k = keyOf(n.p); (grid.get(k) || grid.set(k, []).get(k)).push(nodes.length - 1); };
@@ -100,8 +104,9 @@ const pulseGeo = new THREE.BufferGeometry();
 pulseGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(PULSES * 3), 3));
 const pulseDot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,220,170,1)'); g.addColorStop(0.3, 'rgba(242,160,61,0.6)'); g.addColorStop(1, 'rgba(242,160,61,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 scene.add(new THREE.Points(pulseGeo, new THREE.PointsMaterial({ size: 2.4, map: pulseDot, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: glow(CHANT, 2) })));
-const pathTo = (i) => { const p = []; while (i >= 0) { p.push(i); i = net.nodes[i].parent; } return p.reverse(); };
-const pulses = Array.from({ length: PULSES }, () => ({ path: pathTo(1 + Math.floor(Math.random() * net.segments)), k: Math.random() * 40, speed: 9 + Math.random() * 6 }));
+const pathTo = (i) => { const p = []; while (i >= 0 && net.nodes[i]) { p.push(i); i = net.nodes[i].parent; } return p.reverse(); };
+const randomTip = (limit) => 1 + Math.floor(Math.random() * Math.max(1, Math.min(limit, net.segments)));
+const pulses = net.segments > 0 ? Array.from({ length: PULSES }, () => ({ path: [0], k: 0, speed: 9 + Math.random() * 6 })) : [];
 
 /* ---------- objects: dark solids with glowing edges ---------- */
 function specimen(geometry, edgeColour, opts = {}) {
@@ -149,6 +154,10 @@ const segCount = STOPS.length - 1, eased = (p) => { const s = Math.min(segCount 
 const camPos = new THREE.Vector3(), lookAt = new THREE.Vector3();
 
 function frame(now) {
+  try { draw(now); } catch (error) { console.error(error); } // never let one bad frame blank the page
+  requestAnimationFrame(frame);
+}
+function draw(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = now / 1000;
   shown += (target - shown) * (still ? 1 : 1 - Math.exp(-dt * 3.2)); // inertia: always glides, never jumps
   const u = eased(shown);
@@ -160,7 +169,9 @@ function frame(now) {
   if (grownSegments < net.segments) { grownSegments = Math.min(net.segments, grownSegments + net.segments * dt / 7); net.lines.geometry.setDrawRange(0, Math.floor(grownSegments) * 2); }
   const pp = pulseGeo.attributes.position;
   pulses.forEach((p, i) => {
-    p.k += dt * p.speed; if (p.k >= p.path.length - 1 || net.nodes[p.path[Math.floor(p.k)]] === undefined) { p.path = pathTo(1 + Math.floor(Math.random() * Math.min(grownSegments, net.segments))); p.k = 0; }
+    p.k += dt * p.speed;
+    if (p.k >= p.path.length - 1) { p.path = pathTo(randomTip(grownSegments)); p.k = 0; }
+    if (p.path.length < 2) { pp.setXYZ(i, 0, -52, 0); return; }
     const a = net.nodes[p.path[Math.floor(p.k)]].p, b = net.nodes[p.path[Math.min(p.path.length - 1, Math.floor(p.k) + 1)]].p, f = p.k % 1;
     pp.setXYZ(i, a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f);
   });
@@ -178,6 +189,5 @@ function frame(now) {
   hint.style.opacity = shown < 0.02 ? 1 : 0;
 
   composer.render();
-  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
