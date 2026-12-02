@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#15100b">
+<title>Essam Gouda, resume</title>
+<meta name="description" content="Resume of Essam Gouda, Senior ML Engineer: multi-agent systems, 3D retrieval, model serving and self-hosted infrastructure.">
+<link rel="canonical" href="https://egouda.xyz/resume/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Handjet"; src: url("/fonts/handjet-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geologica"; src: url("/fonts/geologica-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --humus: #15100b; --ink: #1d1712; --muted: #5d564d; --copper: #9a5428; --rule: #e2ddd3; --sheet: #fbfaf7; --fox: #a6ffcb; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--humus); color: var(--ink); font-family: "Geologica", system-ui, sans-serif; font-variation-settings: "SHRP" 30; line-height: 1.45; }
+a { color: inherit; text-underline-offset: 0.18em; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; max-width: 52rem; margin: 0 auto; padding: 1.25rem 1.25rem 1rem; color: #e9e4d8; }
+.bar a.back { color: #8fa58a; text-decoration: none; }
+.bar a.back:hover { color: var(--fox); }
+.bar .do { display: flex; gap: 0.6rem; }
+.btn { display: inline-flex; align-items: center; min-block-size: 2.6rem; padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--fox); color: var(--fox); text-decoration: none; font: inherit; font-weight: 500; background: none; cursor: pointer; }
+.btn:hover { background: var(--fox); color: var(--humus); }
+.btn.quiet { border-color: #3a2f24; color: #e9e4d8; }
+.sheet { max-width: 52rem; margin: 0 auto 3rem; background: var(--sheet); border-radius: 0.75rem; padding: clamp(1.5rem, 1rem + 3vw, 3rem); font-size: 0.95rem; }
+header.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 2rem; align-items: end; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+h1 { margin: 0; font-family: "Handjet", sans-serif; font-weight: 600; font-size: clamp(2.6rem, 2rem + 3vw, 3.6rem); line-height: 0.9; }
+.role { margin: 0.4rem 0 0; color: var(--copper); font-weight: 500; }
+.contact { list-style: none; margin: 0; padding: 0; text-align: end; color: var(--muted); font-size: 0.88rem; }
+.summary { margin: 1rem 0 0; max-width: 44rem; }
+h2 { margin: 1.4rem 0 0.6rem; font-family: "Handjet", sans-serif; font-weight: 500; font-size: 1.5rem; color: var(--copper); line-height: 1; }
+.job { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; margin-top: 0.85rem; break-inside: avoid; }
+.job h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.job h3 span { font-weight: 400; color: var(--muted); }
+.job .when { color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.job ul { grid-column: 1 / -1; margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.job li { margin: 0.15rem 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2rem; }
+.plain { list-style: none; padding: 0; margin: 0; }
+.plain li { margin: 0.25rem 0; }
+.plain span { color: var(--muted); }
+.skills { margin: 0; }
+.skills dt { font-weight: 600; margin-top: 0.35rem; }
+.skills dd { margin: 0; color: var(--ink); }
+@media (max-width: 40em) {
+  header.head, .cols { grid-template-columns: minmax(0, 1fr); }
+  .contact { text-align: start; }
+  .job { grid-template-columns: minmax(0, 1fr); }
+}
+@page { size: letter; margin: 0.38in 0.5in; }
+@media print {
+  body { background: #fff; font-size: 9pt; line-height: 1.32; }
+  .bar { display: none; }
+  .sheet { max-width: none; margin: 0; padding: 0; border-radius: 0; background: #fff; font-size: 9pt; }
+  h1 { font-size: 28pt; }
+  h2 { font-size: 13pt; margin: 0.6rem 0 0.2rem; }
+  .job { margin-top: 0.45rem; }
+  .job li { margin: 0.05rem 0; }
+  .job h3 { font-size: 10pt; }
+  .job .when, .contact { font-size: 8.5pt; }
+  .summary { margin-top: 0.6rem; }
+  header.head { padding-bottom: 0.6rem; }
+  .plain li { margin: 0.1rem 0; }
+  .skills dt { margin-top: 0.15rem; }
+  a { text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Resume actions">
+  <a class="back" href="/">Back to egouda.xyz</a>
+  <div class="do"><a class="btn" href="/resume/Essam-Gouda-Resume.pdf" download>Download PDF</a><button class="btn quiet" type="button" id="print">Print</button></div>
+</nav>
+<main class="sheet">
+  <header class="head">
+    <div>
+      <h1>Essam Gouda</h1>
+      <p class="role">Senior ML Engineer, founder of Bokra Labs</p>
+    </div>
+    <ul class="contact">
+      <li><a href="mailto:egouda@bokralabs.com">egouda@bokralabs.com</a></li>
+      <li><a href="https://egouda.xyz/">egouda.xyz</a></li>
+      <li><a href="https://github.com/essamgouda97">github.com/essamgouda97</a></li>
+      <li>Canada</li>
+    </ul>
+  </header>
+  <p class="summary">ML engineer who builds complete systems: multi-agent workflows, 2D and 3D retrieval, model serving, and the infrastructure underneath. Through Bokra Labs I help teams with AI consulting, prototypes and production-ready apps.</p>
+
+  <h2>Experience</h2>
+  <div class="job">
+    <h3>Senior ML Engineer <span>at Colab Software</span></h3><span class="when">Mar 2025 to now</span>
+    <ul>
+      <li>Build multi-agent systems and agentic workflows for internal automation and product features.</li>
+      <li>Develop ML pipelines for 2D and 3D model similarity, evaluation and retrieval across OpenSearch and turbopuffer.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <h3>ML Engineer <span>at Monsters, Aliens, Robots and Zombies, Toronto</span></h3><span class="when">May 2022 to Mar 2025</span>
+    <ul>
+      <li>Built Argo workflows for GenAI pipelines, shortening feedback loops and enabling new revenue streams.</li>
+      <li>Launched the first product, making artists 90% more efficient; built core ML features with PyTorch and Pandas.</li>
+      <li>Optimised PyTorch and TensorFlow models for Triton inference; shipped ML services with FastAPI, Flask, PostgreSQL and MongoDB.</li>
+      <li>Raised test coverage from 40% to over 85% with Pytest and built a GPU and CPU testing framework on GitHub Actions.</li>
+      <li>Ran Kubernetes and Docker Compose environments across AWS, Azure and GCP.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <h3>Software Developer <span>at Opus Energy Consultants, Calgary</span></h3><span class="when">Jun 2020 to May 2022</span>
+    <ul>
+      <li>Trained a vision transformer for audio and video classification with 96% accuracy in PyTorch.</li>
+      <li>Optimised inference with TensorRT and deployed it on a Jetson Nano with Docker; built a MongoDB-backed REST API for hardware control.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <h3>Software Developer <span>at PinterEC Technology, Calgary</span></h3><span class="when">Sep 2019 to Sep 2020</span>
+    <ul><li>Ran the hardware and software of a 360° capture system that kept video and audio in sync within 10 ms.</li></ul>
+  </div>
+  <div class="job">
+    <h3>Electronics and Software Engineer <span>at ELMLAB, Semenyih, Malaysia</span></h3><span class="when">Sep to Dec 2017</span>
+    <ul><li>Designed a PID controller for an autonomous car's braking system and a low-power people counter on LoRa.</li></ul>
+  </div>
+
+  <h2>Selected projects</h2>
+  <ul class="plain">
+    <li><b>Estimation Arena</b> <span>A nightly bot ladder for the card game Estimation; my self-play-trained bot ranks first.</span></li>
+    <li><b>Home lab</b> <span>About forty self-hosted apps behind one sign-in, a VPN and a fail-closed firewall.</span></li>
+    <li><b>ggCAD</b> <span>Text to real CAD geometry, checked against the printer, with live Bluetooth caliper input.</span></li>
+    <li><b>Mizan</b> <span>Egyptian budget, debt and parliament data, every figure cited, refreshed by agents.</span></li>
+  </ul>
+
+  <div class="cols">
+    <section>
+      <h2>Education</h2>
+      <ul class="plain">
+        <li><b>MEng, Computer Engineering</b><br><span>University of Alberta, 2018 to 2021</span></li>
+        <li><b>BEng, Electrical and Electronic Engineering</b><br><span>University of Nottingham, 2015 to 2018</span></li>
+      </ul>
+      <h2>Recognition</h2>
+      <ul class="plain">
+        <li>Navigator App-to-Paper Challenge, second runner-up worldwide</li>
+        <li>IEEEXtreme 11.0, third in Malaysia and top 15% worldwide</li>
+        <li>Enginaire Competition, first runner-up, University of Nottingham</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt><dd>Python, Rust, TypeScript</dd>
+        <dt>ML</dt><dd>PyTorch, TensorFlow, Triton, TensorRT, vision transformers, self-play RL</dd>
+        <dt>Agents and retrieval</dt><dd>Pydantic AI, multi-agent systems, OpenSearch, turbopuffer, vector search</dd>
+        <dt>Platform</dt><dd>Kubernetes, Docker, Argo Workflows, FastAPI, PostgreSQL, AWS, Azure, GCP, GitHub Actions</dd>
+        <dt>Paper</dt><dd>BIM-VR Framework for Building Information Modelling in Engineering Education</dd>
+      </dl>
+    </section>
+  </div>
+</main>
+<script src="/resume/print.js" defer></script>
+</body>
+</html>

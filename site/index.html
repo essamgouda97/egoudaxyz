@@ -2,402 +2,284 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="text-scale" content="scale">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121a1f" media="(prefers-color-scheme: dark)">
-<title>Essam Gouda: ML engineer who builds whole systems</title>
-<meta name="description" content="Essam Gouda is an ML engineer who builds complete systems, from hardware to interface: agents, models, self-hosted infrastructure and the products on top.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#15100b">
+<title>Essam Gouda: I grow whole systems out of one machine</title>
+<meta name="description" content="Essam Gouda is an ML engineer who builds complete systems, from hardware to interface: agents, models, self-hosted infrastructure and the products on top. AI consulting, prototypes and production-ready apps.">
 <link rel="canonical" href="https://egouda.xyz/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/schibsted-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/handjet-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Essam Gouda">
-<meta property="og:description" content="ML engineer who builds whole systems, from the hardware to the interface.">
+<meta property="og:description" content="ML engineer who grows whole systems, from hardware to interface, out of one machine.">
 <meta property="og:url" content="https://egouda.xyz/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Essam Gouda","url":"https://egouda.xyz/","jobTitle":"Senior ML Engineer","sameAs":["https://github.com/essamgouda97"],"alumniOf":["University of Alberta","University of Nottingham"]}
+{"@context":"https://schema.org","@type":"Person","name":"Essam Gouda","url":"https://egouda.xyz/","email":"mailto:egouda@bokralabs.com","jobTitle":"Senior ML Engineer","worksFor":{"@type":"Organization","name":"Bokra Labs","url":"https://bokralabs.com/"},"sameAs":["https://github.com/essamgouda97"],"alumniOf":["University of Alberta","University of Nottingham"]}
 </script>
 <style>
-@font-face {
-  font-family: "Schibsted Grotesk";
-  src: url("/fonts/schibsted-grotesk-latin-wght.woff2") format("woff2");
-  font-weight: 400 900;
-  font-display: swap;
-}
+@font-face { font-family: "Handjet"; src: url("/fonts/handjet-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Handjet"; src: url("/fonts/handjet-arabic.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Geologica"; src: url("/fonts/geologica-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  color-scheme: light dark;
-  --paper-light: #f4f6f3; --paper-dark: #121a1f;
-  --ink-light: #15212b;   --ink-dark: #e6ebe8;
-  --slate-light: #56636e; --slate-dark: #9aa7ae;
-  --rule-light: #d3dad6;  --rule-dark: #2b363d;
-  --cobalt-light: #2a44d4; --cobalt-dark: #93a5ff;
-
-  --paper: light-dark(var(--paper-light), var(--paper-dark));
-  --ink: light-dark(var(--ink-light), var(--ink-dark));
-  --slate: light-dark(var(--slate-light), var(--slate-dark));
-  --rule: light-dark(var(--rule-light), var(--rule-dark));
-  --cobalt: light-dark(var(--cobalt-light), var(--cobalt-dark));
-  --live: light-dark(#1e8e4e, #5fd08e);
-  --building: light-dark(#a86a12, #e3ad55);
-  --research: light-dark(#6a4fc4, #b8a6ff);
-  --retired: light-dark(#8a939b, #69757c);
-
-  --measure: 38rem;
-  --gutter: clamp(1.25rem, 0.5rem + 4vw, 4rem);
-  accent-color: var(--cobalt);
+  color-scheme: dark;
+  --humus: #15100b;      /* forest floor at night */
+  --soil: #1d1610;
+  --foxfire: #a6ffcb;    /* bioluminescent fungus */
+  --chanterelle: #f2a03d;
+  --copper: #b8683a;
+  --birch: #e9e4d8;
+  --lichen: #8fa58a;
+  --rule: #2e241a;
+  --display: "Handjet", "Geologica", system-ui, sans-serif;
+  --body: "Geologica", system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 0.6rem + 3.5vw, 4rem);
+  accent-color: var(--foxfire);
 }
-
 * { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.55;
-  font-optical-sizing: auto;
-}
-a { color: inherit; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
-a:hover { color: var(--cobalt); }
-:focus-visible { outline: 0.15rem solid var(--cobalt); outline-offset: 0.2rem; border-radius: 0.15rem; }
-p, li { text-wrap: pretty; }
-h1, h2, h3 { text-wrap: balance; margin: 0; }
+body { margin: 0; background: var(--humus); color: var(--birch); font-family: var(--body); line-height: 1.55; font-variation-settings: "SHRP" 40; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 0.06em; }
+a:hover { color: var(--foxfire); }
+:focus-visible { outline: 0.15rem solid var(--foxfire); outline-offset: 0.25rem; border-radius: 0.2rem; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 500; line-height: 0.95; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.page { max-width: 72rem; margin-inline: auto; padding-inline: var(--gutter); }
+/* Hero: the mycelium grows out of the server behind the name. */
+.hero { position: relative; min-block-size: 100svh; display: grid; align-content: space-between; padding: max(1.25rem, env(safe-area-inset-top)) var(--gutter) 5.5rem; overflow: hidden; isolation: isolate; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.95rem; }
+.top nav { display: flex; gap: 1.25rem; }
+.top a { text-decoration: none; color: var(--lichen); }
+.top a:hover { color: var(--foxfire); }
+.mark { font-family: var(--display); font-size: 1.35rem; letter-spacing: 0.04em; color: var(--birch); text-decoration: none; }
+.name { margin-top: clamp(4rem, 14vh, 9rem); }
+.name h1 { font-size: clamp(4.2rem, 1.6rem + 12vw, 11rem); font-weight: 600; letter-spacing: -0.01em; color: var(--birch); text-shadow: 0 0 2.5rem var(--humus); font-variation-settings: "ELSH" 2; }
+.name .ar { display: block; text-align: left; font-size: 0.38em; color: var(--lichen); margin-top: 0.15em; font-weight: 400; }
+.name p { margin-top: 1.5rem; max-width: 30rem; font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem); color: var(--birch); text-shadow: 0 0 1.5rem var(--humus), 0 0 0.5rem var(--humus); }
+.acts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.btn { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid var(--foxfire); color: var(--foxfire); text-decoration: none; font-weight: 500; background: rgb(21 16 11 / 0.6); transition: background-color 0.4s, color 0.4s; }
+.btn:hover { background: var(--foxfire); color: var(--humus); }
+.btn.quiet { border-color: var(--rule); color: var(--birch); }
+.btn.quiet:hover { background: var(--birch); color: var(--humus); border-color: var(--birch); }
+.hint { position: absolute; inset-inline: 0; bottom: 2rem; text-align: center; color: var(--lichen); font-size: 0.85rem; }
 
-/* Masthead */
-.mast {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem;
-  padding-block: 1.5rem 0;
-}
-.name { font-weight: 700; font-size: 1.05rem; text-decoration: none; }
-.mast nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-size: 0.95rem; }
-.mast nav a { text-decoration: none; color: var(--slate); }
-.mast nav a:hover { color: var(--cobalt); }
+/* The journey: one hypha runs down the page and branches into each project. */
+.journey { position: relative; padding: clamp(3rem, 8vw, 7rem) var(--gutter) 2rem; }
+.spine { position: absolute; top: 0; bottom: 0; inset-inline-start: calc(var(--gutter) + 0.4rem); width: 2px; pointer-events: none; }
+.spine i { position: absolute; inset: 0; background: var(--foxfire); box-shadow: 0 0 0.6rem var(--foxfire); transform-origin: top; transform: scaleY(var(--grown, 0)); border-radius: 2px; }
+.spine::before { content: ""; position: absolute; inset: 0; background: var(--rule); border-radius: 2px; }
+.lede { padding-inline-start: 2.5rem; max-width: 46rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.lede h2 { font-size: clamp(2.6rem, 1.4rem + 5vw, 5.5rem); color: var(--birch); }
+.lede p { margin-top: 1rem; color: var(--lichen); max-width: 34rem; }
 
-/* Statement */
-.statement { padding-block: clamp(3.5rem, 2rem + 8vw, 8rem) clamp(3rem, 2rem + 4vw, 5rem); }
-.statement h1 {
-  font-size: clamp(2.25rem, 1.2rem + 4.4vw, 5.1rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  max-width: 17ch;
-}
-.statement .lede {
-  margin: 2rem 0 0; max-width: var(--measure);
-  font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem); color: var(--slate);
-}
-.statement .lede strong { color: var(--ink); font-weight: 600; }
-.reach { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin-top: 2rem; font-weight: 600; }
+.spec { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2.5rem, 6vw, 5rem) 2.5rem; }
+.spec:nth-of-type(even) .viz { order: 2; }
+.spec::before { content: ""; position: absolute; inset-inline-start: 0.45rem; top: 50%; width: 2rem; height: 2px; background: var(--foxfire); box-shadow: 0 0 0.5rem var(--foxfire); transform-origin: left; transform: scaleX(0); transition: transform 1.4s cubic-bezier(.2,.7,.2,1) 0.2s; }
+.spec.seen::before { transform: scaleX(1); }
+.viz { position: relative; aspect-ratio: 4 / 3; border-radius: 1.25rem; background: radial-gradient(120% 90% at 50% 100%, #21180f 0%, var(--humus) 70%); border: 1px solid var(--rule); overflow: hidden; }
+.viz canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.txt { max-width: 30rem; opacity: 0; translate: 0 1.5rem; transition: opacity 1.2s ease, translate 1.2s cubic-bezier(.2,.7,.2,1); }
+.spec.seen .txt { opacity: 1; translate: 0 0; }
+.txt h3 { font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); color: var(--birch); }
+.txt p { margin-top: 0.75rem; font-size: 1.08rem; color: var(--birch); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-top: 1rem; color: var(--lichen); font-size: 0.9rem; }
+.state { display: inline-flex; align-items: center; gap: 0.45rem; }
+.state::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--foxfire); box-shadow: 0 0 0.5rem var(--foxfire); }
+.state.building::before { background: var(--chanterelle); box-shadow: 0 0 0.5rem var(--chanterelle); }
+.state.research::before { background: #b9a6ff; box-shadow: 0 0 0.5rem #b9a6ff; }
+.txt a.go { display: inline-block; margin-top: 1rem; color: var(--foxfire); font-weight: 500; }
 
-/* Section heads */
-section { padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); border-top: 0.0625rem solid var(--rule); }
-.head { display: grid; gap: 0.5rem; margin-bottom: 2.5rem; max-width: var(--measure); }
-.head h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; }
-.head p { margin: 0; color: var(--slate); }
+.compost { padding: 2rem 0 0 2.5rem; color: var(--lichen); max-width: 44rem; }
+.compost h3 { font-size: 2rem; color: var(--lichen); }
+.compost ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.6rem; }
+.compost b { color: var(--birch); font-weight: 500; }
 
-/* The ledger: one row per project, with the layers of the system I built myself. */
-.ledger { list-style: none; margin: 0; padding: 0; }
-.layers-key, .row {
-  display: grid;
-  grid-template-columns: 4.25rem minmax(0, 1fr) 18rem;
-  column-gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
-}
-.layers-key {
-  position: sticky; top: 0; z-index: 1;
-  background: var(--paper);
-  padding-block: 0.6rem; font-size: 0.8rem; color: var(--slate);
-  border-bottom: 0.0625rem solid var(--rule);
-}
-.layers-key .cols { grid-column: 3; }
-.cols { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; }
-.row { padding-block: 1.35rem; border-bottom: 0.0625rem solid var(--rule); align-items: start; }
-.row .year { color: var(--slate); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
-.row h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
-.row h3 a { text-decoration: none; }
-.row h3 a:hover { text-decoration: underline; }
-.row p { margin: 0.35rem 0 0; max-width: 34rem; color: var(--slate); }
-.status { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; font-size: 0.875rem; color: var(--slate); }
-.status::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: currentColor; }
-.status.live::before { background: var(--live); }
-.status.building::before { background: var(--building); }
-.status.research::before { background: var(--research); }
-.status.retired::before { background: var(--retired); }
+/* Who and contact */
+.band { padding: clamp(4rem, 9vw, 8rem) var(--gutter); border-top: 1px solid var(--rule); }
+.who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.who h2 { font-size: clamp(2.6rem, 1.4rem + 5vw, 5.5rem); }
+.who p { font-size: 1.15rem; max-width: 36rem; }
+.who p + p { margin-top: 1rem; color: var(--lichen); }
+.roots { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.9rem; }
+.roots li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; }
+.roots span { font-family: var(--display); font-size: 1.3rem; color: var(--chanterelle); line-height: 1.2; }
+.work h2 { font-size: clamp(2.6rem, 1.4rem + 5vw, 5.5rem); max-width: 14ch; }
+.work > p { margin-top: 1rem; color: var(--lichen); max-width: 34rem; }
+.offers { list-style: none; padding: 0; margin: 2.5rem 0 0; border-top: 1px solid var(--rule); }
+.offers a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; transition: padding 0.5s cubic-bezier(.2,.7,.2,1), color 0.4s; }
+.offers a:hover { padding-inline-start: 1rem; }
+.offers strong { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem); line-height: 1; }
+.offers small { grid-column: 1; font-size: 1rem; color: var(--lichen); }
+.offers em { grid-row: 1 / span 2; grid-column: 2; font-style: normal; color: var(--foxfire); font-weight: 500; }
+.mail { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; margin-top: 2.5rem; }
+.mail a.addr { font-family: var(--display); font-size: clamp(1.8rem, 1.1rem + 3vw, 3.4rem); color: var(--foxfire); text-decoration: none; overflow-wrap: anywhere; }
+.mail button { font: inherit; color: var(--birch); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0.5rem 1rem; min-block-size: 2.75rem; cursor: pointer; }
+.mail button:hover { border-color: var(--birch); }
+footer { padding: 2rem var(--gutter) 3rem; color: var(--lichen); font-size: 0.9rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 
-/* A track across five layers. --from/--to are 1-based columns; dots sit on layers built. */
-.track {
-  position: relative; display: grid; grid-template-columns: repeat(5, 1fr);
-  align-items: center; min-block-size: 2rem; margin-top: 0.1rem;
+@media (max-width: 52em) {
+  .spec { grid-template-columns: minmax(0, 1fr); padding-inline-start: 2rem; }
+  .spec:nth-of-type(even) .viz { order: 0; }
+  .spec::before { top: 2.5rem; width: 1.5rem; }
+  .who { grid-template-columns: minmax(0, 1fr); }
+  .lede, .compost { padding-inline-start: 2rem; }
+  .top nav a:not(.keep) { display: none; }
 }
-.track::before {
-  content: ""; position: absolute; inset-block: 50% auto; block-size: 0.1875rem; translate: 0 -50%; border-radius: 1rem;
-  inset-inline-start: calc((var(--from) - 0.5) * 20%);
-  inline-size: calc((var(--to) - var(--from)) * 20%);
-  background: var(--ink);
-}
-.track span { justify-self: center; inline-size: 0.8rem; block-size: 0.8rem; border-radius: 50%; position: relative; }
-.track span.on { background: var(--ink); box-shadow: 0 0 0 0.25rem var(--paper); }
-.track span.skip { background: var(--paper); border: 0.1875rem solid var(--ink); }
-.track span.off { inline-size: 0.3rem; block-size: 0.3rem; background: var(--rule); }
-.row:hover .track::before, .row:hover .track span.on, .row:focus-within .track::before, .row:focus-within .track span.on { background: var(--cobalt); }
-.row:hover .track span.skip, .row:focus-within .track span.skip { border-color: var(--cobalt); }
-
-@media (max-width: 44em) {
-  .layers-key, .row { grid-template-columns: 3.25rem minmax(0, 1fr); }
-  .layers-key .cols, .row .track { grid-column: 2; }
-  .layers-key .lead { display: none; }
-  .row .track { margin-top: 0.9rem; }
-  .layers-key { font-size: 0.72rem; }
-}
-
-/* Experience: a real sequence, so years lead. */
-.jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; max-width: 46rem; }
-.jobs li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.5rem; }
-.jobs .when { color: var(--slate); font-variant-numeric: tabular-nums; }
-.jobs h3 { font-size: 1.15rem; font-weight: 700; }
-.jobs .org { color: var(--slate); font-weight: 400; }
-.jobs p { margin: 0.35rem 0 0; color: var(--slate); }
-.study { margin-top: 2.5rem; color: var(--slate); max-width: var(--measure); }
-@media (max-width: 36em) { .jobs li { grid-template-columns: 1fr; row-gap: 0.15rem; } }
-
-/* Principles */
-.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.25rem 3rem; margin: 0; }
-.ways div { max-width: 24rem; }
-.ways dt { font-weight: 700; font-size: 1.15rem; }
-.ways dd { margin: 0.35rem 0 0; color: var(--slate); }
-
-/* Contact */
-.contact .big {
-  display: inline-block; margin-top: 0.5rem;
-  font-size: clamp(1.25rem, 0.6rem + 3.4vw, 3rem); font-weight: 750; letter-spacing: -0.025em;
-  overflow-wrap: anywhere; text-decoration-thickness: 0.06em;
-}
-footer { padding-block: 2rem 3rem; color: var(--slate); font-size: 0.9rem; border-top: 0.0625rem solid var(--rule); }
-
-/* One entrance: the tracks draw in once, left to right, when the page loads. */
-@media (prefers-reduced-motion: no-preference) {
-  .track::before { transform-origin: left; animation: draw 700ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 55ms + 150ms); }
-  @keyframes draw { from { transform: scaleX(0); } }
-}
-@media print {
-  .layers-key { position: static; }
-  .mast nav, .reach { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .txt { opacity: 1; translate: none; transition: none; }
+  .spec::before { transform: scaleX(1); transition: none; }
 }
 </style>
 </head>
 <body>
-<div class="page">
-  <header class="mast">
-    <a class="name" href="/">Essam Gouda</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#how">How I work</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<header class="hero" id="top">
+  <canvas id="grow" aria-hidden="true"></canvas>
+  <div class="top">
+    <a class="mark" href="/">egouda</a>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#who">About</a><a class="keep" href="/resume/">Resume</a><a class="keep" href="#hire">Hire me</a></nav>
+  </div>
+  <div class="name">
+    <h1>Essam Gouda<span class="ar" lang="ar" dir="rtl">عصام جودة</span></h1>
+    <p>ML engineer. I grow whole systems, from the hardware to the screen you use, out of one machine.</p>
+    <div class="acts"><a class="btn" href="#hire">Work with me</a><a class="btn quiet" href="/resume/">Resume</a></div>
+  </div>
+  <p class="hint">Scroll to follow the growth</p>
+</header>
 
-  <main>
-    <div class="statement">
-      <h1>I build whole systems, from the hardware to the screen you use.</h1>
-      <p class="lede">I'm a <strong>senior ML engineer</strong> in Canada working on multi-agent systems and 3D retrieval. Outside work I run a self-hosted lab of about forty apps, train bots that win card games, and ship small products under <strong>Bokra Labs</strong>. Every one of them is kept small enough to explain in a sentence.</p>
-      <p class="reach">
-        <a href="mailto:essamgouda97@gmail.com">essamgouda97@gmail.com</a>
-        <a href="https://github.com/essamgouda97">GitHub</a>
-      </p>
+<main>
+  <section class="journey" id="work" aria-labelledby="work-title">
+    <div class="spine" aria-hidden="true"><i></i></div>
+    <div class="lede">
+      <h2 id="work-title">What grew</h2>
+      <p>Each of these runs on, or started from, the same machine in my house.</p>
     </div>
 
-    <section id="work" aria-labelledby="work-title">
-      <div class="head">
-        <h2 id="work-title">Work</h2>
-        <p>Each track runs from hardware on the left to the interface on the right. A solid dot is a layer I built myself; a hollow one is a layer the system uses that someone else made.</p>
+    <article class="spec" aria-labelledby="p-arena">
+      <div class="viz"><canvas data-viz="arena" role="img" aria-label="Playing cards fan out while a ranking bar climbs to first place"></canvas></div>
+      <div class="txt">
+        <h3 id="p-arena">Estimation Arena</h3>
+        <p>Bots play the card game Estimation every night. Mine taught itself by self-play, and it's ranked first.</p>
+        <div class="meta"><span class="state">Live</span><span>Self-play RL, Python</span></div>
+        <a class="go" href="https://essamgouda97.github.io/estimation-arena/">Watch the ladder</a>
       </div>
+    </article>
 
-      <div class="layers-key" aria-hidden="true">
-        <span class="lead">Year</span>
-        <div class="cols"><span>Hardware</span><span>Infra</span><span>Backend</span><span>ML</span><span>Interface</span></div>
+    <article class="spec" aria-labelledby="p-twin">
+      <div class="viz"><canvas data-viz="twin" role="img" aria-label="A wireframe room where a lamp switches on and a Bluetooth signal drifts between rooms"></canvas></div>
+      <div class="txt">
+        <h3 id="p-twin">Home Twin</h3>
+        <p>A true-scale 3D twin of my home. It switches the lamps and finds my devices room by room over Bluetooth.</p>
+        <div class="meta"><span class="state">Live, private</span><span>three.js, Home Assistant, ESP32</span></div>
       </div>
-      <ol class="ledger" reversed>
-        <li class="row" style="--i:0">
-          <span class="year">2026</span>
-          <div>
-            <h3><a href="https://essamgouda97.github.io/estimation-arena/">Estimation Arena</a></h3>
-            <p>A ladder where bots play the card game Estimation every night. My own bot, trained by self-play, holds first place.</p>
-            <span class="status live">Live</span>
-          </div>
-          <div class="track" style="--from:3;--to:5" role="img" aria-label="Built: backend, ML, interface"><span class="off"></span><span class="off"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
-        </li>
-        <li class="row" style="--i:1">
-          <span class="year">2026</span>
-          <div>
-            <h3>Home Twin</h3>
-            <p>A true-scale 3D model of my home that switches the lamps, shows the appliances and finds my devices room by room over Bluetooth.</p>
-            <span class="status live">Live, private</span>
-          </div>
-          <div class="track" style="--from:1;--to:5" role="img" aria-label="Built: hardware, infra, backend, interface"><span class="on"></span><span class="on"></span><span class="on"></span><span class="skip"></span><span class="on"></span></div>
-        </li>
-        <li class="row" style="--i:2">
-          <span class="year">2026</span>
-          <div>
-            <h3>ggCAD</h3>
-            <p>Describe a part and it builds real CAD geometry, checks it against the printer, and reads measurements straight from a Bluetooth caliper.</p>
-            <span class="status building">Building</span>
-          </div>
-          <div class="track" style="--from:1;--to:5" role="img" aria-label="Built: hardware, backend, ML, interface"><span class="on"></span><span class="skip"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
-        </li>
-        <li class="row" style="--i:3">
-          <span class="year">2026</span>
-          <div>
-            <h3>Mizan</h3>
-            <p>Egypt's budget, debt and parliament data in one place. Every figure cites its source, and agents refresh it every six hours.</p>
-            <span class="status building">Rebuilding</span>
-          </div>
-          <div class="track" style="--from:3;--to:5" role="img" aria-label="Built: backend, ML, interface"><span class="off"></span><span class="off"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
-        </li>
-        <li class="row" style="--i:4">
-          <span class="year">2026</span>
-          <div>
-            <h3>Inside a Model</h3>
-            <p>Six interactive lessons on how a small language model works inside, from the logit lens to circuits, running on my own GPU.</p>
-            <span class="status research">Research</span>
-          </div>
-          <div class="track" style="--from:2;--to:5" role="img" aria-label="Built: infra, ML, interface"><span class="off"></span><span class="on"></span><span class="skip"></span><span class="on"></span><span class="on"></span></div>
-        </li>
-        <li class="row" style="--i:5">
-          <span class="year">2026</span>
-          <div>
-            <h3>GG Research</h3>
-            <p>A local lab where AI agents scout Kaggle problems, write the code and run each experiment in isolation.</p>
-            <span class="status research">Research</span>
-          </div>
-          <div class="track" style="--from:2;--to:4" role="img" aria-label="Built: infra, backend, ML"><span class="off"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="off"></span></div>
-        </li>
-        <li class="row" style="--i:6">
-          <span class="year">2026</span>
-          <div>
-            <h3><a href="https://recharj.ca/">Recharj</a></h3>
-            <p>Power-bank rental stations around Calgary. I built and run the public site.</p>
-            <span class="status live">Live</span>
-          </div>
-          <div class="track" style="--from:2;--to:5" role="img" aria-label="Built: infra, interface"><span class="off"></span><span class="on"></span><span class="skip"></span><span class="skip"></span><span class="on"></span></div>
-        </li>
-        <li class="row" style="--i:7">
-          <span class="year">2025</span>
-          <div>
-            <h3>Home lab</h3>
-            <p>About forty self-hosted apps behind one sign-in, a generated launcher and a shared UI library, with a VPN and a firewall that fails closed. This site runs on it.</p>
-            <span class="status live">Live, private</span>
-          </div>
-          <div class="track" style="--from:1;--to:5" role="img" aria-label="Built: hardware, infra, backend, interface"><span class="on"></span><span class="on"></span><span class="on"></span><span class="skip"></span><span class="on"></span></div>
-        </li>
-        <li class="row" style="--i:8">
-          <span class="year">2025</span>
-          <div>
-            <h3>Microduck</h3>
-            <p>A small walking robot. Rust services own the motors; models choose its goals through a narrow, typed interface.</p>
-            <span class="status building">Building</span>
-          </div>
-          <div class="track" style="--from:1;--to:4" role="img" aria-label="Built: hardware, backend, ML"><span class="on"></span><span class="skip"></span><span class="on"></span><span class="on"></span><span class="off"></span></div>
-        </li>
-        <li class="row" style="--i:9">
-          <span class="year">2026</span>
-          <div>
-            <h3>Shabti Fleet</h3>
-            <p>An AI dispatcher that worked with truck drivers over Telegram.</p>
-            <span class="status retired">Retired</span>
-          </div>
-          <div class="track" style="--from:3;--to:5" role="img" aria-label="Built: backend, ML, interface"><span class="off"></span><span class="off"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
-        </li>
-        <li class="row" style="--i:10">
-          <span class="year">2025</span>
-          <div>
-            <h3>Santagrams.ai</h3>
-            <p>Personal video messages from Santa, generated from text and launched with a TikTok campaign.</p>
-            <span class="status retired">Retired</span>
-          </div>
-          <div class="track" style="--from:4;--to:5" role="img" aria-label="Built: ML, interface"><span class="off"></span><span class="off"></span><span class="off"></span><span class="on"></span><span class="on"></span></div>
-        </li>
-      </ol>
-    </section>
+    </article>
 
-    <section id="experience" aria-labelledby="experience-title">
-      <div class="head">
-        <h2 id="experience-title">Experience</h2>
+    <article class="spec" aria-labelledby="p-cad">
+      <div class="viz"><canvas data-viz="cad" role="img" aria-label="A digital caliper measures a rotating machined part, its readout ticking"></canvas></div>
+      <div class="txt">
+        <h3 id="p-cad">ggCAD</h3>
+        <p>Describe a part and it builds real CAD, checks it against the printer, and reads my Bluetooth caliper.</p>
+        <div class="meta"><span class="state building">Building</span><span>CadQuery, agents, Web Bluetooth</span></div>
       </div>
-      <ol class="jobs">
-        <li>
-          <span class="when">2025 to now</span>
-          <div>
-            <h3>Senior ML Engineer <span class="org">at Colab Software</span></h3>
-            <p>Multi-agent systems for internal automation and the product, and pipelines for 2D and 3D model similarity and retrieval.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2022 to 2025</span>
-          <div>
-            <h3>ML Engineer <span class="org">at Monsters, Aliens, Robots and Zombies</span></h3>
-            <p>Made a core path 40 times faster in Rust, built the GenAI pipelines on Argo, served models on Triton, and took test coverage from 40% to over 85%.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2020 to 2022</span>
-          <div>
-            <h3>Software Developer <span class="org">at Opus Energy Consultants</span></h3>
-            <p>Trained a vision transformer that classifies audio and video at 96% accuracy, and shipped it on a Jetson Nano with TensorRT.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2019 to 2020</span>
-          <div>
-            <h3>Software Developer <span class="org">at PinterEC Technology</span></h3>
-            <p>Ran the hardware and software of a 360° camera rig that kept video and audio in sync within 10 ms.</p>
-          </div>
-        </li>
-      </ol>
-      <p class="study">MEng in Computer Engineering, University of Alberta. BEng in Electrical and Electronic Engineering, University of Nottingham.</p>
-    </section>
+    </article>
 
-    <section id="how" aria-labelledby="how-title">
-      <div class="head">
-        <h2 id="how-title">How I work</h2>
+    <article class="spec" aria-labelledby="p-duck">
+      <div class="viz"><canvas data-viz="duck" role="img" aria-label="A small robot duck walking"></canvas></div>
+      <div class="txt">
+        <h3 id="p-duck">Microduck</h3>
+        <p>A small walking robot. Rust owns the motors; learned policies choose where it goes.</p>
+        <div class="meta"><span class="state building">Building</span><span>Rust, PPO in MuJoCo</span></div>
       </div>
-      <dl class="ways">
-        <div>
-          <dt>Own it end to end</dt>
-          <dd>What runs in production is exactly what was merged, and I check that it is. No half-finished handoffs.</dd>
-        </div>
-        <div>
-          <dt>Write the prediction first</dt>
-          <dd>Before an experiment runs, it gets a threshold. If the result misses, the idea is dropped, however much I liked it.</dd>
-        </div>
-        <div>
-          <dt>Keep the seams clean</dt>
-          <dd>Code and design should read like plain English, with parts that can be swapped without a rewrite.</dd>
-        </div>
-        <div>
-          <dt>Stay lean</dt>
-          <dd>One page, one service and one database file is often the right answer. Extra layers have to earn their place.</dd>
-        </div>
-        <div>
-          <dt>Run it yourself</dt>
-          <dd>Open source and self-hosted by default. This page is served from a machine in my house.</dd>
-        </div>
-      </dl>
-    </section>
+    </article>
 
-    <section id="contact" class="contact" aria-labelledby="contact-title">
-      <div class="head">
-        <h2 id="contact-title">Building something that needs the whole stack?</h2>
-        <p>Write to me. I read every message.</p>
+    <article class="spec" aria-labelledby="p-interp">
+      <div class="viz"><canvas data-viz="interp" role="img" aria-label="An attention map of a language model shifting as it reads"></canvas></div>
+      <div class="txt">
+        <h3 id="p-interp">Inside a Model</h3>
+        <p>Interactive lessons on what a small language model does inside, running on my own GPU.</p>
+        <div class="meta"><span class="state research">Research</span><span>PyTorch, interpretability</span></div>
       </div>
-      <a class="big" href="mailto:essamgouda97@gmail.com">essamgouda97@gmail.com</a>
-    </section>
-  </main>
+    </article>
 
-  <footer>Essam Gouda, 2026. Hand-written HTML, served from home through Cloudflare.</footer>
-</div>
+    <article class="spec" aria-labelledby="p-ggr">
+      <div class="viz"><canvas data-viz="evolve" role="img" aria-label="A population of branching trees evolving toward a light; weaker ones fade"></canvas></div>
+      <div class="txt">
+        <h3 id="p-ggr">GG Research</h3>
+        <p>Agents scout Kaggle problems and run experiments in isolation. Weak ideas get pruned, strong ones breed.</p>
+        <div class="meta"><span class="state research">Research</span><span>Agents, evolutionary search</span></div>
+      </div>
+    </article>
+
+    <article class="spec" aria-labelledby="p-lab">
+      <div class="viz"><canvas data-viz="lab" role="img" aria-label="A server rack of forty softly breathing lights"></canvas></div>
+      <div class="txt">
+        <h3 id="p-lab">Home lab</h3>
+        <p>Forty self-hosted apps behind one sign-in, a VPN and a firewall that fails closed. This page runs on it.</p>
+        <div class="meta"><span class="state">Live</span><span>Docker, Cloudflare Tunnel</span></div>
+      </div>
+    </article>
+
+    <article class="spec" aria-labelledby="p-mizan">
+      <div class="viz"><canvas data-viz="mizan" role="img" aria-label="A balance scale settling over budget bars, each tied to a source"></canvas></div>
+      <div class="txt">
+        <h3 id="p-mizan">Mizan</h3>
+        <p>Egypt's budget, debt and parliament in one place, every figure cited, refreshed by agents.</p>
+        <div class="meta"><span class="state building">Rebuilding</span><span>Agents, data pipelines</span></div>
+      </div>
+    </article>
+
+    <article class="spec" aria-labelledby="p-recharj">
+      <div class="viz"><canvas data-viz="recharj" role="img" aria-label="A power bank filling cell by cell"></canvas></div>
+      <div class="txt">
+        <h3 id="p-recharj">Recharj</h3>
+        <p>Power-bank rental stations around Calgary. I built and run the public site.</p>
+        <div class="meta"><span class="state">Live</span><span>Cloudflare Workers</span></div>
+        <a class="go" href="https://recharj.ca/">Visit recharj.ca</a>
+      </div>
+    </article>
+
+    <div class="compost">
+      <h3>Back to the soil</h3>
+      <ul>
+        <li><b>Shabti Fleet</b>, an AI dispatcher that talked to truck drivers over Telegram.</li>
+        <li><b>Santagrams.ai</b>, personal Santa videos from text, launched on TikTok.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="who" aria-labelledby="who-title">
+    <div class="who">
+      <h2 id="who-title">The root system</h2>
+      <div>
+        <p>I'm Essam, Egyptian-born and Canadian-based. By day I'm a senior ML engineer building multi-agent systems and 3D retrieval.</p>
+        <p>I own things end to end, write the prediction before the experiment, and keep every system small enough to explain in a sentence.</p>
+        <ul class="roots">
+          <li><span>2025</span><p>Senior ML Engineer, Colab Software. Agents and 3D similarity search.</p></li>
+          <li><span>2022</span><p>ML Engineer, Monsters, Aliens, Robots and Zombies. GenAI pipelines on Argo, models served on Triton.</p></li>
+          <li><span>2020</span><p>Software Developer, Opus Energy. A vision transformer on a Jetson Nano.</p></li>
+          <li><span>2018</span><p>MEng, University of Alberta. BEng, University of Nottingham.</p></li>
+        </ul>
+        <div class="acts"><a class="btn quiet" href="/resume/">Full resume</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band work" id="hire" aria-labelledby="hire-title">
+    <h2 id="hire-title">Let's grow something</h2>
+    <p>Through Bokra Labs, I help teams turn AI ideas into things that run. Pick what you need and it opens an email.</p>
+    <ul class="offers">
+      <li><a href="mailto:egouda@bokralabs.com?subject=AI%20consulting&amp;body=Hi%20Essam%2C%0A%0AWhat%20we%20do%3A%0AWhere%20we%20think%20AI%20could%20help%3A%0ATimeline%3A%0A"><strong>AI consulting</strong><small>Where AI actually pays off in your work, and what not to build.</small><em>Email</em></a></li>
+      <li><a href="mailto:egouda@bokralabs.com?subject=Prototype&amp;body=Hi%20Essam%2C%0A%0AThe%20idea%3A%0AWho%20will%20use%20it%3A%0AWhen%20we%20need%20it%3A%0A"><strong>Prototypes</strong><small>A working prototype in days, not a slide deck.</small><em>Email</em></a></li>
+      <li><a href="mailto:egouda@bokralabs.com?subject=Production%20app&amp;body=Hi%20Essam%2C%0A%0AWhat%20we%20want%20to%20ship%3A%0AWhat%20exists%20today%3A%0ATimeline%3A%0A"><strong>Production-ready apps</strong><small>Agents and ML systems that run, get monitored and stay maintainable.</small><em>Email</em></a></li>
+    </ul>
+    <div class="mail"><a class="addr" href="mailto:egouda@bokralabs.com">egouda@bokralabs.com</a><button type="button" id="copy">Copy address</button><span id="copied" role="status" class="sr"></span></div>
+  </section>
+</main>
+
+<footer><span>Essam Gouda, 2026. Grown by hand, served from a machine in my house.</span><a href="https://github.com/essamgouda97">GitHub</a></footer>
+<script type="module" src="/app.js"></script>
 </body>
 </html>
