@@ -159,7 +159,7 @@ function frame(now) {
 }
 function draw(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = now / 1000;
-  shown += (target - shown) * (still ? 1 : 1 - Math.exp(-dt * 3.2)); // inertia: always glides, never jumps
+  shown += (target - shown) * (still ? 1 : 1 - Math.exp(-dt * 2.6)); // inertia: always glides, never jumps
   const u = eased(shown);
   camPath.getPoint(u, camPos); lookPath.getPoint(u, lookAt);
   const sway = still ? 0 : 1;

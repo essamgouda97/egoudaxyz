@@ -18,15 +18,18 @@
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/handjet-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/reem-kufi-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/vendor/three/three.module.min.js">
 <style>
 @font-face { font-family: "Handjet"; src: url("/fonts/handjet-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Reem Kufi"; src: url("/fonts/reem-kufi-arabic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Geologica"; src: url("/fonts/geologica-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root { color-scheme: dark; --fox: #a6ffcb; --birch: #e9e4d8; --lichen: #8fa58a; --chant: #f2a03d; }
-html { background: #0d0a07; }
+html { background: #0d0a07; scroll-snap-type: y mandatory; }  /* every swipe settles exactly at a stop */
 body { margin: 0; color: var(--birch); font-family: "Geologica", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 canvas#world { position: fixed; inset: 0; width: 100vw; height: 100lvh; display: block; }
-.track { position: relative; height: 620vh; pointer-events: none; }
+.track { position: relative; pointer-events: none; }
+.track > div { height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; }
 .stop[data-stop="0"] { max-width: min(60rem, 90vw); }
 .stop { position: fixed; left: clamp(1.25rem, 5vw, 5rem); bottom: clamp(5rem, 14vh, 9rem); max-width: min(30rem, 86vw); opacity: 0; pointer-events: none; will-change: opacity, transform; }
 .stop.on { pointer-events: auto; }
@@ -34,7 +37,7 @@ canvas#world { position: fixed; inset: 0; width: 100vw; height: 100lvh; display:
 .stop h1 { font-size: clamp(4rem, 2rem + 9vw, 9rem); font-weight: 600; }
 .stop h2 { font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem); }
 .stop p { margin: 0.8rem 0 0; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem); line-height: 1.5; text-shadow: 0 0 1.2rem #0d0a07, 0 0 0.4rem #0d0a07; }
-.stop .ar { display: block; text-align: left; font-family: "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", "Arial", sans-serif; font-size: 0.34em; line-height: 1.4; color: #c4d1bf; text-shadow: 0 0 0.8rem #0d0a07, 0 0 0.3rem #0d0a07; color: var(--lichen); letter-spacing: 0; margin-top: 0.2em; font-weight: 400; }
+.stop .ar { display: block; text-align: left; font-family: "Reem Kufi", "Geeza Pro", "Noto Naskh Arabic", sans-serif; font-weight: 500; font-size: 0.34em; line-height: 1.4; color: #c4d1bf; text-shadow: 0 0 0.8rem #0d0a07, 0 0 0.3rem #0d0a07; color: var(--lichen); letter-spacing: 0; margin-top: 0.2em; font-weight: 400; }
 .stop small { display: block; margin-top: 0.8rem; color: var(--lichen); font-size: 0.9rem; }
 .stop a { color: var(--fox); }
 .mail { display: inline-block; margin-top: 1rem; font-family: "Handjet", sans-serif; font-size: clamp(1.8rem, 1.2rem + 2.5vw, 3rem); text-decoration: none; }
@@ -61,7 +64,7 @@ canvas#world { position: fixed; inset: 0; width: 100vw; height: 100lvh; display:
 <section class="stop" data-stop="4"><h2>Want to chat tech?</h2><p>Ideas, agents, robots, self-hosting, anything. My inbox is open.</p><a class="mail" href="mailto:egouda@bokralabs.com">egouda@bokralabs.com</a></section>
 
 <p class="hint" id="hint">Scroll to descend</p>
-<div class="track" aria-hidden="true"></div>
-<script type="module" src="/journey.js?v=4"></script>
+<div class="track" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div></div>
+<script type="module" src="/journey.js?v=5"></script>
 </body>
 </html>
