@@ -1,6 +1,7 @@
 # Track only the static site and its docs; everything else here is local leftovers.
 /*
 !/site/
+!/tools/
 !/README.md
 !/AGENTS.md
 !/CLAUDE.md
