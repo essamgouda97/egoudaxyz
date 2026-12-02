@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121a1f" media="(prefers-color-scheme: dark)">
+<title>Essam Gouda: ML engineer who builds whole systems</title>
+<meta name="description" content="Essam Gouda is an ML engineer who builds complete systems, from hardware to interface: agents, models, self-hosted infrastructure and the products on top.">
+<link rel="canonical" href="https://egouda.xyz/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Essam Gouda">
+<meta property="og:description" content="ML engineer who builds whole systems, from the hardware to the interface.">
+<meta property="og:url" content="https://egouda.xyz/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Essam Gouda","url":"https://egouda.xyz/","jobTitle":"Senior ML Engineer","sameAs":["https://github.com/essamgouda97"],"alumniOf":["University of Alberta","University of Nottingham"]}
+</script>
+<style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk-latin-wght.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper-light: #f4f6f3; --paper-dark: #121a1f;
+  --ink-light: #15212b;   --ink-dark: #e6ebe8;
+  --slate-light: #56636e; --slate-dark: #9aa7ae;
+  --rule-light: #d3dad6;  --rule-dark: #2b363d;
+  --cobalt-light: #2a44d4; --cobalt-dark: #93a5ff;
+
+  --paper: light-dark(var(--paper-light), var(--paper-dark));
+  --ink: light-dark(var(--ink-light), var(--ink-dark));
+  --slate: light-dark(var(--slate-light), var(--slate-dark));
+  --rule: light-dark(var(--rule-light), var(--rule-dark));
+  --cobalt: light-dark(var(--cobalt-light), var(--cobalt-dark));
+  --live: light-dark(#1e8e4e, #5fd08e);
+  --building: light-dark(#a86a12, #e3ad55);
+  --research: light-dark(#6a4fc4, #b8a6ff);
+  --retired: light-dark(#8a939b, #69757c);
+
+  --measure: 38rem;
+  --gutter: clamp(1.25rem, 0.5rem + 4vw, 4rem);
+  accent-color: var(--cobalt);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+}
+a { color: inherit; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+a:hover { color: var(--cobalt); }
+:focus-visible { outline: 0.15rem solid var(--cobalt); outline-offset: 0.2rem; border-radius: 0.15rem; }
+p, li { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+
+.page { max-width: 72rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Masthead */
+.mast {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem;
+  padding-block: 1.5rem 0;
+}
+.name { font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.mast nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-size: 0.95rem; }
+.mast nav a { text-decoration: none; color: var(--slate); }
+.mast nav a:hover { color: var(--cobalt); }
+
+/* Statement */
+.statement { padding-block: clamp(3.5rem, 2rem + 8vw, 8rem) clamp(3rem, 2rem + 4vw, 5rem); }
+.statement h1 {
+  font-size: clamp(2.25rem, 1.2rem + 4.4vw, 5.1rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 17ch;
+}
+.statement .lede {
+  margin: 2rem 0 0; max-width: var(--measure);
+  font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem); color: var(--slate);
+}
+.statement .lede strong { color: var(--ink); font-weight: 600; }
+.reach { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin-top: 2rem; font-weight: 600; }
+
+/* Section heads */
+section { padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); border-top: 0.0625rem solid var(--rule); }
+.head { display: grid; gap: 0.5rem; margin-bottom: 2.5rem; max-width: var(--measure); }
+.head h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; }
+.head p { margin: 0; color: var(--slate); }
+
+/* The ledger: one row per project, with the layers of the system I built myself. */
+.ledger { list-style: none; margin: 0; padding: 0; }
+.layers-key, .row {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr) 18rem;
+  column-gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+}
+.layers-key {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--paper);
+  padding-block: 0.6rem; font-size: 0.8rem; color: var(--slate);
+  border-bottom: 0.0625rem solid var(--rule);
+}
+.layers-key .cols { grid-column: 3; }
+.cols { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; }
+.row { padding-block: 1.35rem; border-bottom: 0.0625rem solid var(--rule); align-items: start; }
+.row .year { color: var(--slate); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+.row h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+.row h3 a { text-decoration: none; }
+.row h3 a:hover { text-decoration: underline; }
+.row p { margin: 0.35rem 0 0; max-width: 34rem; color: var(--slate); }
+.status { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; font-size: 0.875rem; color: var(--slate); }
+.status::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: currentColor; }
+.status.live::before { background: var(--live); }
+.status.building::before { background: var(--building); }
+.status.research::before { background: var(--research); }
+.status.retired::before { background: var(--retired); }
+
+/* A track across five layers. --from/--to are 1-based columns; dots sit on layers built. */
+.track {
+  position: relative; display: grid; grid-template-columns: repeat(5, 1fr);
+  align-items: center; min-block-size: 2rem; margin-top: 0.1rem;
+}
+.track::before {
+  content: ""; position: absolute; inset-block: 50% auto; block-size: 0.1875rem; translate: 0 -50%; border-radius: 1rem;
+  inset-inline-start: calc((var(--from) - 0.5) * 20%);
+  inline-size: calc((var(--to) - var(--from)) * 20%);
+  background: var(--ink);
+}
+.track span { justify-self: center; inline-size: 0.8rem; block-size: 0.8rem; border-radius: 50%; position: relative; }
+.track span.on { background: var(--ink); box-shadow: 0 0 0 0.25rem var(--paper); }
+.track span.skip { background: var(--paper); border: 0.1875rem solid var(--ink); }
+.track span.off { inline-size: 0.3rem; block-size: 0.3rem; background: var(--rule); }
+.row:hover .track::before, .row:hover .track span.on, .row:focus-within .track::before, .row:focus-within .track span.on { background: var(--cobalt); }
+.row:hover .track span.skip, .row:focus-within .track span.skip { border-color: var(--cobalt); }
+
+@media (max-width: 44em) {
+  .layers-key, .row { grid-template-columns: 3.25rem minmax(0, 1fr); }
+  .layers-key .cols, .row .track { grid-column: 2; }
+  .layers-key .lead { display: none; }
+  .row .track { margin-top: 0.9rem; }
+  .layers-key { font-size: 0.72rem; }
+}
+
+/* Experience: a real sequence, so years lead. */
+.jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; max-width: 46rem; }
+.jobs li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.5rem; }
+.jobs .when { color: var(--slate); font-variant-numeric: tabular-nums; }
+.jobs h3 { font-size: 1.15rem; font-weight: 700; }
+.jobs .org { color: var(--slate); font-weight: 400; }
+.jobs p { margin: 0.35rem 0 0; color: var(--slate); }
+.study { margin-top: 2.5rem; color: var(--slate); max-width: var(--measure); }
+@media (max-width: 36em) { .jobs li { grid-template-columns: 1fr; row-gap: 0.15rem; } }
+
+/* Principles */
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.25rem 3rem; margin: 0; }
+.ways div { max-width: 24rem; }
+.ways dt { font-weight: 700; font-size: 1.15rem; }
+.ways dd { margin: 0.35rem 0 0; color: var(--slate); }
+
+/* Contact */
+.contact .big {
+  display: inline-block; margin-top: 0.5rem;
+  font-size: clamp(1.6rem, 1rem + 2.6vw, 3rem); font-weight: 750; letter-spacing: -0.025em;
+  overflow-wrap: anywhere; text-decoration-thickness: 0.06em;
+}
+footer { padding-block: 2rem 3rem; color: var(--slate); font-size: 0.9rem; border-top: 0.0625rem solid var(--rule); }
+
+/* One entrance: the tracks draw in once, left to right, when the page loads. */
+@media (prefers-reduced-motion: no-preference) {
+  .track::before { transform-origin: left; animation: draw 700ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 55ms + 150ms); }
+  @keyframes draw { from { transform: scaleX(0); } }
+}
+@media print {
+  .layers-key { position: static; }
+  .mast nav, .reach { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <a class="name" href="/">Essam Gouda</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#how">How I work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="statement">
+      <h1>I build whole systems, from the hardware to the screen you use.</h1>
+      <p class="lede">I'm a <strong>senior ML engineer</strong> in Canada working on multi-agent systems and 3D retrieval. Outside work I run a self-hosted lab of about forty apps, train bots that win card games, and ship small products under <strong>Bokra Labs</strong>. Every one of them is kept small enough to explain in a sentence.</p>
+      <p class="reach">
+        <a href="mailto:essamgouda97@gmail.com">essamgouda97@gmail.com</a>
+        <a href="https://github.com/essamgouda97">GitHub</a>
+      </p>
+    </div>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="head">
+        <h2 id="work-title">Work</h2>
+        <p>Each track runs from hardware on the left to the interface on the right. A solid dot is a layer I built myself; a hollow one is a layer the system uses that someone else made.</p>
+      </div>
+
+      <div class="layers-key" aria-hidden="true">
+        <span class="lead">Year</span>
+        <div class="cols"><span>Hardware</span><span>Infra</span><span>Backend</span><span>ML</span><span>Interface</span></div>
+      </div>
+      <ol class="ledger" reversed>
+        <li class="row" style="--i:0">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://essamgouda97.github.io/estimation-arena/">Estimation Arena</a></h3>
+            <p>A ladder where bots play the card game Estimation every night. My own bot, trained by self-play, holds first place.</p>
+            <span class="status live">Live</span>
+          </div>
+          <div class="track" style="--from:3;--to:5" role="img" aria-label="Built: backend, ML, interface"><span class="off"></span><span class="off"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        </li>
+        <li class="row" style="--i:1">
+          <span class="year">2026</span>
+          <div>
+            <h3>Home Twin</h3>
+            <p>A true-scale 3D model of my home that switches the lamps, shows the appliances and finds my devices room by room over Bluetooth.</p>
+            <span class="status live">Live, private</span>
+          </div>
+          <div class="track" style="--from:1;--to:5" role="img" aria-label="Built: hardware, infra, backend, interface"><span class="on"></span><span class="on"></span><span class="on"></span><span class="skip"></span><span class="on"></span></div>
+        </li>
+        <li class="row" style="--i:2">
+          <span class="year">2026</span>
+          <div>
+            <h3>ggCAD</h3>
+            <p>Describe a part and it builds real CAD geometry, checks it against the printer, and reads measurements straight from a Bluetooth caliper.</p>
+            <span class="status building">Building</span>
+          </div>
+          <div class="track" style="--from:1;--to:5" role="img" aria-label="Built: hardware, backend, ML, interface"><span class="on"></span><span class="skip"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        </li>
+        <li class="row" style="--i:3">
+          <span class="year">2026</span>
+          <div>
+            <h3>Mizan</h3>
+            <p>Egypt's budget, debt and parliament data in one place. Every figure cites its source, and agents refresh it every six hours.</p>
+            <span class="status building">Rebuilding</span>
+          </div>
+          <div class="track" style="--from:3;--to:5" role="img" aria-label="Built: backend, ML, interface"><span class="off"></span><span class="off"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        </li>
+        <li class="row" style="--i:4">
+          <span class="year">2026</span>
+          <div>
+            <h3>Inside a Model</h3>
+            <p>Six interactive lessons on how a small language model works inside, from the logit lens to circuits, running on my own GPU.</p>
+            <span class="status research">Research</span>
+          </div>
+          <div class="track" style="--from:2;--to:5" role="img" aria-label="Built: infra, ML, interface"><span class="off"></span><span class="on"></span><span class="skip"></span><span class="on"></span><span class="on"></span></div>
+        </li>
+        <li class="row" style="--i:5">
+          <span class="year">2026</span>
+          <div>
+            <h3>GG Research</h3>
+            <p>A local lab where AI agents scout Kaggle problems, write the code and run each experiment in isolation.</p>
+            <span class="status research">Research</span>
+          </div>
+          <div class="track" style="--from:2;--to:4" role="img" aria-label="Built: infra, backend, ML"><span class="off"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="off"></span></div>
+        </li>
+        <li class="row" style="--i:6">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://recharj.ca/">Recharj</a></h3>
+            <p>Power-bank rental stations around Calgary. I built and run the public site.</p>
+            <span class="status live">Live</span>
+          </div>
+          <div class="track" style="--from:2;--to:5" role="img" aria-label="Built: infra, interface"><span class="off"></span><span class="on"></span><span class="skip"></span><span class="skip"></span><span class="on"></span></div>
+        </li>
+        <li class="row" style="--i:7">
+          <span class="year">2025</span>
+          <div>
+            <h3>Home lab</h3>
+            <p>About forty self-hosted apps behind one sign-in, a generated launcher and a shared UI library, with a VPN and a firewall that fails closed. This site runs on it.</p>
+            <span class="status live">Live, private</span>
+          </div>
+          <div class="track" style="--from:1;--to:5" role="img" aria-label="Built: hardware, infra, backend, interface"><span class="on"></span><span class="on"></span><span class="on"></span><span class="skip"></span><span class="on"></span></div>
+        </li>
+        <li class="row" style="--i:8">
+          <span class="year">2025</span>
+          <div>
+            <h3>Microduck</h3>
+            <p>A small walking robot. Rust services own the motors; models choose its goals through a narrow, typed interface.</p>
+            <span class="status building">Building</span>
+          </div>
+          <div class="track" style="--from:1;--to:4" role="img" aria-label="Built: hardware, backend, ML"><span class="on"></span><span class="skip"></span><span class="on"></span><span class="on"></span><span class="off"></span></div>
+        </li>
+        <li class="row" style="--i:9">
+          <span class="year">2026</span>
+          <div>
+            <h3>Shabti Fleet</h3>
+            <p>An AI dispatcher that worked with truck drivers over Telegram.</p>
+            <span class="status retired">Retired</span>
+          </div>
+          <div class="track" style="--from:3;--to:5" role="img" aria-label="Built: backend, ML, interface"><span class="off"></span><span class="off"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        </li>
+        <li class="row" style="--i:10">
+          <span class="year">2025</span>
+          <div>
+            <h3>Santagrams.ai</h3>
+            <p>Personal video messages from Santa, generated from text and launched with a TikTok campaign.</p>
+            <span class="status retired">Retired</span>
+          </div>
+          <div class="track" style="--from:4;--to:5" role="img" aria-label="Built: ML, interface"><span class="off"></span><span class="off"></span><span class="off"></span><span class="on"></span><span class="on"></span></div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="head">
+        <h2 id="experience-title">Experience</h2>
+      </div>
+      <ol class="jobs">
+        <li>
+          <span class="when">2025 to now</span>
+          <div>
+            <h3>Senior ML Engineer <span class="org">at Colab Software</span></h3>
+            <p>Multi-agent systems for internal automation and the product, and pipelines for 2D and 3D model similarity and retrieval.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2022 to 2025</span>
+          <div>
+            <h3>ML Engineer <span class="org">at Monsters, Aliens, Robots and Zombies</span></h3>
+            <p>Made a core path 40 times faster in Rust, built the GenAI pipelines on Argo, served models on Triton, and took test coverage from 40% to over 85%.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2020 to 2022</span>
+          <div>
+            <h3>Software Developer <span class="org">at Opus Energy Consultants</span></h3>
+            <p>Trained a vision transformer that classifies audio and video at 96% accuracy, and shipped it on a Jetson Nano with TensorRT.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2019 to 2020</span>
+          <div>
+            <h3>Software Developer <span class="org">at PinterEC Technology</span></h3>
+            <p>Ran the hardware and software of a 360° camera rig that kept video and audio in sync within 10 ms.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="study">MEng in Computer Engineering, University of Alberta. BEng in Electrical and Electronic Engineering, University of Nottingham.</p>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <div class="head">
+        <h2 id="how-title">How I work</h2>
+      </div>
+      <dl class="ways">
+        <div>
+          <dt>Own it end to end</dt>
+          <dd>What runs in production is exactly what was merged, and I check that it is. No half-finished handoffs.</dd>
+        </div>
+        <div>
+          <dt>Write the prediction first</dt>
+          <dd>Before an experiment runs, it gets a threshold. If the result misses, the idea is dropped, however much I liked it.</dd>
+        </div>
+        <div>
+          <dt>Keep the seams clean</dt>
+          <dd>Code and design should read like plain English, with parts that can be swapped without a rewrite.</dd>
+        </div>
+        <div>
+          <dt>Stay lean</dt>
+          <dd>One page, one service and one database file is often the right answer. Extra layers have to earn their place.</dd>
+        </div>
+        <div>
+          <dt>Run it yourself</dt>
+          <dd>Open source and self-hosted by default. This page is served from a machine in my house.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="head">
+        <h2 id="contact-title">Building something that needs the whole stack?</h2>
+        <p>Write to me. I read every message.</p>
+      </div>
+      <a class="big" href="mailto:essamgouda97@gmail.com">essamgouda97@gmail.com</a>
+    </section>
+  </main>
+
+  <footer>Essam Gouda, 2026. Hand-written HTML, served from home through Cloudflare.</footer>
+</div>
+</body>
+</html>

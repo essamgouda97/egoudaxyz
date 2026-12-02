@@ -1,25 +1,9 @@
-# Codex Instructions
+# Working on egouda.xyz
 
-This is Essam Gouda's personal SvelteKit 5 site: blog, portfolio, and services pages.
-
-Use `CLAUDE.md` as shared repo context when you need broader architecture, deployment, or project conventions. Codex-specific instructions in this file take precedence.
-
-## Repo Rules
-
-- Use `npm` for frontend commands.
-- Do not push, deploy, or promote changes to production unless explicitly asked.
-- Do not start the dev server unless the user asks. Prefer compile and check commands for validation.
-- Keep boilerplate and unrelated refactors minimal.
-
-## Codex Skills
-
-Repo-local Codex skills live in `.codex/skills/`.
-
-- Blog writing: when the user invokes `/blog`, `$blog`, `blog new`, `blog edit`, or asks to create, draft, proofread, or edit a site blog post, read and follow `.codex/skills/blog/SKILL.md`.
-- Arabify: when the user invokes `/arabify`, `$arabify`, or asks to translate a blog post to Egyptian Arabic, read and follow `.codex/skills/arabify/SKILL.md`.
-
-## Blog Paths
-
-- English posts: `src/lib/blog/*.md`
-- Arabic translations: `src/lib/blog/ar/*.md`
-- The app supports both `description` and older `excerpt` frontmatter fields.
+- The site is `site/index.html` plus fonts and a favicon. Keep it hand-written: no
+  framework, no build step, no third-party scripts, fonts or analytics.
+- Before changing the look, use the frontend-design skill and Google's modern-web-guidance
+  skill, then review screenshots at 375 px and 1280 px in light and dark.
+- Only public facts. Do not add home-server URLs, the home layout, family members, the café,
+  client or acquisition work.
+- `main` is production. Deploy only merged `main` and hash-check the live file.
