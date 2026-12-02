@@ -7,9 +7,9 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = (t) => 1 - Math.pow(1 - clamp(t), 3);
 const TAU = Math.PI * 2;
 
-function fit(canvas) {
+function fit(canvas, cap = 1.5) {
   const r = canvas.getBoundingClientRect();
-  const d = Math.min(2, devicePixelRatio || 1);
+  const d = Math.min(cap, devicePixelRatio || 1);
   canvas.width = Math.max(1, Math.round(r.width * d));
   canvas.height = Math.max(1, Math.round(r.height * d));
   const x = canvas.getContext('2d');
@@ -17,7 +17,7 @@ function fit(canvas) {
   return { x, W: r.width, H: r.height, d };
 }
 function ink(x, colour, blur = 8, width = 1.4) {
-  x.strokeStyle = colour; x.fillStyle = colour; x.shadowColor = colour; x.shadowBlur = blur; x.lineWidth = width;
+  x.strokeStyle = colour; x.fillStyle = colour; x.shadowBlur = 0; x.lineWidth = width;  // blur is far too expensive per frame
   x.lineCap = 'round'; x.lineJoin = 'round';
 }
 function poly(x, pts, close = false) {
@@ -31,14 +31,17 @@ function label(x, text, px, py, colour, size = 13, align = 'center', family = 'H
 /* ---------- Hero: space-colonisation growth from the server ---------- */
 function hero() {
   const canvas = document.getElementById('grow');
-  let s, off, o, nodes, food, pulses, frame = 0, running = true, lastFeed = 0, width = 0;
+  let s, off, o, nodes, grid, food, pulses, frame = 0, running = true, lastFeed = 0, width = 0, done = false;
+  const CELL = 150;
+  const key = (x, y) => Math.floor(x / CELL) + ',' + Math.floor(y / CELL);
+  function add(n) { nodes.push(n); const k = key(n.x, n.y); (grid.get(k) || grid.set(k, []).get(k)).push(nodes.length - 1); }
 
   function reset() {
     s = fit(canvas); width = s.W;
     off = document.createElement('canvas'); off.width = canvas.width; off.height = canvas.height;
     o = off.getContext('2d'); o.setTransform(s.d, 0, 0, s.d, 0, 0);
     const { W, H } = s;
-    nodes = [{ x: W / 2, y: H - 14, p: -1 }];
+    nodes = []; grid = new Map(); add({ x: W / 2, y: H - 14, p: -1 });
     food = []; pulses = [];
     // A trunk of food straight up from the server, so growth always has somewhere to start.
     for (let y = H - 40; y > H * 0.08; y -= 34) food.push({ x: W / 2 + Math.sin(y / 70) * W * 0.08 + (Math.random() - 0.5) * 20, y });
@@ -58,17 +61,20 @@ function hero() {
     }
   }
   function segment(a, b) {
-    ink(o, 'rgba(166,255,203,0.62)', 6, 1);
-    o.beginPath(); o.moveTo(a.x, a.y); o.lineTo(b.x, b.y); o.stroke();
+    o.shadowBlur = 0; o.lineCap = 'round';
+    o.beginPath(); o.moveTo(a.x, a.y); o.lineTo(b.x, b.y);
+    o.strokeStyle = 'rgba(166,255,203,0.07)'; o.lineWidth = 5; o.stroke();
+    o.strokeStyle = 'rgba(166,255,203,0.62)'; o.lineWidth = 1; o.stroke();
   }
   function grow() {
     if (!food.length) return false;
     const reach = 150 * 150, eat = 9 * 9, pull = new Map();
     for (let i = food.length - 1; i >= 0; i--) {
       const f = food[i]; let best = -1, bd = reach;
-      for (let j = 0; j < nodes.length; j++) {
-        const dx = f.x - nodes[j].x, dy = f.y - nodes[j].y, q = dx * dx + dy * dy;
-        if (q < bd) { bd = q; best = j; }
+      const cx = Math.floor(f.x / CELL), cy = Math.floor(f.y / CELL);
+      for (let gx = cx - 1; gx <= cx + 1; gx++) for (let gy = cy - 1; gy <= cy + 1; gy++) {
+        const cell = grid.get(gx + ',' + gy); if (!cell) continue;
+        for (const j of cell) { const dx = f.x - nodes[j].x, dy = f.y - nodes[j].y, q = dx * dx + dy * dy; if (q < bd) { bd = q; best = j; } }
       }
       if (best < 0) continue;
       if (bd < eat) { food.splice(i, 1); continue; }
@@ -80,7 +86,7 @@ function hero() {
       const l = Math.hypot(v[0], v[1]); if (l < 0.2) return;
       const a = nodes[j];
       const b = { x: a.x + (v[0] / l) * 3.2 + (Math.random() - 0.5) * 0.5, y: a.y + (v[1] / l) * 3.2 + (Math.random() - 0.5) * 0.5, p: j };
-      nodes.push(b); segment(a, b); grew = true;
+      add(b); segment(a, b); grew = true;
     });
     return grew;
   }
@@ -94,14 +100,15 @@ function hero() {
     }
     pulses = pulses.filter((p) => {
       p.k += 0.7; const n = nodes[p.path[Math.floor(p.k)]]; if (!n) return false;
-      ink(x, C.chant, 14); x.beginPath(); x.arc(n.x, n.y, 2.2, 0, TAU); x.fill(); return true;
+      x.shadowBlur = 0; x.fillStyle = 'rgba(242,160,61,0.22)'; x.beginPath(); x.arc(n.x, n.y, 6, 0, TAU); x.fill();
+      x.fillStyle = C.chant; x.beginPath(); x.arc(n.x, n.y, 2, 0, TAU); x.fill(); return true;
     });
-    ink(x, C.copper, 18, 1); x.beginPath(); x.roundRect(W / 2 - 60, H - 16, 120, 10, 5); x.fill();
+    x.shadowBlur = 0; x.fillStyle = C.copper; x.beginPath(); x.roundRect(W / 2 - 60, H - 16, 120, 10, 5); x.fill();
   }
   function loop() {
     frame++;
     if (running) {
-      if (!still && frame % 2 === 0) grow();
+      if (!still && !done) done = !grow() && food.length === 0;
       draw();
     }
     requestAnimationFrame(loop);
@@ -110,6 +117,7 @@ function hero() {
     const t = performance.now(); if (t - lastFeed < 80 || food.length > 600) return; lastFeed = t;
     const r = canvas.getBoundingClientRect();
     for (let i = 0; i < 3; i++) food.push({ x: e.clientX - r.left + (Math.random() - 0.5) * 50, y: e.clientY - r.top + (Math.random() - 0.5) * 50 });
+    done = false;
   });
   new IntersectionObserver(([e]) => { running = e.isIntersecting; }).observe(canvas);
   addEventListener('resize', () => { if (Math.abs(canvas.getBoundingClientRect().width - width) > 40) { reset(); if (still) while (grow()); } });
@@ -121,15 +129,19 @@ function hero() {
 /* ---------- The thread down the page ---------- */
 function spine() {
   const journey = document.querySelector('.journey'), bar = journey.querySelector('.spine i');
-  let shown = still ? 1 : 0;
-  const loop = () => {
-    const r = journey.getBoundingClientRect();
-    const target = clamp((innerHeight * 0.75 - r.top) / r.height);
-    shown += (target - shown) * (still ? 1 : 0.06);
-    bar.style.setProperty('--grown', shown.toFixed(4));
-    requestAnimationFrame(loop);
+  let top = 0, height = 1, shown = still ? 1 : 0, target = shown, ticking = false;
+  const measure = () => { const r = journey.getBoundingClientRect(); top = r.top + scrollY; height = r.height; update(); };
+  const update = () => { target = clamp((scrollY + innerHeight * 0.75 - top) / height); if (!ticking) { ticking = true; requestAnimationFrame(step); } };
+  const step = () => {
+    shown += (target - shown) * (still ? 1 : 0.12);
+    if (Math.abs(target - shown) < 0.0005) shown = target;
+    bar.style.transform = `scaleY(${shown.toFixed(4)})`;
+    ticking = shown !== target; if (ticking) requestAnimationFrame(step);
   };
-  loop();
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  measure();
   const seen = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } }), { threshold: 0.25 });
   document.querySelectorAll('.spec').forEach((el) => seen.observe(el));
 }
@@ -237,7 +249,7 @@ const specimens = {
         const v = Math.exp(-((j - focus) ** 2) / 1.4) + (j === 0 ? 0.35 : 0); row.push(v); sum += v;
       }
       row.forEach((v, j) => {
-        const a = v / sum; x.shadowBlur = a > 0.4 ? 10 : 0; x.shadowColor = C.fox;
+        const a = v / sum; x.shadowBlur = 0;
         x.fillStyle = `rgba(166,255,203,${0.08 + a * 0.85})`;
         x.beginPath(); x.roundRect(ox + j * cell + 1, oy + i * cell + 1, cell - 2, cell - 2, 3); x.fill();
       });
@@ -356,7 +368,7 @@ const specimens = {
     const level = ((t * 0.09) % 1.25) * 5;
     for (let i = 0; i < 5; i++) {
       const fill = clamp(level - i), y = by + bh - (i + 1) * (bh / 5.4);
-      x.shadowBlur = fill > 0.95 ? 14 : 0; x.shadowColor = C.fox;
+      x.shadowBlur = 0;
       x.fillStyle = `rgba(166,255,203,${0.08 + 0.75 * fill})`;
       x.beginPath(); x.roundRect(bx + 10, y, bw - 20, bh / 5.4 - 8, 4); x.fill();
     }
@@ -389,8 +401,9 @@ function copyAddress() {
   const button = document.getElementById('copy'), status = document.getElementById('copied');
   button.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText('egouda@bokralabs.com'); button.textContent = 'Copied'; status.textContent = 'Email address copied'; }
-    catch { button.textContent = 'Select the address to copy'; }
-    setTimeout(() => { button.textContent = 'Copy address'; status.textContent = ''; }, 2400);
+    catch { button.textContent = 'Copy failed'; }
+    button.classList.add('done');
+    setTimeout(() => { button.textContent = 'Copy address'; button.classList.remove('done'); status.textContent = ''; }, 2400);
   });
 }
 
