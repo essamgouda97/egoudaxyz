@@ -35,4 +35,22 @@ deploy and verify commands. Merge to `main`, then deploy that exact commit.
 - Contact: egouda@bokralabs.com (Bokra Labs).
 - `site/models/microduck.bin` is the real Microduck robot (Pollen Robotics, CC BY-NC-SA,
   credited on the page), merged and simplified by `tools/export_microduck.py` on the home
-  server with the microduck lab's MuJoCo venv (see the script's docstring).
+  server with the microduck lab's MuJoCo venv (see the script's docstring). The page loads
+  `site/models/microduck.pack` instead: the same mesh, gzip-packed with its outline edges
+  precomputed (227 KB instead of 414 KB, and no edge search on the phone). After re-exporting,
+  rebuild it with `npm install --no-save meshoptimizer@0.25` and
+  `node tools/pack_microduck.mjs site/models/microduck.bin site/models/microduck.pack`.
+
+## Keep the 3D light on phones
+
+The owner likes the 3D but not a hot phone. `site/journey.js` follows these rules; keep them:
+
+- Draw only while something changes: every frame while flying between stops or growing, 30 a
+  second for the slow ambient motion, and nothing after 20 s without scroll, touch, mouse or
+  key (any of those wakes it). Nothing draws in a hidden tab; reduced motion draws on scroll only.
+- Objects animate only while they are in view, and their motion uses elapsed time, not frames.
+- At most 1.5 device pixels per CSS pixel and about 3.2 million pixels; no canvas antialias
+  (the bloom composer's target never used it).
+- The title is plain HTML and paints before any 3D work; start-up work yields between pieces.
+- Measure before and after on a 375×812 phone with 4× CPU slowdown: idle frames a second, DOM
+  changes a second, long animation frames, LCP and CLS.

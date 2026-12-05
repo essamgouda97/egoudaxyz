@@ -30,7 +30,7 @@ body { margin: 0; color: var(--birch); font-family: "Geologica", system-ui, sans
 canvas#world { position: fixed; inset: 0; width: 100vw; height: 100lvh; display: block; }
 .track { position: relative; pointer-events: none; }
 .track > div { height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; }
-.stop[data-stop="0"] { max-width: min(60rem, 90vw); }
+.stop[data-stop="0"] { max-width: min(60rem, 90vw); opacity: 1; }  /* the title shows before any script runs */
 .stop { position: fixed; left: clamp(1.25rem, 5vw, 5rem); bottom: clamp(5rem, 14vh, 9rem); max-width: min(30rem, 86vw); opacity: 0; pointer-events: none; will-change: opacity, transform; }
 .stop.on { pointer-events: auto; }
 .stop h1, .stop h2 { margin: 0; font-family: "Handjet", sans-serif; font-weight: 500; line-height: 0.95; }
@@ -71,6 +71,6 @@ canvas#world { position: fixed; inset: 0; width: 100vw; height: 100lvh; display:
 
 <p class="hint" id="hint">Scroll to descend</p>
 <div class="track" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
-<script type="module" src="/journey.js?v=11"></script>
+<script type="module" src="/journey.js?v=12"></script>
 </body>
 </html>

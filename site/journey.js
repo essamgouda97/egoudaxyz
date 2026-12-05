@@ -1,6 +1,8 @@
 // egouda.xyz: one continuous 3D world. Scrolling flies the camera down a spiral around glowing
 // mycelium, stopping at each project, to the server everything grows from. Native scroll snap
 // settles each swipe on a stop; the camera follows with eased, frame-rate independent inertia.
+// Phones come first: the world draws only while something moves (see "frames" below), the
+// heavy building waits until the title has painted, and the robot arrives pre-packed.
 import * as THREE from '/vendor/three/three.module.min.js';
 import { EffectComposer } from '/vendor/three/postprocessing/EffectComposer.js';
 import { RenderPass } from '/vendor/three/postprocessing/RenderPass.js';
@@ -13,13 +15,19 @@ const glow = (c, k) => c.clone().multiplyScalar(k);
 const smooth = (u) => u * u * u * (u * (u * 6 - 15) + 10);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const R = Math.random;
+const nextPaint = () => new Promise((done) => requestAnimationFrame(() => setTimeout(done, 0))); // let the browser show the page first
+
+await nextPaint(); // the title and text are plain HTML; paint them before any 3D work
 
 /* ---------- renderer, scene, bloom ---------- */
 const canvas = document.getElementById('world');
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+// No antialias: the scene renders into the bloom composer's own target, so canvas MSAA never
+// touched it, it only cost memory. Default power preference keeps laptops on the efficient GPU.
+try { renderer = new THREE.WebGLRenderer({ canvas }); }
 catch (error) { document.documentElement.classList.add('nogl'); throw error; } // no WebGL: plain text page
-renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1));
+// At most 1.5 device pixels per CSS pixel, and at most ~3.2 million pixels on big screens.
+const pixelRatio = (w, h) => Math.max(1, Math.min(1.5, devicePixelRatio || 1, Math.sqrt(3.2e6 / (w * h))));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene();
 scene.background = BG;
@@ -66,7 +74,9 @@ function mycelium() {
   }
   for (let y = -72; y < 14; y += 2.2) food.push(V3(Math.sin(y * 0.11) * 3 + (R() - 0.5), y, Math.cos(y * 0.09) * 2 + (R() - 0.5))); // a trunk, so growth always starts
   const nodes = [{ p: V3(0, -74, 0), parent: -1, depth: 0 }];
-  const CELL = 10, grid = new Map(), keyOf = (v) => `${Math.floor(v.x / CELL)},${Math.floor(v.y / CELL)},${Math.floor(v.z / CELL)}`;
+  // Spatial hash with number keys (string keys made this loop the slowest part of the page load).
+  const CELL = 10, grid = new Map(), cellKey = (x, y, z) => ((x + 512) * 1024 + (y + 512)) * 1024 + (z + 512);
+  const keyOf = (v) => cellKey(Math.floor(v.x / CELL), Math.floor(v.y / CELL), Math.floor(v.z / CELL));
   grid.set(keyOf(nodes[0].p), [0]);
   const add = (n) => { nodes.push(n); const k = keyOf(n.p); (grid.get(k) || grid.set(k, []).get(k)).push(nodes.length - 1); };
   const reach = 12 * 12, eat = 2.2 * 2.2, step = 1.3;
@@ -76,7 +86,7 @@ function mycelium() {
       const f = food[i]; let best = -1, bd = reach;
       const cx = Math.floor(f.x / CELL), cy = Math.floor(f.y / CELL), cz = Math.floor(f.z / CELL);
       for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) {
-        const cell = grid.get(`${cx + a},${cy + b},${cz + c}`); if (!cell) continue;
+        const cell = grid.get(cellKey(cx + a, cy + b, cz + c)); if (!cell) continue;
         for (const j of cell) { const q = nodes[j].p.distanceToSquared(f); if (q < bd) { bd = q; best = j; } }
       }
       if (best < 0) continue;
@@ -103,7 +113,9 @@ function mycelium() {
   scene.add(lines);
   return { nodes, lines, segments: nodes.length - 1 };
 }
+await nextPaint(); // split the start-up work into short pieces so the page stays responsive
 const net = mycelium();
+await nextPaint();
 
 /* ---------- pulses: amber light travelling from the machine out to the tips ---------- */
 const PULSES = still ? 0 : 44;
@@ -133,7 +145,8 @@ function label(text, colour) { // a canvas sprite for small live readouts
   s.userData.set(text); return s;
 }
 const place = (group, k) => { group.position.copy(STOPS[k].obj); group.lookAt(STOPS[k].cam.x, STOPS[k].obj.y, STOPS[k].cam.z); scene.add(group); return group; };
-const animate = [];
+// Each object's motion runs only while the object is in view.
+const animate = [], every = (k, fn) => animate.push({ k, fn });
 
 // 1. Estimation Arena: a fan of cards; the middle one is my bot.
 {
@@ -143,7 +156,7 @@ const animate = [];
     card.position.set((i - 2) * 2.2, Math.abs(i - 2) * -0.5, i * 0.2); card.rotation.z = (2 - i) * 0.16; g.add(card);
   }
   const crown = label('#1', '#f2a03d'); crown.position.set(0, 5.6, 0.6); g.add(crown);
-  animate.push((t) => { g.rotation.y += Math.sin(t * 0.25) * 0.0015; g.children.forEach((c, i) => { if (i < 5) c.position.y = Math.abs(i - 2) * -0.5 + Math.sin(t * 0.6 + i) * 0.15; }); });
+  every(1, (t, dt) => { g.rotation.y += Math.sin(t * 0.25) * 0.09 * dt; g.children.forEach((c, i) => { if (i < 5) c.position.y = Math.abs(i - 2) * -0.5 + Math.sin(t * 0.6 + i) * 0.15; }); });
 }
 // 2. Home Twin: an invented cutaway house (never the real layout), a lamp, a drifting phone.
 {
@@ -155,7 +168,7 @@ const animate = [];
   const spill = new THREE.Mesh(new THREE.ConeGeometry(3.2, 4, 24, 1, true), new THREE.MeshBasicMaterial({ color: CHANT, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); spill.position.set(-3.5, -1, 0); g.add(spill);
   const phone = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 8), new THREE.MeshBasicMaterial({ color: glow(BIRCH, 2.5) })); g.add(phone);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.05, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: glow(BIRCH, 1.8), transparent: true, side: THREE.DoubleSide, depthWrite: false })); g.add(ring);
-  animate.push((t) => {
+  every(2, (t) => {
     const on = 0.5 - 0.5 * Math.cos(t * 0.5);
     bulb.material.color.copy(glow(CHANT, 0.3 + 2.4 * on)); spill.material.opacity = 0.03 + 0.16 * on;
     const k = 0.5 - 0.5 * Math.cos(t * 0.22); phone.position.set(-4 + 9 * k, -2.6, Math.sin(t * 0.3) * 2);
@@ -173,25 +186,37 @@ const animate = [];
   const hole = new THREE.Path(); hole.absarc(0, 0, 1.1, 0, Math.PI * 2, true); hex.holes.push(hole);
   const nut = solid(new THREE.ExtrudeGeometry(hex, { depth: 1.6, bevelEnabled: false, curveSegments: 24 }).center(), BIRCH, 1.6, 30); nut.position.set(-3.6, -3.6, 0); g.add(nut);
   let last = 0;
-  animate.push((t) => {
+  every(3, (t) => {
     const mm = 4.6 + 0.45 * (0.5 + 0.5 * Math.sin(t * 0.35)) ** 2; // closes on the part, then opens a little
     jaw.position.set(-6.5 + mm * 1.06, -2.9, 0); nut.rotation.y = t * 0.3;
     if (t - last > 0.15) { last = t; read.userData.set(`${(mm * 4.93).toFixed(2)} mm`); }
   });
 }
-// 4. Microduck: the real robot's geometry (Pollen Robotics, CC BY-NC-SA), loaded lazily.
-{
-  const g = place(new THREE.Group(), 4);
-  fetch('/models/microduck.bin').then((r) => r.arrayBuffer()).then((buf) => {
-    const [nv, nf] = new Uint32Array(buf, 0, 2);
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(new Int16Array(buf, 8, nv * 3), 3, true));
-    geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, 8 + nv * 6, nf * 3), 1));
-    geo.computeVertexNormals(); // without normals the lighting is NaN, and bloom smears NaN into black blocks
-    const duck = solid(geo, BIRCH, 1.2, 45); duck.scale.setScalar(12); duck.rotation.y = -Math.PI / 2; g.add(duck);
-  }).catch(() => {});
-  animate.push((t) => { g.position.y = STOPS[4].obj.y + Math.abs(Math.sin(t * 1.6)) * 0.3; g.rotation.y += 0.0025; });
+// 4. Microduck: the real robot's geometry (Pollen Robotics, CC BY-NC-SA), loaded after the first frame.
+// tools/pack_microduck.mjs packs it (gzip, delta-coded, outline edges precomputed; format in that file).
+const microduck = place(new THREE.Group(), 4);
+async function loadMicroduck() {
+  const res = await fetch('/models/microduck.pack');
+  if (!res.ok || !('DecompressionStream' in window)) return;
+  const buf = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const [nv, ni, ne] = new Uint32Array(buf, 0, 3), bytes = new Uint8Array(buf, 12);
+  let at = 0;
+  const block = (n) => { const lo = bytes.subarray(at, at + n), hi = bytes.subarray(at + n, at + 2 * n); at += 2 * n; return (i) => { const u = lo[i] | (hi[i] << 8); return (u >>> 1) ^ -(u & 1); }; };
+  const pv = block(nv * 3), pos = new Int16Array(nv * 3);
+  for (let c = 0; c < 3; c++) for (let i = 0, v = 0; i < nv; i++) { v += pv(c * nv + i); pos[i * 3 + c] = v; }
+  const tv = block(ni), tri = new Uint16Array(ni);
+  for (let i = 0, high = 0; i < ni; i++) { const v = high - tv(i); if (v === high) high++; tri[i] = v; }
+  const ev = block(ne), edges = new Uint16Array(ne);
+  for (let i = 0, a = 0; i < ne; i += 2) { a += ev(i); edges[i] = a; edges[i + 1] = a + ev(i + 1); }
+  const position = new THREE.BufferAttribute(pos, 3, true), body = new THREE.BufferGeometry(), outline = new THREE.BufferGeometry();
+  body.setAttribute('position', position); body.setIndex(new THREE.BufferAttribute(tri, 1));
+  body.computeVertexNormals(); // without normals the lighting is NaN, and bloom smears NaN into black blocks
+  outline.setAttribute('position', position); outline.setIndex(new THREE.BufferAttribute(edges, 1));
+  const duck = new THREE.Group(); duck.add(new THREE.Mesh(body, dark()), new THREE.LineSegments(outline, edgeMat(BIRCH, 1.2)));
+  duck.scale.setScalar(12); duck.rotation.y = -Math.PI / 2; microduck.add(duck);
+  redraw();
 }
+every(4, (t, dt) => { microduck.position.y = STOPS[4].obj.y + Math.abs(Math.sin(t * 1.6)) * 0.3; microduck.rotation.y += 0.15 * dt; });
 // 5. Inside a Model: an attention map as a field of glowing columns.
 {
   const g = place(new THREE.Group(), 5), n = 9, cells = [];
@@ -199,7 +224,7 @@ const animate = [];
   const bars = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 1, 0.9).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color: '#ffffff' }), cells.length);
   bars.rotation.x = -0.9; bars.position.set(-4, -3, 0); g.add(bars);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
-  animate.push((t) => {
+  every(5, (t) => {
     for (let i = 0; i < n; i++) {
       const focus = i - 1 - 1.6 * (0.5 + 0.5 * Math.sin(t * 0.3 + i * 0.7)); let sum = 0; const row = [];
       for (let j = 0; j <= i; j++) { const v = Math.exp(-((j - focus) ** 2) / 1.4) + (j === 0 ? 0.35 : 0); row.push(v); sum += v; }
@@ -211,6 +236,7 @@ const animate = [];
     }
     bars.instanceMatrix.needsUpdate = true; bars.instanceColor.needsUpdate = true;
   });
+  animate.at(-1).fn(0, 0); bars.computeBoundingSphere(); // pose it once, so view culling sees its real size
 }
 // 6. GG Research: a population of branching trees evolving toward a light. Weak ones fade and are replaced.
 {
@@ -229,7 +255,7 @@ const animate = [];
   };
   const trees = [-4.5, -1.5, 1.5, 4.5].map((x) => { const gen = genome(), b = build(gen, x), line = new THREE.LineSegments(b.geo, edgeMat(BIRCH, 1.5)); g.add(line); return { x, gen, ...b, line, grow: 0, fade: 1 }; });
   let clock = 0, phase = 'grow';
-  animate.push((t, dt) => {
+  every(6, (t, dt) => {
     light.position.set(Math.sin(t * 0.15) * 5, 7 + Math.sin(t * 0.23), 0);
     clock += dt;
     trees.forEach((tr) => { tr.grow = Math.min(tr.count, tr.grow + dt * tr.count / 4); tr.line.geometry.setDrawRange(0, Math.floor(tr.grow / 2) * 2); tr.line.material.opacity = tr.fade; });
@@ -255,15 +281,17 @@ const animate = [];
   const beam = new THREE.Group(); beam.position.y = 4.6; g.add(beam);
   beam.add(solid(new THREE.BoxGeometry(12, 0.35, 0.35)));
   const pans = [-6, 6].map((x, i) => { const p = new THREE.Group(); p.position.x = x; beam.add(p); const chain = wire(new THREE.ConeGeometry(1.8, 4, 3, 1, true), BIRCH, 1.2); chain.position.y = -2; p.add(chain); const dish = solid(new THREE.CylinderGeometry(2, 1.6, 0.4, 24), i ? CHANT : BIRCH, 2, 40); dish.position.y = -4.1; p.add(dish); return p; });
-  animate.push((t) => { beam.rotation.z = 0.12 * Math.sin(t * 0.3); pans.forEach((p) => (p.rotation.z = -beam.rotation.z)); });
+  every(7, (t) => { beam.rotation.z = 0.12 * Math.sin(t * 0.3); pans.forEach((p) => (p.rotation.z = -beam.rotation.z)); });
 }
 // 8. Recharj: a power bank filling cell by cell.
 {
   const g = place(new THREE.Group(), 8);
   g.add(wire(new THREE.BoxGeometry(5, 10, 2.2), BIRCH, 1.6));
-  const cells = Array.from({ length: 5 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.4, 1.4), new THREE.MeshBasicMaterial({ color: '#000' })); m.position.y = -3.8 + i * 1.9; g.add(m); return m; });
+  const cells = new THREE.InstancedMesh(new THREE.BoxGeometry(3.8, 1.4, 1.4), new THREE.MeshBasicMaterial({ color: '#ffffff' }), 5), m4 = new THREE.Matrix4(), c = new THREE.Color();
+  for (let i = 0; i < 5; i++) { cells.setMatrixAt(i, m4.makeTranslation(0, -3.8 + i * 1.9, 0)); cells.setColorAt(i, c.setRGB(0, 0, 0)); }
+  g.add(cells); // one draw call for all five cells
   const bolt = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V3(4.4, 3, 0), V3(3.4, 0.2, 0), V3(4.8, 0.2, 0), V3(3.8, -3, 0)]), edgeMat(CHANT, 2.4)); g.add(bolt);
-  animate.push((t) => { const level = ((t * 0.12) % 1.3) * 5; cells.forEach((m, i) => m.material.color.copy(BIRCH).multiplyScalar(0.04 + 1.5 * THREE.MathUtils.clamp(level - i, 0, 1))); });
+  every(8, (t) => { const level = ((t * 0.12) % 1.3) * 5; for (let i = 0; i < 5; i++) cells.setColorAt(i, c.copy(BIRCH).multiplyScalar(0.04 + 1.5 * THREE.MathUtils.clamp(level - i, 0, 1))); cells.instanceColor.needsUpdate = true; });
 }
 // 9. The machine: a server with forty breathing lights, where the network is rooted.
 {
@@ -272,53 +300,102 @@ const animate = [];
   const leds = new THREE.InstancedMesh(new THREE.SphereGeometry(0.22, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffffff' }), 40), m4 = new THREE.Matrix4(), c = new THREE.Color();
   for (let i = 0; i < 40; i++) { m4.setPosition(-4.2 + (i % 10) * 0.93, 3 - Math.floor(i / 10) * 2, 4.05); leds.setMatrixAt(i, m4); }
   g.add(leds); g.lookAt(STOPS[9].cam.x, g.position.y, STOPS[9].cam.z);
-  animate.push((t) => { for (let i = 0; i < 40; i++) { const b = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * (0.6 + (i % 7) * 0.08) + i)); leds.setColorAt(i, c.copy(i % 13 === 0 ? CHANT : FOX).multiplyScalar(b * 2.4)); } leds.instanceColor.needsUpdate = true; key.intensity = 60 + Math.sin(t * 0.8) * 12; });
+  every(9, (t) => { for (let i = 0; i < 40; i++) { const b = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * (0.6 + (i % 7) * 0.08) + i)); leds.setColorAt(i, c.copy(i % 13 === 0 ? CHANT : FOX).multiplyScalar(b * 2.4)); } leds.instanceColor.needsUpdate = true; key.intensity = 60 + Math.sin(t * 0.8) * 12; });
 }
 
 /* ---------- scroll → eased camera along the route ---------- */
 const overlays = [...document.querySelectorAll('.stop')], dots = [...document.querySelectorAll('.progress i')], hint = document.getElementById('hint');
-let target = 0, shown = 0, last = performance.now(), grown = still ? net.segments : 0;
+let target = 0, shown = 0, grown = still ? net.segments : 0;
 const readScroll = () => { const max = document.documentElement.scrollHeight - innerHeight; target = max > 0 ? scrollY / max : 0; };
-addEventListener('scroll', readScroll, { passive: true });
-function resize() {
-  const w = innerWidth, h = innerHeight;
-  renderer.setSize(w, h, false); composer.setSize(w, h); bloom.resolution.set(w / 2, h / 2);
+let drawnW = 0, drawnH = 0;
+function resize() { // size to the canvas box (100lvh), so a phone's sliding address bar doesn't rebuild the bloom buffers
+  const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+  if (w === drawnW && h === drawnH) return;
+  drawnW = w; drawnH = h;
+  const ratio = pixelRatio(w, h);
+  renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); composer.setPixelRatio(ratio); composer.setSize(w, h);
   camera.aspect = w / h; camera.fov = w < h ? 64 : 50; camera.updateProjectionMatrix();
+  redraw();
 }
-addEventListener('resize', resize); resize(); readScroll();
 dots.forEach((d, i) => d.addEventListener('click', () => scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * (i / (STOPS.length - 1)), behavior: still ? 'auto' : 'smooth' })));
 
 const segs = STOPS.length - 1, eased = (p) => { const s = Math.min(segs - 1e-6, p * segs), i = Math.floor(s); return (i + smooth(s - i)) / segs; };
 const camPos = V3(0, 0, 0), lookAt = V3(0, 0, 0), sway = V3(0, 0, 0);
+const frustum = new THREE.Frustum(), viewProjection = new THREE.Matrix4(), reach = new THREE.Sphere();
+const shownOpacity = overlays.map(() => -1);
+let worldTime = 0, firstFrame = true;
 
-function draw(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; const t = now / 1000;
+function draw(dt) {
+  worldTime += dt; const t = worldTime;
   shown += (target - shown) * (still ? 1 : 1 - Math.exp(-dt * 2.6));
+  if (Math.abs(target - shown) < 2e-5) shown = target; // settle exactly, so the loop can rest
   const u = eased(shown);
   camPath.getPoint(u, camPos); lookPath.getPoint(u, lookAt);
   if (!still) sway.set(Math.sin(t * 0.21) * 0.8, Math.sin(t * 0.17) * 0.6, 0);
   camera.position.copy(camPos).add(sway); camera.lookAt(lookAt);
+  camera.updateMatrixWorld();
+  frustum.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
 
   if (grown < net.segments) { grown = Math.min(net.segments, grown + net.segments * dt / 7); net.lines.geometry.setDrawRange(0, Math.floor(grown) * 2); }
-  const pp = pulseGeo.attributes.position;
-  pulses.forEach((p, i) => {
-    p.k += dt * p.speed;
-    if (p.k >= p.path.length - 1) { p.path = pathTo(randomTip(grown)); p.k = 0; }
-    if (p.path.length < 2) { pp.setXYZ(i, 0, -74, 0); return; }
-    const a = net.nodes[p.path[Math.floor(p.k)]].p, b = net.nodes[p.path[Math.min(p.path.length - 1, Math.floor(p.k) + 1)]].p, f = p.k % 1;
-    pp.setXYZ(i, a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f);
-  });
-  pp.needsUpdate = true;
-  if (!still || !draw.once) animate.forEach((fn) => fn(still ? 8 : t, dt));
+  if (pulses.length) {
+    const pp = pulseGeo.attributes.position;
+    pulses.forEach((p, i) => {
+      p.k += dt * p.speed;
+      if (p.k >= p.path.length - 1) { p.path = pathTo(randomTip(grown)); p.k = 0; }
+      if (p.path.length < 2) { pp.setXYZ(i, 0, -74, 0); return; }
+      const a = net.nodes[p.path[Math.floor(p.k)]].p, b = net.nodes[p.path[Math.min(p.path.length - 1, Math.floor(p.k) + 1)]].p, f = p.k % 1;
+      pp.setXYZ(i, a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f);
+    });
+    pp.needsUpdate = true;
+  }
+  if (still) { if (firstFrame) animate.forEach((a) => a.fn(8, 0)); } // reduced motion: everything posed once, then still
+  else animate.forEach((a) => { if (frustum.intersectsSphere(reach.set(STOPS[a.k].obj, 14))) a.fn(t, dt); });
 
   const at = shown * segs, travel = Math.min(1, Math.abs(at - Math.round(at)) * 2.5);
   net.lines.material.opacity = 0.38 + 0.37 * travel;
-  overlays.forEach((el, i) => { const d = Math.abs(at - i), o = Math.max(0, 1 - d * 2.6); el.style.opacity = o.toFixed(3); el.style.transform = `translateY(${(d * 26).toFixed(1)}px)`; el.classList.toggle('on', o > 0.5); });
+  overlays.forEach((el, i) => {
+    const d = Math.abs(at - i), o = Math.max(0, 1 - d * 2.6);
+    if (o === 0 && shownOpacity[i] === 0) return; // already hidden: leave the DOM alone
+    shownOpacity[i] = o; el.style.opacity = o.toFixed(3); el.style.transform = `translateY(${(d * 26).toFixed(1)}px)`; el.classList.toggle('on', o > 0.5);
+  });
   dots.forEach((d, i) => d.classList.toggle('on', Math.round(at) === i));
   hint.style.opacity = shown < 0.02 ? 1 : 0;
   composer.render();
-  draw.once = true;
+  firstFrame = false;
 }
-function frame(now) { try { draw(now); } catch (error) { console.error(error); } requestAnimationFrame(frame); }
-requestAnimationFrame(frame);
-if (new URLSearchParams(location.search).has('debug')) Object.assign(window, { THREE, scene, camera });
+
+/* ---------- frames: draw only while something on screen changes ---------- */
+// Flying between stops and the opening growth draw every display frame. Once settled, the slow
+// ambient motion draws 30 frames a second, and after 20 s with no scroll, touch, mouse or key
+// the world holds still and nothing runs until the visitor does something. A hidden tab draws
+// nothing. Reduced motion draws only when the view changes.
+const AMBIENT_FPS = 30, REST_AFTER_MS = 20000;
+let raf = 0, timer = 0, lastDrawn = 0, lastInput = performance.now(), dirty = true;
+function schedule(delay = 0) {
+  if (raf || timer || document.hidden) return;
+  if (delay > 0) timer = setTimeout(() => { timer = 0; schedule(); }, delay);
+  else raf = requestAnimationFrame(frame);
+}
+function wake() { lastInput = performance.now(); if (timer) { clearTimeout(timer); timer = 0; } schedule(); }
+function redraw() { dirty = true; schedule(); }
+function frame(now) {
+  raf = 0;
+  const moving = shown !== target || grown < net.segments;
+  const ambient = !still && now - lastInput < REST_AFTER_MS;
+  if (!moving && !dirty && !ambient) { lastDrawn = 0; return; } // rest
+  const wait = 1000 / AMBIENT_FPS - (now - lastDrawn);
+  if (!moving && !dirty && wait > 2) { schedule(wait); return; }
+  const dt = lastDrawn ? Math.min(0.05, (now - lastDrawn) / 1000) : 1 / 60;
+  lastDrawn = now; dirty = false;
+  try { draw(dt); } catch (error) { console.error(error); }
+  schedule(shown === target && grown >= net.segments ? 1000 / AMBIENT_FPS - 8 : 0); // settled: sleep until the next ambient frame
+}
+addEventListener('scroll', () => { readScroll(); wake(); }, { passive: true });
+for (const type of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'focus']) addEventListener(type, wake, { passive: true });
+addEventListener('resize', resize);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { cancelAnimationFrame(raf); clearTimeout(timer); raf = timer = 0; lastDrawn = 0; } else wake();
+});
+resize(); readScroll(); schedule();
+loadMicroduck().catch(() => {});
+if (new URLSearchParams(location.search).has('debug')) Object.assign(window, { THREE, scene, camera, renderer });
