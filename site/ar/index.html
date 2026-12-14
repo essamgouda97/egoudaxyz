@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://egouda.xyz/ar/">
 <link rel="alternate" hreflang="ar" href="https://egouda.xyz/ar/">
 <link rel="alternate" hreflang="en" href="https://egouda.xyz/">
-<link rel="alternate" type="application/atom+xml" title="كتابات · عصام جودة" href="/ar/blog/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="تدوينات · عصام جودة" href="/ar/blog/feed.xml">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="عصام جودة">
 <meta property="og:description" content="مهندس ML. كل حاجة بنيتها، طالعة من جهاز واحد في بيتي.">
@@ -23,10 +23,12 @@
 {"@context":"https://schema.org","@type":"Person","name":"Essam Gouda","alternateName":"عصام جودة","url":"https://egouda.xyz/","email":"mailto:egouda@bokralabs.com","jobTitle":"Senior ML Engineer","sameAs":["https://github.com/essamgouda97"],"alumniOf":["University of Alberta","University of Nottingham"]}
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(()=>{try{const s=localStorage,d=document.documentElement,l=s.getItem('lang'),a=l&&l!==d.lang&&document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){location.replace(new URL(a.href).pathname);return}const dark=matchMedia('(prefers-color-scheme: dark)').matches,look=s.getItem('look'),flipped=look&&(look==='night')!==dark;if(flipped)d.classList.add('flipped');document.addEventListener('readystatechange',()=>{const f=document.getElementById('flip');if(f&&flipped&&!f.checked)f.checked=true;d.classList.remove('flipped')},{once:true});document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('a[data-lang]');if(t)s.setItem('lang',t.dataset.lang)});document.addEventListener('change',e=>{if(e.target.id!=='flip')return;const dark=matchMedia('(prefers-color-scheme: dark)').matches;e.target.checked?s.setItem('look',dark?'day':'night'):s.removeItem('look')})}catch(e){}})()</script>
 <style>
 /* Two looks, one page. By day: a field almanac (Doto + IBM Plex Mono). By night: a meadow
    under the moon (Departure Mono, which also draws both pictures). The visitor's system setting picks one; the [ ] box in the
-   top bar swaps to the other for this visit. No script: the box is a checkbox read by :has().
+   top bar swaps to the other. The box is a checkbox read by :has(); a small script in <head>
+   remembers the choice and sets .flipped on <html> until the box is restored (PREFS in build.py).
    tools/build.py inlines this file into every page and embeds Doto, Plex and Departure, so a page
    is one request and the first layout already has its fonts. Arabic pages read right to left; use
    logical properties (inline-start/end) so one stylesheet serves both. */
@@ -59,7 +61,7 @@
     --head: 400 1em/1 Departure, ui-monospace, monospace;
     --night-clip: inset(0); --night-fade: 1; --night-seen: visible; --day-seen: hidden;
   }
-  :root:has(#flip:checked) {
+  :root:is(.flipped, :has(#flip:checked)) {
     color-scheme: light;
     --latin: Plex; --font: Plex, ui-monospace, Menlo, Consolas, monospace;
     --head: 900 1em/0.9 Doto, ui-monospace, monospace;
@@ -67,7 +69,7 @@
   }
 }
 @media (prefers-color-scheme: light) {
-  :root:has(#flip:checked) {
+  :root:is(.flipped, :has(#flip:checked)) {
     color-scheme: dark;
     --latin: Departure; --font: Departure, ui-monospace, Menlo, Consolas, monospace;
     --head: 400 1em/1 Departure, ui-monospace, monospace;
@@ -93,7 +95,7 @@ nav .end { display: flex; align-items: center; }
 .flip { cursor: pointer; color: var(--soft); white-space: nowrap; }
 .flip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 .flip::before { content: "[ ] "; white-space: pre; }
-.flip:has(:checked)::before { content: "[x] "; }
+.flipped .flip::before, .flip:has(:checked)::before { content: "[x] "; }
 .flip:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 0; }
 .flip .to-day { display: none; }
 @media (prefers-color-scheme: dark) { .flip .to-night { display: none; } .flip .to-day { display: inline; } }
@@ -136,8 +138,8 @@ html.dawn :is(body, body *) { transition: color 0.3s 1.5s, border-color 0.3s 1.5
 .art .za { color: #e0904a; } .art .zv { color: #9a7fd6; }
 /* the fireflies blink three times once it is night, then rest */
 @media (prefers-reduced-motion: no-preference) {
-  @media (prefers-color-scheme: dark) { :root:not(:has(#flip:checked)) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
-  @media (prefers-color-scheme: light) { :root:has(#flip:checked) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
+  @media (prefers-color-scheme: dark) { :root:not(.flipped, :has(#flip:checked)) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
+  @media (prefers-color-scheme: light) { :root:is(.flipped, :has(#flip:checked)) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
   .night .y1 { --wait: 1.7s; } .night .y2 { --wait: 2.5s; }
   .art.js .night .y0 { --wait: 2.6s; } .art.js .night .y1 { --wait: 3.4s; } .art.js .night .y2 { --wait: 4.2s; }
 }
@@ -218,11 +220,11 @@ footer p { margin: 0.4rem 0; max-width: 60ch; }
 <div class="wrap">
 <nav aria-label="الرئيسية">
   <ul>
-    <li><a href="/ar/blog/">[كتابات]</a></li>
+    <li><a href="/ar/blog/">[تدوينات]</a></li>
     <li><a href="/resume/">[السيرة]</a></li>
   </ul>
   <div class="end">
-    <a href="/" hreflang="en" lang="en">[english]</a>
+    <a href="/" hreflang="en" lang="en" data-lang="en">[english]</a>
     <label class="flip"><input type="checkbox" id="flip"><span class="to-night">ليل</span><span class="to-day">نهار</span></label>
   </div>
 </nav>
@@ -362,13 +364,13 @@ footer p { margin: 0.4rem 0; max-width: 60ch; }
     <p>عندي server واحد في بيتي بيشغّل حوالي 40 app عاملهم host بنفسي، ومنهم الصفحة دي.</p><small>Docker، Cloudflare tunnel</small></div></li>
 </ul>
 
-<h2 id="writing">كتابات</h2>
+<h2 id="blogs">تدوينات</h2>
 <p class="note">عن الحاجات اللي ببنيها وليه.</p>
 <ul class="posts">
   <li><time datetime="2026-04-06">6 أبريل 2026</time><a href="/ar/blog/mizan-masr-a-data-visual-layer/" hreflang="ar" lang="ar">ميزان: طبقة بيانات ذكية</a>
     <p lang="ar">موقع شفافية لاقتصاد مصر — ميزانية، دين، أسعار، الجنيه، القانون — شغال بـAI agents بتوثق كل رقم وبتراجع ورا بعض.</p></li>
 </ul>
-<p class="feed"><a href="/ar/blog/">[كل الكتابات]</a></p>
+<p class="feed"><a href="/ar/blog/">[كل التدوينات]</a></p>
 </main>
 
 <footer>

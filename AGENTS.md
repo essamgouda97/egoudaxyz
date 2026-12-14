@@ -5,6 +5,9 @@
   "serve `site/`". Edit the sources, never the generated pages: `src/site.json` (home page
   words), `src/page.css`, `posts/<slug>/en.md` and `ar.md`, `tools/scenes.py`, and the words in
   `tools/build.py`. No framework, no third-party scripts, fonts or analytics.
+- The one inline script (`PREFS` in `tools/build.py`) remembers the visitor's language and day/night
+  choice in localStorage. The served CSP allows it by hash: change it together with the `sha256-`
+  in home-server's `services/egouda-site/nginx.conf` (the build stops and prints the new hash).
 - Two languages, cleanly: English at `/`, Arabic at `/ar/` (right to left). Every page links
   its other-language version. Arabic text is written by Antigravity (`tools/translate.py`,
   owner's choice) in Essam's own Egyptian Arabic voice; when a post changes, update only the
