@@ -8,5 +8,8 @@
 !/AGENTS.md
 !/CLAUDE.md
 !/.gitignore
+!/.arch.yml
+!/.github/
+!/.github/**
 .DS_Store
 __pycache__/
