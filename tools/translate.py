@@ -24,6 +24,7 @@ VOICE = """You translate Essam Gouda's blog posts into Arabic. Write in his Arab
 - Names of products and people stay as they are. Numbers stay as digits.
 Rules for the file:
 - Keep the Markdown exactly: headings, lists, tables, block quotes, links (never change a URL), code blocks and ```ascii drawings (never translate inside a code block or a drawing).
+- In a ```animation block, translate only the caption after ```animation and the text after `alt:` on the next line; copy every frame and every `~~ next frame ~~` line exactly.
 - Keep the front matter between the --- lines with the same keys. Translate title and description, keep date, updated and tags as they are, and add `lang: ar`.
 - If the post opens with an Arabic quote followed by its English translation, keep the Arabic quote and drop the English translation.
 - Output only the finished Markdown file. No notes, no explanations, no code fence around it."""

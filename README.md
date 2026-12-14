@@ -29,7 +29,9 @@ Front matter: `title`, `date` (YYYY-MM-DD) and `description`; optional `updated`
 `unlisted: true` (live at its address, left out of lists, feeds and search; good for sending a
 draft to someone) and `draft: true` (not published). The Markdown covers what a post needs
 (`tools/markdown.py`): headings, lists, quotes, tables, links, pictures, code, and
-```` ```ascii Caption ```` blocks for drawings in letters. Essam writes and publishes from
+```` ```ascii Caption ```` blocks for drawings in letters, and ```` ```animation Caption ````
+blocks: ASCII flipbooks that the `/visual` command draws with Antigravity (`tools/visual.py`;
+the format is in `animation()` in `tools/markdown.py`). Essam writes and publishes from
 write.egouda.xyz (see home-server `docs/egouda-write.md`), which commits to `main` here.
 
 ### Arabic

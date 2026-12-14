@@ -206,6 +206,25 @@ footer p { margin: 0.4rem 0; max-width: 60ch; }
 .body figure { margin: 1.6rem 0; max-width: 100%; }
 .body figure.ascii pre { background: none; padding: 0; color: var(--mark); font: 400 clamp(0.6rem, 2.2vw, 0.95rem)/1.15 Departure, ui-monospace, monospace; }
 .body figcaption { color: var(--soft); font-size: 0.86rem; margin-top: 0.4rem; }
+/* ```animation: a strip of equal frames moved up one frame per step (tools/markdown.py animation()) */
+.body figure.anim { container-type: inline-size; }
+.anim .film { overflow: hidden; height: calc(var(--rows) * 1.2em); color: var(--mark);
+  font: 400 min(0.95rem, calc(100cqi / var(--cols) / 0.61)) / 1.2 ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+.anim pre { margin: 0; font: inherit; white-space: pre; background: none; padding: 0; overflow: visible;
+  animation: flipbook calc(var(--n) * 0.8s) steps(var(--n)) infinite; }
+.anim pre b { color: light-dark(#a8650a, #f2c14e); font-weight: 400; }
+@keyframes flipbook { to { transform: translateY(-100%); } }
+.anim figcaption { display: flex; flex-wrap: wrap; gap: 0 1rem; justify-content: space-between; align-items: baseline; }
+.anim .pause { cursor: pointer; color: var(--link); white-space: nowrap; padding: 0.4rem 0; }
+.anim .pause input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.anim .pause span { font-size: 0; } .anim .pause span::before { content: "[pause]"; font-size: 0.86rem; }
+.anim .pause:has(:checked) span::before { content: "[play]"; }
+.anim .pause:has(:focus-visible) { outline: 2px solid var(--link); }
+.anim:has(.pause :checked) pre { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .anim pre { animation: none; transform: translateY(calc((1 - 1 / var(--n)) * -100%)); }
+  .anim .pause { display: none; }
+}
 .body img { max-width: 100%; height: auto; display: block; }
 .body .table { overflow-x: auto; max-width: 100%; margin: 1.2rem 0; }
 .body table { border-collapse: collapse; font-size: 0.92rem; min-width: 28rem; }

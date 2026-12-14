@@ -7,6 +7,7 @@ Supported:
   lists            "- " / "* " and "1. " items; indented lines continue the item
   quotes           "> " lines (may contain any of the above)
   code             ``` fences; ```ascii Caption  draws ASCII art with Caption as its alt text
+  animations       ```animation Caption  plays ASCII frames like a flipbook (see animation())
   tables           | a | b | rows with a |---| line under the header
   rules            --- on its own line
   images           ![alt](src) on its own line becomes a figure, with alt as the caption
@@ -111,7 +112,9 @@ def _blocks(lines, outline, ids, starts=None):
                 i += 1
             i += 1
             code = html.escape('\n'.join(body), quote=False)
-            if lang == 'ascii':
+            if lang == 'animation':
+                out.append(animation(body, caption))
+            elif lang == 'ascii':
                 label = f' role="img" aria-label="{_attr(caption)}"' if caption else ' aria-hidden="true"'
                 out.append(f'<figure class="ascii"><pre dir="ltr"{label}>{code}</pre>'
                            + (f'<figcaption>{inline(caption)}</figcaption>' if caption else '') + '</figure>')
@@ -186,6 +189,52 @@ def _blocks(lines, outline, ids, starts=None):
             i += 1
         out.append(f'<p>{inline(" ".join(para))}</p>')
     return '\n'.join(out)
+
+
+FRAME_BREAK = '~~ next frame ~~'
+
+
+def animation(lines, caption):
+    """An ASCII flipbook, as the /visual command at write.egouda.xyz writes it:
+
+        ```animation The caption under the picture
+        alt: What the animation shows, for screen readers   (optional; else the caption)
+        frame 1
+        ~~ next frame ~~
+        frame 2
+        ```
+
+    [[text]] in a frame is coloured (the brackets are not drawn, so leave room for them when
+    lining things up); repeat a frame to hold it. Every frame is shown at the height of the
+    tallest. The page flips through them with CSS only: a strip of all frames moved up one frame
+    at a time. It loops with a [pause] box, and with reduced motion it shows the last frame,
+    still. The text is escaped like code, so nothing in a drawing can become markup."""
+    alt = ''
+    if lines and lines[0].lower().startswith('alt:'):
+        alt, lines = lines[0][4:].strip(), lines[1:]
+    frames, current = [], []
+    for line in lines + [FRAME_BREAK]:
+        if line.strip() == FRAME_BREAK:
+            while current and not current[-1].strip():
+                current.pop()
+            while current and not current[0].strip():
+                current.pop(0)
+            if current:
+                frames.append(current)
+            current = []
+        else:
+            current.append(line.rstrip())
+    frames = frames or [['']]
+    rows = max(len(f) for f in frames)
+    cols = max(len(re.sub(r'\[\[(.*?)\]\]', r'\1', l)) for f in frames for l in f) or 1
+    draw = lambda l: re.sub(r'\[\[(.*?)\]\]', r'<b>\1</b>', html.escape(l, quote=False))
+    strip = '\n'.join(draw(l) for f in frames for l in f + [''] * (rows - len(f)))
+    label = _attr(alt or caption or 'Animated drawing')
+    pause = ('<label class="pause"><input type="checkbox"><span>pause</span></label>' if len(frames) > 1 else '')
+    words = f'<span>{inline(caption)}</span>' if caption else ''
+    return (f'<figure class="anim" style="--n:{len(frames)};--rows:{rows};--cols:{cols}">'
+            f'<div class="film" role="img" aria-label="{label}"><pre dir="ltr" aria-hidden="true">{strip}</pre></div>'
+            + (f'<figcaption>{words}{pause}</figcaption>' if words or pause else '') + '</figure>')
 
 
 def _starts_block(lines, i):

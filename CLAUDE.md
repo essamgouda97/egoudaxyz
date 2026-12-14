@@ -13,6 +13,9 @@
   owner's choice) in Essam's own Egyptian Arabic voice; when a post changes, update only the
   changed parts and keep the rest word for word. Use logical CSS properties (inline-start/end).
 - Posts: keep Essam's writing style as is. Never invent a post or put words in his mouth.
+- Animated pictures (```` ```animation ```` blocks) are plain ASCII frames the page flips with CSS:
+  no SVG, no script, escaped like code. `tools/visual.py` asks Antigravity for one and checks it;
+  one picture serves both languages (labels in English, caption translated).
   He writes and publishes from write.egouda.xyz (home-server `docs/egouda-write.md`), which
   commits straight to `main` and deploys it; pull before you change anything.
 - Design direction: retro, futuristic, nature and ASCII art. Day is a field almanac, night
