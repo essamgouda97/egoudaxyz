@@ -24,7 +24,7 @@ That principle is the backbone of [Mizan](https://mizanmasr.com).
 
 Egyptian government data exists. Budget numbers, debt figures, prices, exchange rates, the text of the law. But it's scattered across government PDFs, JavaScript-rendered portals, and websites that change without notice. No APIs. No structured formats. No single place to look. No chain of custody for the numbers.
 
-Mizan (ميزان — "scales") makes it visible. All cited. Arabic and English.
+Mizan (ميزان — "scale") makes it visible. All cited. Arabic and English.
 
 ## Rebuilt from scratch
 
