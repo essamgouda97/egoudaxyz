@@ -82,20 +82,26 @@ def slug(text, taken):
     return name
 
 
-def to_html(text):
-    """Render a Markdown body. Returns (html, list of (level, id, heading text))."""
+def to_html(text, starts=None):
+    """Render a Markdown body. Returns (html, list of (level, id, heading text)).
+
+    Pass a list as starts to have it filled with the line number (from 0) where each top-level
+    block begins, one per top-level element of the html. The editor at write.egouda.xyz uses it
+    to scroll its preview along with the text; the site's pages never carry it."""
     lines = text.replace('\r\n', '\n').split('\n')
     outline, ids = [], set()
-    return _blocks(lines, outline, ids), outline
+    return _blocks(lines, outline, ids, starts), outline
 
 
-def _blocks(lines, outline, ids):
+def _blocks(lines, outline, ids, starts=None):
     out, i = [], 0
     while i < len(lines):
         line = lines[i]
         if not line.strip():
             i += 1
             continue
+        if starts is not None:
+            starts.append(i)
         fence = _FENCE.match(line)
         if fence:
             lang, caption = fence.group(1), fence.group(2)
