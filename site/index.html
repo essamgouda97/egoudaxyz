@@ -2,75 +2,243 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d0a07">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ecefe3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121a33" media="(prefers-color-scheme: dark)">
 <meta name="text-scale" content="scale">
-<title>Essam Gouda: everything grows out of one machine</title>
-<meta name="description" content="Essam Gouda is an ML engineer who builds complete systems, from hardware to interface: agents, models, self-hosted infrastructure and the products on top.">
+<title>Essam Gouda</title>
+<meta name="description" content="Essam Gouda is an ML engineer in Canada who builds whole systems, from the server in his house to the app on your phone. Everything he has built, in one list.">
 <link rel="canonical" href="https://egouda.xyz/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Essam Gouda">
-<meta property="og:description" content="ML engineer. Everything I build grows out of one machine in my house.">
+<meta property="og:description" content="ML engineer. Everything I've built, grown from one machine in my house.">
 <meta property="og:url" content="https://egouda.xyz/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Essam Gouda","url":"https://egouda.xyz/","email":"mailto:egouda@bokralabs.com","jobTitle":"Senior ML Engineer","sameAs":["https://github.com/essamgouda97"],"alumniOf":["University of Alberta","University of Nottingham"]}
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/handjet-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/reem-kufi-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="/vendor/three/three.module.min.js">
+<link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin media="(prefers-color-scheme: light)">
 <style>
-@font-face { font-family: "Handjet"; src: url("/fonts/handjet-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Reem Kufi"; src: url("/fonts/reem-kufi-arabic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: "Geologica"; src: url("/fonts/geologica-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-:root { color-scheme: dark; --fox: #a6ffcb; --birch: #e9e4d8; --lichen: #8fa58a; --chant: #f2a03d; }
-html { background: #0d0a07; scroll-snap-type: y mandatory; }  /* every swipe settles exactly at a stop */
-body { margin: 0; color: var(--birch); font-family: "Geologica", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-canvas#world { position: fixed; inset: 0; width: 100vw; height: 100lvh; display: block; }
-.track { position: relative; pointer-events: none; }
-.track > div { height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; }
-.stop[data-stop="0"] { max-width: min(60rem, 90vw); opacity: 1; }  /* the title shows before any script runs */
-.stop { position: fixed; left: clamp(1.25rem, 5vw, 5rem); bottom: clamp(5rem, 14vh, 9rem); max-width: min(30rem, 86vw); opacity: 0; pointer-events: none; will-change: opacity, transform; }
-.stop.on { pointer-events: auto; }
-.stop h1, .stop h2 { margin: 0; font-family: "Handjet", sans-serif; font-weight: 500; line-height: 0.95; }
-.stop h1 { font-size: clamp(4rem, 2rem + 9vw, 9rem); font-weight: 600; }
-.stop h2 { font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem); }
-.stop p { margin: 0.8rem 0 0; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem); line-height: 1.5; text-shadow: 0 0 1.2rem #0d0a07, 0 0 0.4rem #0d0a07; }
-.stop .ar { display: block; text-align: left; font-family: "Reem Kufi", "Geeza Pro", "Noto Naskh Arabic", sans-serif; font-weight: 500; font-size: 0.34em; line-height: 1.4; color: #c4d1bf; text-shadow: 0 0 0.8rem #0d0a07, 0 0 0.3rem #0d0a07; color: var(--lichen); letter-spacing: 0; margin-top: 0.2em; font-weight: 400; }
-.stop small { display: block; margin-top: 0.8rem; color: var(--lichen); font-size: 0.9rem; }
-.stop a { color: var(--fox); }
-.mail { display: inline-block; margin-top: 1rem; font-family: "Handjet", sans-serif; font-size: clamp(1.8rem, 1.2rem + 2.5vw, 3rem); text-decoration: none; }
-.top { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 1.1rem clamp(1.25rem, 5vw, 5rem); font-size: 0.95rem; z-index: 2; }
-.top a { color: var(--lichen); text-decoration: none; }
-.top a:hover { color: var(--fox); }
-.progress { position: fixed; right: clamp(0.9rem, 3vw, 2.5rem); top: 50%; translate: 0 -50%; display: grid; gap: 0.6rem; z-index: 2; }
-.progress i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #3a3127; cursor: pointer; transition: background-color 0.6s, box-shadow 0.6s; }
-.progress i.on { background: var(--fox); box-shadow: 0 0 0.6rem var(--fox); }
-.nogl canvas#world, .nogl .track, .nogl .progress, .nogl .hint { display: none; }
-.nogl .stop { position: static; opacity: 1; margin: 4rem clamp(1.25rem, 5vw, 5rem); }
-.hint { position: fixed; bottom: 1.4rem; left: 0; right: 0; text-align: center; color: var(--lichen); font-size: 0.85rem; transition: opacity 0.8s; }
+/* Two looks, one page. By day: a field almanac (Doto + IBM Plex Mono). By night: a meadow
+   under the moon (Departure Mono, which also draws both pictures). The visitor's system setting picks one; the [ ] box in the
+   top bar swaps to the other for this visit. No script: the box is a checkbox read by :has().
+   Doto and Departure are embedded (tools/inline_fonts.py) so the first layout already has them. */
+@font-face { font-family: Doto; font-weight: 100 900; font-display: swap;
+  src: url(data:font/woff2;base64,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) format("woff2"); /* site/fonts/doto.woff2 */ }
+@font-face { font-family: Plex; src: url("/fonts/plex-mono-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Departure; font-display: swap;
+  src: url(data:font/woff2;base64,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) format("woff2"); /* site/fonts/departure-mono.woff2 */ }
+@font-face { font-family: "Reem Kufi"; src: url("/fonts/reem-kufi-name.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ecefe3, #121a33);
+  --ink: light-dark(#1f3529, #d9dce8);
+  --title: light-dark(#1f3529, #ece7cf);
+  --soft: light-dark(#4b6746, #9aa1c2);
+  --mark: light-dark(#2f5a3a, #86b394);
+  --link: light-dark(#1f3529, #f2c14e);
+  --rule: light-dark(#bcc7ae, #2c3762);
+  /* day */
+  --font: Plex, ui-monospace, Menlo, Consolas, monospace;
+  --head: 900 1em/0.9 Doto, ui-monospace, monospace;
+  --night-clip: inset(0 0 100% 0); --night-fade: 0; --night-seen: hidden; --day-seen: visible;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --font: Departure, ui-monospace, Menlo, Consolas, monospace;
+    --head: 400 1em/1 Departure, ui-monospace, monospace;
+    --night-clip: inset(0); --night-fade: 1; --night-seen: visible; --day-seen: hidden;
+  }
+  :root:has(#flip:checked) {
+    color-scheme: light;
+    --font: Plex, ui-monospace, Menlo, Consolas, monospace;
+    --head: 900 1em/0.9 Doto, ui-monospace, monospace;
+    --night-clip: inset(0 0 100% 0); --night-fade: 0; --night-seen: hidden; --day-seen: visible;
+  }
+}
+@media (prefers-color-scheme: light) {
+  :root:has(#flip:checked) {
+    color-scheme: dark;
+    --font: Departure, ui-monospace, Menlo, Consolas, monospace;
+    --head: 400 1em/1 Departure, ui-monospace, monospace;
+    --night-clip: inset(0); --night-fade: 1; --night-seen: visible; --day-seen: hidden;
+  }
+}
+
+* { box-sizing: border-box; }
+:where(body, body *) { transition: color 0.9s, background-color 0.9s, border-color 0.9s; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.6; overflow-x: clip; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+nav { font-size: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0; list-style: none; margin: 0; padding: 0; }
+nav a, .flip { display: inline-block; padding: 0.7rem 0.3rem; }
+nav li:first-child a { padding-left: 0; }
+.flip { padding-right: 0; }
+
+.flip { cursor: pointer; color: var(--soft); white-space: nowrap; }
+.flip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.flip::before { content: "[ ] "; white-space: pre; }
+.flip:has(:checked)::before { content: "[x] "; }
+.flip:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: -2px; }
+.flip .to-day { display: none; }
+@media (prefers-color-scheme: dark) { .flip .to-night { display: none; } .flip .to-day { display: inline; } }
+
+.art { container-type: inline-size; display: grid; margin: 1.25rem 0 0; }
+.art pre { grid-area: 1 / 1; margin: 0; overflow: hidden; padding: 0.5rem 0;
+  /* 100 columns across the full width; Departure Mono is 0.636em wide */
+  font: 400 calc(100cqi / 63.7) / 1.15 Departure, ui-monospace, monospace; }
+.art i { font-style: normal; }
+/* The night picture lies on top of the day one. Night falls row by row from the sky down;
+   day comes back row by row from the ground up. One 0.9s step-wipe, then nothing moves. */
+.day { background: #ecefe3; color: #6c8c66; visibility: var(--day-seen); transition: visibility 0.9s; }
+.night { background: #121a33; color: #8c93b4; clip-path: var(--night-clip); visibility: var(--night-seen);
+  transition: clip-path 0.9s steps(26), visibility 0.9s; }
+@media (prefers-reduced-motion: reduce) {
+  .night { clip-path: none; opacity: var(--night-fade); transition: opacity 0.5s, visibility 0.5s; }
+}
+.day .s { color: #c47a0c; } .day .f { color: #a3b394; } .day .m { color: #6c8c66; }
+.day .n, .day .p { color: #2f5a3a; } .day .h { color: #1f3529; font-weight: 700; }
+.night .o { color: #ece7cf; } .night .t { color: #aab1d6; } .night .w { color: #26325a; }
+.night .g { color: #34446e; } .night .r { color: #4f7a68; } .night .c { color: #d9dce8; }
+.night .l, .night [class^=y] { color: #f2c14e; text-shadow: 0 0 6px #f2c14e; }
+/* the fireflies blink three times once it is night, then rest */
+@media (prefers-reduced-motion: no-preference) {
+  @media (prefers-color-scheme: dark) { :root:not(:has(#flip:checked)) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
+  @media (prefers-color-scheme: light) { :root:has(#flip:checked) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
+  .night .y1 { --wait: 1.7s; } .night .y2 { --wait: 2.5s; }
+}
+@keyframes blink { 50% { opacity: 0.15; } }
+
+h1 { font: var(--head); font-size: clamp(2.6rem, 1.6rem + 5vw, 5.2rem); color: var(--title); margin: 1.75rem 0 0; letter-spacing: -0.01em; text-wrap: balance; }
+h1 [lang=ar] { display: block; font: 400 0.36em/1.6 "Reem Kufi", serif; color: var(--mark); letter-spacing: 0; text-align: left; margin-top: 0.3rem; }
+.intro { font-size: 1.06rem; max-width: 60ch; text-wrap: pretty; }
+h2 { font: var(--head); font-size: 1.9rem; line-height: 1.05; color: var(--title); margin: 2.75rem 0 1rem; }
+
+ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+ol > li { display: grid; grid-template-columns: 4ch minmax(0, 1fr); gap: 0 1.25ch; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+ol > li > span { color: var(--mark); white-space: pre; font-weight: 700; }
+h3 { display: inline; font-size: 1em; font-weight: 400; color: var(--title); margin: 0; }
+ol em { font-style: normal; color: var(--mark); }
+ol p { margin: 0.25rem 0 0; text-wrap: pretty; }
+ol small { display: block; color: var(--soft); font-size: 0.86rem; margin-top: 0.25rem; }
+
+.key { display: flex; flex-wrap: wrap; gap: 0.25rem 2ch; color: var(--soft); font-size: 0.9rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.key b { color: var(--mark); white-space: pre; }
+footer { margin-top: 3rem; color: var(--soft); }
+footer p { margin: 0.4rem 0; max-width: 60ch; }
 </style>
 </head>
 <body>
-<canvas id="world" aria-hidden="true"></canvas>
-<div class="top"><span style="font-family:Handjet;font-size:1.3rem">egouda</span><span><a href="/resume/">Resume</a>&nbsp;&nbsp;&nbsp;<a href="mailto:egouda@bokralabs.com">Contact</a></span></div>
-<nav class="progress" aria-label="Stops"><i role="button" tabindex="0" aria-label="Stop 1"></i><i role="button" tabindex="0" aria-label="Stop 2"></i><i role="button" tabindex="0" aria-label="Stop 3"></i><i role="button" tabindex="0" aria-label="Stop 4"></i><i role="button" tabindex="0" aria-label="Stop 5"></i><i role="button" tabindex="0" aria-label="Stop 6"></i><i role="button" tabindex="0" aria-label="Stop 7"></i><i role="button" tabindex="0" aria-label="Stop 8"></i><i role="button" tabindex="0" aria-label="Stop 9"></i><i role="button" tabindex="0" aria-label="Stop 10"></i><i role="button" tabindex="0" aria-label="Stop 11"></i></nav>
+<div class="wrap">
+<nav aria-label="Main">
+  <ul>
+    <li><a href="/resume/">[resume]</a></li>
+    <li><a href="https://github.com/essamgouda97">[github]</a></li>
+    <li><a href="mailto:egouda@bokralabs.com">[email]</a></li>
+  </ul>
+  <label class="flip"><input type="checkbox" id="flip"><span class="to-night">night</span><span class="to-day">day</span></label>
+</nav>
 
-<section class="stop" data-stop="0"><h1>Essam Gouda<span class="ar" lang="ar" dir="rtl">عصام جودة</span></h1><p>ML engineer. Everything I build grows out of one machine in my house. Scroll down into it.</p></section>
-<section class="stop" data-stop="1"><h2>Estimation Arena</h2><p>Bots play the card game Estimation every night. Mine taught itself by self-play, and it's ranked first.</p><small>Live. <a href="https://essamgouda97.github.io/estimation-arena/">Watch the ladder</a></small></section>
-<section class="stop" data-stop="2"><h2>Home Twin</h2><p>A true-scale 3D twin of my home. It switches the lamps and finds my devices room by room over Bluetooth.</p><small>Live and private, on three.js and Home Assistant</small></section>
-<section class="stop" data-stop="3"><h2>ggCAD</h2><p>Describe a part and it builds real CAD, checks it against the printer, and reads my Bluetooth caliper.</p><small>Building with CadQuery, agents and Web Bluetooth</small></section>
-<section class="stop" data-stop="4"><h2>Microduck</h2><p>A small walking robot. Rust owns the motors; learned policies choose where it goes.</p><small>Building with Rust and PPO in MuJoCo. Robot model by Pollen Robotics, CC BY-NC-SA</small></section>
-<section class="stop" data-stop="5"><h2>Inside a Model</h2><p>Interactive lessons on what a small language model does inside, running on my own GPU.</p><small>Research in PyTorch and interpretability</small></section>
-<section class="stop" data-stop="6"><h2>GG Research</h2><p>Agents scout Kaggle problems and run experiments in isolation. Weak ideas fade, strong ones breed.</p><small>Research with agents and evolutionary search</small></section>
-<section class="stop" data-stop="7"><h2>Mizan</h2><p>Egypt's budget, debt and parliament in one place, every figure cited, refreshed by agents.</p><small>Rebuilding</small></section>
-<section class="stop" data-stop="8"><h2>Recharj</h2><p>Power-bank rental stations around Calgary. I built and run the public site.</p><small>Live. <a href="https://recharj.ca/">Visit recharj.ca</a></small></section>
-<section class="stop" data-stop="9"><h2>The machine</h2><p>Forty self-hosted apps on one server, the root of everything above. This page is served from it.</p><small>Live on Docker and a Cloudflare Tunnel</small></section>
-<section class="stop" data-stop="10"><h2>Want to chat tech?</h2><p>Ideas, agents, robots, self-hosting, anything. My inbox is open.</p><a class="mail" href="mailto:egouda@bokralabs.com">egouda@bokralabs.com</a></section>
+<div class="art">
+<!-- day picture -->
+<pre class="day" role="img" aria-label="Drawing in letters: the sun over three ridges of pine forest, with a small hut on the nearest hill.">                                                                        <i class=s>..</i>  <i class=s>.</i>   <i class=s>.</i>
+                                                                        <i class=s>&#x27;`</i> <i class=s>.</i> <i class=s>.</i> <i class=s>&#x27;&#x27;.</i>
+                                                                  <i class=s>...</i> <i class=s>.</i> <i class=s>.,.....,.</i> <i class=s>.</i> <i class=s>...</i>
+                                                                   <i class=s>``.</i> <i class=s>.</i> <i class=s>.;...;.</i> <i class=s>.</i> <i class=s>.``</i>
+                                                                <i class=s>.</i> <i class=s>.</i> <i class=s>..;.&#x27;******+&#x27;.;....</i> <i class=s>.</i>
+                                                               <i class=s>.&#x27;.</i> <i class=s>....**o*ooo*o**....</i> <i class=s>.&#x27;.</i>
+                                                              <i class=s>.</i> <i class=s>.</i> <i class=s>.:;-**oo#####oo**-;:.</i> <i class=s>.</i> <i class=s>.</i>
+                                                                 <i class=s>.</i> <i class=s>...*oo##%%%##oo*...</i> <i class=s>.</i>
+                                                                <i class=s>...:--**oo##%##oo**--:.</i> <i class=s>.</i>
+                                                               <i class=s>.&#x27;.</i> <i class=s>....**o*ooo*o**....</i> <i class=s>.&#x27;.</i>   <i class=p>%</i>
+    <i class=f>`&#x27;`&#x27;&#x27;</i><i class=m>+</i>            <i class=m>*</i>                                         <i class=s>.</i> <i class=s>....;..+*****+..;..</i> <i class=s>.</i> <i class=s>.</i>    <i class=p>%</i>   <i class=f>.&#x27;.</i>
+<i class=f>&#x27;&#x27;&#x27;:,,,:,</i><i class=m>*</i><i class=f>,&#x27;...&#x27;</i><i class=m>+</i><i class=f>&#x27;&#x27;`&#x27;&#x27;</i><i class=m>+</i><i class=f>&#x27;&#x27;&#x27;&#x27;&#x27;.</i>                                      <i class=s>``.</i> <i class=s>.</i> <i class=p>%</i><i class=s>;...;</i><i class=f>&#x27;.&#x27;.&#x27;.&#x27;</i>   <i class=f>`&#x27;`</i><i class=p>#%#</i><i class=f>&#x27;`,,,</i>
+<i class=f>:::,:,,,:</i><i class=m>+</i><i class=f>:,,`,`</i><i class=m>*</i><i class=f>,::::</i><i class=m>*</i><i class=f>,:,:,:,&#x27;.&#x27;</i>                           <i class=m>*</i>     <i class=s>...</i> <i class=s>.</i> <i class=s>.</i><i class=p>%</i><i class=s>.</i><i class=f>&#x27;&#x27;.,,:,,,,,,,::::</i><i class=p>%%%</i><i class=f>`,,:,</i>
+<i class=f>,:,:,:,,</i><i class=m>+*+</i><i class=f>,`,`,</i><i class=m>+</i><i class=f>:,:,</i><i class=m>*+*</i><i class=f>,,,,,,`,,&#x27;</i>  <i class=h>|</i>                 <i class=m>+</i>     <i class=m>+</i>     <i class=p>#</i>     <i class=p>%%#</i><i class=f>,,,`,,,,,,,,:,:</i><i class=m>,,</i><i class=p>%%#</i><i class=m>::;:</i><i class=f>,</i>
+<i class=m>:,</i><i class=f>:::</i><i class=p>%</i><i class=f>:</i><i class=m>+*+*+</i><i class=f>,,:</i><i class=m>+*+</i><i class=f>:,</i><i class=m>*+*+*</i><i class=f>,,`,,,,:,</i> <i class=h>.+.</i>                <i class=m>*</i>    <i class=m>+*+</i>    <i class=p>%</i>  <i class=f>&#x27;`,</i><i class=p>%%%</i><i class=f>,,,,,,`,,::</i><i class=m>:,,,-</i><i class=p>%%%%%</i><i class=m>~~=~</i>
+<i class=m>--,,,</i><i class=p>%</i><i class=f>,</i><i class=m>*+*+*</i><i class=f>,,,</i><i class=m>*+*</i><i class=f>,,,</i><i class=m>*+*</i><i class=f>,,```,,:,:</i><i class=h>/___\</i><i class=f>&#x27;&#x27;&#x27;.&#x27;...&#x27;&#x27;`&#x27;`,,</i><i class=m>+</i><i class=f>&#x27;.&#x27;&#x27;</i><i class=m>*+*</i><i class=f>...</i><i class=p>%#%</i><i class=f>:</i><i class=m>,`,</i><i class=p>#%#</i><i class=m>:,:,:,:::,~--;-</i><i class=p>#%#%#%#</i><i class=m>~-~</i>
+<i class=m>----</i><i class=p>%%%</i><i class=m>,:+</i><i class=f>,,:,</i><i class=m>*+*+*</i><i class=f>,</i><i class=m>*+*+*</i><i class=f>,,,,,:,::</i><i class=h>|[=]|</i><i class=f>,,,,,,,,,:::::</i><i class=m>+*+</i><i class=f>:,,</i><i class=m>+*+</i><i class=f>,,:</i><i class=p>%%%</i><i class=m>~--</i><i class=p>%%%%%</i><i class=m>~~~-~~~~~--;---</i><i class=p>%%%%%</i><i class=m>~-~~</i>
+<i class=m>--;-</i><i class=p>%%#</i><i class=m>~-~::::,,,,`,,,+:</i><i class=f>`,,,,:,,,:</i><i class=h>|[=]|</i><i class=f>,`,`,,:,:,:,:,</i><i class=m>*+*</i><i class=f>,,</i><i class=m>+*+*+:,</i><i class=p>%#%</i><i class=m>--</i><i class=p>#%%%#%%</i><i class=m>~~~~~----;---</i><i class=p>#%%%#%%</i><i class=m>~-~</i>
+<i class=m>~--</i><i class=p>%%%%%</i><i class=m>=~=~~---~-~-----::;</i><i class=f>,:,:,:,</i><i class=n>=~=~===~</i><i class=f>,,:</i><i class=m>::,,,,</i><i class=f>,:,</i><i class=m>*</i><i class=f>,,`</i><i class=m>::*:=~</i><i class=p>%%%%%</i><i class=m>-</i><i class=p>%%%%%%%</i><i class=m>~=~~----</i><i class=n>~=====~=</i><i class=p>%</i><i class=m>~~=~~-</i>
+<i class=m>---</i><i class=p>%#%#%</i><i class=m>~~~~-----------~~~~~,</i><i class=n>--~~#o#oooooo~~-</i><i class=m>~--;-;--------~~~~~</i><i class=p>#%#%#</i><i class=m>-</i><i class=p>#%#%#%#</i><i class=m>~~~--</i><i class=n>-~*###oo*o*o*~~~</i><i class=m>--</i>
+<i class=m>--~</i><i class=p>%%%%%</i><i class=m>~~~-~-----</i><i class=n>=~=~=~=~~-****#####oooooooo--</i><i class=m>-~-----~-~~~~~~~-</i><i class=p>%%%%%%%%%%%%%%</i><i class=m>~</i><i class=n>~~*o*#####oo*o*ooo*~-</i>
+<i class=m>;-</i><i class=p>#%%%#%%</i><i class=m>--~</i><i class=n>~~~~o#o#o#oo*****o*oooo#o#oo*o***o*o~=</i><i class=m>--;--~~=~~--;--~</i><i class=p>#</i><i class=m>---;--</i><i class=p>%</i><i class=m>~</i><i class=n>~---**oooo#oooooo*****o*o</i>
+<i class=m>--~~=</i><i class=p>%</i><i class=m>~~~</i><i class=n>-~~#ooooo###oo**+**oo#ooooo#o#oo*****#o#oo~~~===~~---~~===~~~=~=~o**+**oo###ooooo#oo*****##</i>
+<i class=n>~=~=~</i><i class=p>%</i><i class=n>--+**oooooooo#oo**+**o*oo#oooooooo**+**oo#oooooooo****+**oo#o#oooo*o*****oooo#oooo*o*o*****oo#</i>
+<i class=n>#oo*o*o*o*o*oo####o*o*o*ooo*oooo###oo***o*oooooo#####oo***o*oooooo#o#oo*o***oooo#ooo#o#oo*****oo#o#o</i>
+<i class=n>oo***o*ooo*o*oo###**+**ooooo*oo###oo**+**ooooo*oo#o#oo**+**oo#ooooo#o#oo**+**#o#oo*oo#oo**+**oo#o#oo</i></pre>
+<!-- night picture -->
+<pre class="night" role="img" aria-label="Drawing in letters: a crescent moon over a meadow, pine trees, fireflies and a small cabin with a lit window.">        <i class=t>.</i>               <i class=t>.</i>                <i class=t>.</i>
+     <i class=t>.</i>                    <i class=t>.</i>        <i class=t>*</i>     <i class=t>+</i>     <i class=t>+</i> <i class=t>.</i>
+                  <i class=o>.</i>            <i class=t>.</i> <i class=t>.</i>       <i class=t>+</i>                                            <i class=t>.</i>
+       <i class=t>.</i>        <i class=o>@</i>               <i class=t>.</i>                       <i class=t>.</i>    <i class=t>.</i>                            <i class=t>.</i>       <i class=t>.</i>
+            <i class=o>.@@</i> <i class=o>.</i> <i class=o>.</i> <i class=o>.</i> <i class=o>.</i> <i class=o>.</i>    <i class=t>..</i>               <i class=t>.</i>         <i class=t>.</i>          <i class=t>+</i>            <i class=t>.</i>
+            <i class=o>@@@.</i> <i class=o>.</i> <i class=o>.</i> <i class=o>.</i>                                                                  <i class=w>~</i>
+          <i class=o>.</i> <i class=o>@@@</i> <i class=o>.</i> <i class=o>...</i> <i class=o>.</i> <i class=o>.</i> <i class=o>.</i>         <i class=t>.</i>        <i class=t>+</i>                          <i class=t>*</i>               <i class=w>=</i>
+     <i class=t>.</i>      <i class=o>@@@@</i> <i class=o>.</i> <i class=o>.</i>                 <i class=t>.</i>            <i class=t>.</i> <i class=t>..</i>             <i class=w>~</i>                   <i class=w>==+</i>
+            <i class=o>.@@@@@.</i> <i class=o>.</i> <i class=o>.</i> <i class=o>.</i>                                          <i class=w>~</i>       <i class=w>~</i>           <i class=w>=+=</i>
+    <i class=w>=</i>           <i class=o>@@@@@</i>                <i class=t>.</i>  <i class=t>.</i> <i class=t>.</i>     <i class=t>*</i>                 <i class=w>~==</i>      <i class=w>~</i>           <i class=w>=~=</i>     <i class=w>~</i>
+    <i class=w>+</i>             <i class=o>.</i>          <i class=y1>*</i>           <i class=t>.</i> <i class=t>.</i>        <i class=t>*</i>             <i class=w>+==</i>     <i class=w>=~~</i>         <i class=w>=~~~=</i><i class=y1>*</i>   <i class=w>-</i>
+   <i class=w>=~~</i>                              <i class=t>.</i>        <i class=t>.</i>   <i class=y0>*</i>          <i class=w>-</i>     <i class=w>===</i>     <i class=w>~~-</i>   <i class=y2>*</i>     <i class=w>==~~~</i>   <i class=w>-~-</i>
+   <i class=w>~~-</i>                  <i class=y0>*</i>        <i class=t>.</i>   <i class=t>*</i>                      <i class=w>~</i>    <i class=w>~=~==</i>    <i class=w>~-~</i>        <i class=w>====~~-</i>  <i class=w>~~=</i>
+  <i class=w>~~---</i>   <i class=y2>*</i>  <i class=r>:</i>                     <i class=c>/\</i>  <i class=t>+</i>     <i class=y2>*</i>      <i class=t>*</i> <i class=t>.</i>    <i class=w>~~=</i>   <i class=w>=~=~=</i>   <i class=w>~---~</i>      <i class=w>~=~===-----~=+</i>
+  <i class=r>:</i><i class=w>~~-</i><i class=r>::</i>    <i class=r>::</i>     <i class=r>:</i>              <i class=c>/</i>  <i class=c>\</i>              <i class=t>.</i><i class=y1>*</i>     <i class=w>~~~</i>  <i class=w>=====~=</i>  <i class=w>-~-~~</i>     <i class=y0>*</i> <i class=w>~=~~~~-~-~~===</i>
+ <i class=r>:</i><i class=w>~~~~-</i><i class=r>:</i> <i class=r>:</i>  <i class=r>,:</i>    <i class=r>::</i>        <i class=r>,</i>    <i class=c>/____\</i> <i class=r>,</i> <i class=r>:</i>                <i class=w>~~~</i>   <i class=w>===~~</i>   <i class=w>~~=~~</i><i class=r>::,</i>   <i class=w>==~~---~~=~=~~</i>
+<i class=r>:::</i><i class=g>,</i><i class=w>=</i><i class=g>,::,``,::</i> <i class=r>:</i>  <i class=r>:::::</i>     <i class=r>:</i>  <i class=r>::</i><i class=c>|</i> <i class=c>[</i><i class=l>[]</i><i class=c>|</i> <i class=r>::::</i>   <i class=r>:</i>  <i class=r>:</i>       <i class=w>=~=~=</i><i class=r>:</i><i class=w>+=+==--</i><i class=r>:</i><i class=w>~~=====</i><i class=r>::</i>  <i class=r>:::</i> <i class=r>:</i><i class=w>-</i><i class=r>:</i>  <i class=w>=====~=</i>
+<i class=g>`,,:,,,,```,,:,,,,``</i><i class=r>:::</i>     <i class=r>::</i> <i class=r>::</i><i class=c>|____|</i><i class=r>:::::</i>   <i class=r>:</i> <i class=r>::</i> <i class=r>:</i>    <i class=r>:</i><i class=w>~=======~~~~-~</i>  <i class=g>:</i><i class=w>~</i><i class=g>,``,,,`,::,`</i><i class=w>-</i><i class=g>,,,,,,</i><i class=w>=</i><i class=g>,,&#x27;`</i>
+<i class=g>,,:,:,,```,,,,:,,```,,:,:,,```,,:,::,```,,::</i>   <i class=r>:</i> <i class=r>::::</i>    <i class=w>-~=+=+=</i><i class=r>::</i> <i class=w>-</i><i class=g>,`,,:::,,`,`,,:::,,`,`,,:::,,`,`</i>
+<i class=g>`,`:,,``&#x27;,,,`,,:``&#x27;,,,,,,:``&#x27;`,:,,,:,`&#x27;`,:,,`,,,&#x27;`,:</i><i class=r>,</i>  <i class=r>:</i> <i class=r>:</i> <i class=r>:</i><i class=w>=</i> <i class=g>::`,,,```:::```,```,::```,```,,:,`&#x27;``,</i>
+<i class=g>,,,,:,```,,,,,,,,```:,,,:,,``,:,:,,,,```:::,,,,```:::,,,,```:::,,`,`,`,,:,,`,`,`,,:,,```,`,,:,,```,`</i>
+<i class=g>`,,,```````,,,```,`,`,,,``&#x27;``,`,,:``&#x27;``,,,,,,`&#x27;``,,,,:,`&#x27;``,,,,,,,&#x27;``,,,,,`,```,,,`,`,```,,,,,`,```,</i>
+<i class=g>,,:``&#x27;``,`,,,``&#x27;``,`,,:,`&#x27;``,,,,:,,&#x27;``,,,`,,,```,,,,,,,```,::,,,,```,,:,,`,``&#x27;`,:,,`,````,:,,`,`,```</i>
+<i class=g>`,``&#x27;``````,````&#x27;``,`,`,`````,`,`,``&#x27;``,`,`,`````,,,`,``&#x27;``,,,`,`````,,,````&#x27;``,`,```````,,,```````,</i>
+<i class=g>,```````,,,```````,,,,``````,,,,,```,`,`,,,```,`,,,,,```,,,`,,,```,`,`,,,``&#x27;``,`,`,``&#x27;``,,,`,``&#x27;``,`</i>
+<i class=g>``&#x27;```&#x27;``,``&#x27;`&#x27;````,`,&#x27;``````,`,``&#x27;````,`,``&#x27;``,`,`,``&#x27;``,`,`,``&#x27;``,```,``&#x27;``,``````&#x27;`&#x27;,`,````&#x27;`&#x27;``,</i></pre>
+</div>
 
-<p class="hint" id="hint">Scroll to descend</p>
-<div class="track" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
-<script type="module" src="/journey.js?v=12"></script>
+<main>
+<h1>Essam Gouda <span lang="ar" dir="rtl">عصام جودة</span></h1>
+<p class="intro">I'm an ML engineer in Canada. I build whole systems, from the server in my house to the app on your phone. This page keeps track of all of them.</p>
+
+<h2>Everything I've built</h2>
+<ol>
+  <li><span aria-hidden="true">\@/</span><div><h3>Estimation Arena</h3> <em>live</em> <a href="https://essamgouda97.github.io/estimation-arena/">[watch the ladder]</a>
+    <p>Bots play the card game Estimation every night. Mine taught itself by playing against itself, and it's ranked first.</p><small>self-play and search, PyTorch</small></div></li>
+  <li><span aria-hidden="true">\@/</span><div><h3>ggCAD</h3> <em>live</em> <a href="https://ggcad.egouda.xyz/">[try it]</a>
+    <p>Describe a part in words and it builds real CAD, checks it fits the printer, and reads my Bluetooth caliper.</p><small>CadQuery, agents, Web Bluetooth</small></div></li>
+  <li><span aria-hidden="true">\@/</span><div><h3>Mizan</h3> <em>live</em> <a href="https://mizanmasr.com/">[open mizanmasr.com]</a>
+    <p>Egypt's budget, debt and parliament in one place. Every figure has its source, and agents keep it fresh.</p><small>agents, open data, a static site</small></div></li>
+  <li><span aria-hidden="true">\@/</span><div><h3>Recharj</h3> <em>live</em> <a href="https://recharj.ca/">[visit recharj.ca]</a>
+    <p>Power-bank rental stations around Calgary. I built and run the public site.</p></div></li>
+  <li><span aria-hidden="true">\|/</span><div><h3>Microduck</h3> <em>being built</em>
+    <p>A small walking robot. Rust drives the motors; learned policies choose where it walks.</p><small>Rust, PPO in MuJoCo</small></div></li>
+  <li><span aria-hidden="true"> . </span><div><h3>GG Research</h3> <em>experiment</em>
+    <p>Agents pick Kaggle problems and run experiments on their own. Weak ideas fade, strong ones breed.</p><small>agents, evolutionary search</small></div></li>
+  <li><span aria-hidden="true"> . </span><div><h3>Inside a Model</h3> <em>experiment</em>
+    <p>Hands-on lessons about what a small language model does inside, running on my own GPU.</p><small>PyTorch, interpretability</small></div></li>
+  <li><span aria-hidden="true">[|]</span><div><h3>Home Twin</h3> <em>at home</em>
+    <p>A true-scale 3D model of my home. It switches the lamps and finds my devices room by room.</p><small>three.js, Home Assistant, Bluetooth</small></div></li>
+  <li><span aria-hidden="true">[|]</span><div><h3>The machine</h3> <em>at home</em>
+    <p>One server in my house running about forty apps I host myself. This page comes from it.</p><small>Docker, a Cloudflare tunnel</small></div></li>
+</ol>
+<ul class="key" aria-label="What the marks mean">
+  <li><b aria-hidden="true">\@/</b> live, anyone can use it</li>
+  <li><b aria-hidden="true">\|/</b> being built</li>
+  <li><b aria-hidden="true"> . </b> an experiment</li>
+  <li><b aria-hidden="true">[|]</b> runs at home, just for me</li>
+</ul>
+</main>
+
+<footer>
+  <p>Want to talk about any of these? <a href="mailto:egouda@bokralabs.com">egouda@bokralabs.com</a></p>
+  <p>The little house in the picture is the server this page comes from.</p>
+</footer>
+</div>
 </body>
 </html>
