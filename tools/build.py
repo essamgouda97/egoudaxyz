@@ -62,7 +62,11 @@ WORDS = {
                        'his house to the app on your phone. Everything he has built, and what he writes about it.',
         'og_description': "ML engineer. Everything I've built, grown from one machine in my house.",
         'menu': 'Main', 'home': '[home]', 'writing': '[blogs]', 'resume': '[resume]',
-        'switch': '[عربي]', 'night': 'night', 'day': 'day',
+        'switch': '[عربي]', 'look': '[look]', 'look_label': 'How the site looks',
+        'look_rows': [('look', 'Light', [('auto', 'like device'), ('day', 'day'), ('night', 'night')]),
+                      ('letters', 'Letters', [('auto', 'with the light'), ('almanac', 'notebook'), ('terminal', 'terminal'), ('plain', 'plain')]),
+                      ('size', 'Size', [('s', 'smaller'), ('m', 'usual'), ('l', 'larger')]),
+                      ('motion', 'Motion', [('gentle', 'gentle'), ('still', 'still')])],
         'day_art': 'Drawing in letters: the sun over three ridges of pine forest, with a small hut on the nearest hill.',
         'night_art': 'Drawing in letters: a crescent moon over a meadow, pine trees, fireflies and a small cabin with a lit window.',
         'writing_title': 'Blogs', 'writing_note': 'Notes on what I build and why.',
@@ -80,7 +84,11 @@ WORDS = {
                        'اللي على موبايلك. كل حاجة بناها، واللي بيكتبه عنها.',
         'og_description': 'مهندس ML. كل حاجة بنيتها، طالعة من جهاز واحد في بيتي.',
         'menu': 'الرئيسية', 'home': '[الرئيسية]', 'writing': '[تدوينات]', 'resume': '[السيرة]',
-        'switch': '[english]', 'night': 'ليل', 'day': 'نهار',
+        'switch': '[english]', 'look': '[الشكل]', 'look_label': 'شكل الموقع',
+        'look_rows': [('look', 'الإضاءة', [('auto', 'زي الجهاز'), ('day', 'نهار'), ('night', 'ليل')]),
+                      ('letters', 'الخط', [('auto', 'مع الإضاءة'), ('almanac', 'كراسة'), ('terminal', 'تيرمينال'), ('plain', 'عادي')]),
+                      ('size', 'الحجم', [('s', 'أصغر'), ('m', 'عادي'), ('l', 'أكبر')]),
+                      ('motion', 'الحركة', [('gentle', 'هادية'), ('still', 'ثابتة')])],
         'day_art': 'رسمة بالحروف: الشمس فوق تلات صفوف من غابات الصنوبر، وكوخ صغير على أقرب تل.',
         'night_art': 'رسمة بالحروف: هلال فوق مرج، شجر صنوبر، يراعات، وكوخ صغير شباكه منور.',
         'writing_title': 'تدوينات', 'writing_note': 'عن الحاجات اللي ببنيها وليه.',
@@ -150,24 +158,47 @@ def stylesheet(lang):
 # Remembers the visitor's own choices on this device (localStorage, nothing sent anywhere):
 # - language: picking the other language with its switch link makes later visits open pages in
 #   that language when a version exists;
-# - day/night: a look that differs from the device's own setting is kept on every page, and
-#   flipping back to the device's setting forgets it.
-# It runs in <head> so the right page and look show from the first paint. The served CSP allows
-# exactly this script by its hash: change it here and the hash in home-server's
-# services/egouda-site/nginx.conf together (build.py checks PREFS_SHA256 and prints the new one).
+# - the [look] panel: light (day/night), letters, size and motion. A choice other than the
+#   default is kept on every page; picking the default again forgets it. Until the
+#   panel's radios exist, the choices sit on <html> as classes (look-night, size-l, ...).
+# It also closes the panel on a tap outside it or Escape. It runs in <head> so the right page and
+# look show from the first paint. The served CSP allows exactly this script by its hash: change
+# it here and the hash in home-server's services/egouda-site/nginx.conf together (build.py checks
+# PREFS_SHA256 and prints the new one).
 PREFS = ("(()=>{try{const s=localStorage,d=document.documentElement,l=s.getItem('lang'),"
          "a=l&&l!==d.lang&&document.querySelector('link[rel=alternate][hreflang=\"'+l+'\"]');"
          "if(a){location.replace(new URL(a.href).pathname);return}"
-         "const dark=matchMedia('(prefers-color-scheme: dark)').matches,look=s.getItem('look'),"
-         "flipped=look&&(look==='night')!==dark;if(flipped)d.classList.add('flipped');"
-         "document.addEventListener('readystatechange',()=>{const f=document.getElementById('flip');"
-         "if(f&&flipped&&!f.checked)f.checked=true;d.classList.remove('flipped')},{once:true});"
+         "const K=['look','letters','size','motion'],v={};"
+         "for(const k of K){const x=s.getItem(k);if(x){v[k]=x;d.classList.add(k+'-'+x)}}"
+         "document.addEventListener('readystatechange',()=>{for(const k in v){const i=document.getElementById(k+'-'+v[k]);"
+         "if(i)i.checked=true;d.classList.remove(k+'-'+v[k])}},{once:true});"
+         "const open=()=>document.querySelector('details.look[open]');"
          "document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('a[data-lang]');"
-         "if(t)s.setItem('lang',t.dataset.lang)});"
-         "document.addEventListener('change',e=>{if(e.target.id!=='flip')return;"
-         "const dark=matchMedia('(prefers-color-scheme: dark)').matches;"
-         "e.target.checked?s.setItem('look',dark?'day':'night'):s.removeItem('look')})}catch(e){}})()")
-PREFS_SHA256 = 'HCjaYb5YBZNOKK9dSLlnDSJoQ/iYOxM7thfdgLZMnGw='
+         "if(t)s.setItem('lang',t.dataset.lang);const o=open();if(o&&!o.contains(e.target))o.open=false});"
+         "document.addEventListener('keydown',e=>{const o=open();if(o&&e.key==='Escape'){o.open=false;o.querySelector('summary').focus()}});"
+         "document.addEventListener('change',e=>{const i=e.target;if(!K.includes(i.name))return;"
+         "i.defaultChecked?s.removeItem(i.name):s.setItem(i.name,i.value)})}catch(e){}})()")
+PREFS_SHA256 = '8gtwRq+3hT0y2sTB9SxOdYUmXJX2NWGKQbmWi4QP0Wc='
+
+
+GLYPH = {'look': lambda v: f'<i class="chip c-{v}" aria-hidden="true">Aa</i>',
+         'letters': lambda v: f'<i class="face {v}" aria-hidden="true">Essam</i>',
+         'size': lambda v: f'<i class="size" style="font-size:{ {"s": 0.8, "m": 1, "l": 1.3}[v] }rem" aria-hidden="true">A</i>',
+         'motion': lambda v: f'<i class="glyph {v}" aria-hidden="true">{"*.*" if v == "gentle" else ". ."}</i>'}
+
+
+DEFAULT = {'look': 'auto', 'letters': 'auto', 'size': 'm', 'motion': 'gentle'}
+
+
+def look_panel(w):
+    """The [look] panel: one row of radio buttons per choice, the default one checked."""
+    rows = []
+    for name, legend, options in w['look_rows']:
+        opts = ''.join(f'<label><input type="radio" name="{name}" id="{name}-{value}" value="{value}"{" checked" if value == DEFAULT[name] else ""}>'
+                       f'{GLYPH[name](value)}{esc(label)}</label>' for value, label in options)
+        rows.append(f'<fieldset><legend>{esc(legend)}</legend><div class="opts">{opts}</div></fieldset>')
+    return (f'    <details class="look"><summary>{esc(w["look"])}</summary>'
+            f'<div class="dial" role="group" aria-label="{esc(w["look_label"])}">{"".join(rows)}</div></details>')
 
 
 def page(lang, *, path, title, description, body, alternate=None, og_type='website', image=None,
@@ -225,8 +256,7 @@ def page(lang, *, path, title, description, body, alternate=None, og_type='websi
             for key, href in links]
     nav += ['  </ul>', '  <div class="end">',
             f'    <a href="{switch_to}" hreflang="{other}" lang="{other}" data-lang="{other}">{esc(w["switch"])}</a>',
-            f'    <label class="flip"><input type="checkbox" id="flip"><span class="to-night">{esc(w["night"])}</span>'
-            f'<span class="to-day">{esc(w["day"])}</span></label>',
+            look_panel(w),
             '  </div>', '</nav>']
     foot = ['<footer>',
             f'  <p>{esc(w["talk"] if is_home else w["talk_post"])} <a href="mailto:{EMAIL}">{EMAIL}</a></p>',
@@ -546,7 +576,7 @@ def main():
     global DAY, NIGHT, MEADOW, MEADOW_RAW
     served = base64.b64encode(hashlib.sha256(PREFS.encode()).digest()).decode()
     if served != PREFS_SHA256:
-        raise SystemExit(f"PREFS changed: set PREFS_SHA256 = 'HCjaYb5YBZNOKK9dSLlnDSJoQ/iYOxM7thfdgLZMnGw=' here and 'sha256-{served}' in "
+        raise SystemExit(f"PREFS changed: set PREFS_SHA256 = '8gtwRq+3hT0y2sTB9SxOdYUmXJX2NWGKQbmWi4QP0Wc=' here and 'sha256-{served}' in "
                          "the script-src of home-server's services/egouda-site/nginx.conf")
     DAY, NIGHT, MEADOW_RAW = scenes.day(), scenes.night(), scenes.meadow()
     MEADOW = MEADOW_RAW

@@ -11,7 +11,6 @@
 
 const root = document.documentElement;
 const art = document.querySelector('.art');
-const flip = document.getElementById('flip');
 const prefersDark = matchMedia('(prefers-color-scheme: dark)');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -119,7 +118,10 @@ live.className = 'live';
 live.setAttribute('aria-hidden', 'true');
 art.append(live);
 
-const showingNight = () => prefersDark.matches !== flip.checked;
+// the [look] panel's light choice: day, night, or the device's own (auto); still means no scene
+const picked = (name) => document.querySelector(`input[name=${name}]:checked`)?.value;
+const showingNight = () => picked('look') === 'night' || (picked('look') !== 'day' && prefersDark.matches);
+const still = () => calm.matches || picked('motion') === 'still';
 let toNight = showingNight();
 let progress = 1;
 let started = 0;
@@ -141,7 +143,7 @@ function tick(now) {
 
 function change() {
   const target = showingNight();
-  if (target === toNight || calm.matches) { toNight = target; return; }
+  if (target === toNight || still()) { toNight = target; return; }
   from = raf ? 1 - progress : 0;      // turn round from wherever the sky is
   toNight = target;
   started = performance.now();
@@ -154,5 +156,5 @@ function change() {
   if (!raf) raf = requestAnimationFrame(tick);
 }
 
-flip.addEventListener('change', change);
+document.addEventListener('change', (e) => { if (e.target.name === 'look') change(); });
 prefersDark.addEventListener('change', change);

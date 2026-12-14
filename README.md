@@ -62,9 +62,11 @@ deploy and verify commands. Merge to `main`, then deploy that exact commit.
 ## Notes
 
 - One page, two looks. By day (light system setting) it is a field almanac: a sun over pine
-  ridges. By night (dark) it is a meadow under the moon with a lit cabin. The `[ ] night` /
-  `[ ] day` box in the top bar swaps to the other look for this visit: a plain checkbox read by
-  CSS `:has()`, so the swap itself needs no script.
+  ridges. By night (dark) it is a meadow under the moon with a lit cabin. The `[look]` panel in
+  the top bar picks day, night or the device's own setting, and the letters (notebook, terminal,
+  plain), the text size and the motion (gentle or still). It is plain radio buttons read by CSS
+  `:has()`, so it works without script; on a phone it is a sheet from the bottom. The choices are
+  remembered on every page (the `PREFS` script).
 - The swap is a small drawn scene in `site/sky.js` (a 6 KB module that runs only while the sky
   changes): the sun sinks behind the ridges, dusk scrambles down the sky in violet and amber,
   the moon rises, stars and fireflies come out, and the cabin lamp switches on last; day plays
