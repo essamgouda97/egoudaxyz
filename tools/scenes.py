@@ -3,11 +3,12 @@
 
 The day picture (light theme) is a sun over three pine ridges with the server as a small hut.
 The night picture (dark theme) is a moonlit meadow with a lit cabin and a few fireflies.
+The meadow strip at the foot of the page is grass, flowers and two mushrooms, in both looks.
 
 Each picture is shaded: every character cell gets a layer (sky, sun, ridge...) and a density
 from 0 to 1, and the density picks a character from a ramp, with ordered dithering so slopes
 read smoothly. The result is plain text with colour spans, pasted between the
-`<!-- day picture -->` / `<!-- night picture -->` markers, so the browser does no work to show it.
+`<!-- day picture -->` / `<!-- night picture -->` / `<!-- meadow -->` markers, so the browser does no work to show it.
 
 Run from the repository root: python3 tools/scenes.py
 """
@@ -39,16 +40,16 @@ def in_pine(px, foot, height, x, y):
     return abs(x - px) <= (1 - t) * height * 0.55 * (0.55 + 0.45 * (1 - tier))
 
 
-def draw(layer_at, stamps=()):
-    cells = [[None] * W for _ in range(H)]
-    for y in range(H):
-        for x in range(W):
+def draw(layer_at, stamps=(), w=W, h=H):
+    cells = [[None] * w for _ in range(h)]
+    for y in range(h):
+        for x in range(w):
             cls, d = layer_at(x, y)
             cells[y][x] = (shade(d, x, y), cls)
     for sx, sy, art, cls in stamps:
         for dy, line in enumerate(art.split('\n')):
             for dx, ch in enumerate(line):
-                if ch != '\0' and 0 <= sy + dy < H and 0 <= sx + dx < W:
+                if ch != '\0' and 0 <= sy + dy < h and 0 <= sx + dx < w:
                     cells[sy + dy][sx + dx] = (ch, cls)
     lines = []
     for row in cells:
@@ -57,11 +58,11 @@ def draw(layer_at, stamps=()):
             cls = cls if ch != ' ' else None
             if cls != cur:
                 if buf:
-                    parts.append(f'<i class={cur}>{html.escape(buf)}</i>' if cur else buf)
+                    parts.append(f'<i class={cur}>{html.escape(buf, quote=False)}</i>' if cur else buf)
                 cur, buf = cls, ''
             buf += ch
         if buf:
-            parts.append(f'<i class={cur}>{html.escape(buf)}</i>' if cur else buf)
+            parts.append(f'<i class={cur}>{html.escape(buf, quote=False)}</i>' if cur else buf)
         lines.append(''.join(parts).rstrip())
     return '\n'.join(lines)
 
@@ -137,12 +138,41 @@ def night():
     return draw(at, stamps)
 
 
+def meadow(w=W, h=5, seed=7):
+    """Grass along the foot of the page: blades get denser towards the ground, with flowers
+    standing above them and two mushrooms."""
+    random.seed(seed)
+    blades = ",'`.|/\\"
+
+    def at(x, y):
+        return None, 0.0
+
+    stamps = []
+    for x in range(w):
+        for y in range(1, h):
+            if random.random() < 0.18 + 0.2 * y:
+                stamps.append((x, y, random.choice(blades if y < h - 1 else ",;:|/\\"), 'q'))
+    x = 2
+    while x < w - 3:
+        x += random.randint(4, 9)
+        if x >= w - 2:
+            break
+        top = random.choice([0, 0, 1])
+        stamps.append((x, top, random.choice('@*o'), 'k'))
+        stamps += [(x, y, '|', 'q') for y in range(top + 1, h)]
+        if random.random() < 0.6:
+            stamps.append((x - 1, top + 2, '\\', 'q'))
+    for mx in (23, 71):
+        stamps.append((mx, h - 3, ' .-. \n(___)\n  |  ', 'u'))
+    return draw(at, stamps, w, h)
+
+
 def write(path='site/index.html'):
     page = open(path, encoding='utf-8').read()
-    for name, art in (('day', day()), ('night', night())):
-        pattern = re.compile(rf'(<!-- {name} picture -->\n<pre[^>]*>)(.*?)(</pre>)', re.S)
+    for name, art in (('day picture', day()), ('night picture', night()), ('meadow', meadow())):
+        pattern = re.compile(rf'(<!-- {name} -->\n<pre[^>]*>)(.*?)(</pre>)', re.S)
         if not pattern.search(page):
-            sys.exit(f'{path}: no <!-- {name} picture --> marker followed by a <pre>')
+            sys.exit(f'{path}: no <!-- {name} --> marker followed by a <pre>')
         page = pattern.sub(lambda m: m.group(1) + art + m.group(3), page)
     open(path, 'w', encoding='utf-8').write(page)
 
