@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""Draw the two ASCII pictures on egouda.xyz and write them into site/index.html.
+"""The drawings in letters on egouda.xyz: two pictures for the home page and a meadow strip.
 
-The day picture (light theme) is a sun over three pine ridges with the server as a small hut.
+The day picture (light theme) is a sun over three pine ridges with a small hut.
 The night picture (dark theme) is a moonlit meadow with a lit cabin and a few fireflies.
-The meadow strip at the foot of the page is grass, flowers and two mushrooms, in both looks.
+The meadow strip at the foot of every page is grass, flowers and two mushrooms, in both looks.
 
 Each picture is shaded: every character cell gets a layer (sky, sun, ridge...) and a density
 from 0 to 1, and the density picks a character from a ramp, with ordered dithering so slopes
-read smoothly. The result is plain text with colour spans, pasted between the
-`<!-- day picture -->` / `<!-- night picture -->` / `<!-- meadow -->` markers, so the browser does no work to show it.
-
-Run from the repository root: python3 tools/scenes.py
+read smoothly. The result is plain text with colour spans. tools/build.py calls day(), night()
+and meadow() and writes them into the pages, so the browser does no work to show them.
 """
-import html, math, random, re, sys
+import html, math, random
 
 W, H = 100, 26
 RAMP = " .'`,:;-~=+*o#%@"
@@ -165,17 +163,3 @@ def meadow(w=W, h=5, seed=7):
     for mx in (23, 71):
         stamps.append((mx, h - 3, ' .-. \n(___)\n  |  ', 'u'))
     return draw(at, stamps, w, h)
-
-
-def write(path='site/index.html'):
-    page = open(path, encoding='utf-8').read()
-    for name, art in (('day picture', day()), ('night picture', night()), ('meadow', meadow())):
-        pattern = re.compile(rf'(<!-- {name} -->\n<pre[^>]*>)(.*?)(</pre>)', re.S)
-        if not pattern.search(page):
-            sys.exit(f'{path}: no <!-- {name} --> marker followed by a <pre>')
-        page = pattern.sub(lambda m: m.group(1) + art + m.group(3), page)
-    open(path, 'w', encoding='utf-8').write(page)
-
-
-if __name__ == '__main__':
-    write(*sys.argv[1:])

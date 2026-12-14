@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar">
+  <title>كتابات · عصام جودة</title>
+  <subtitle>عن الحاجات اللي ببنيها وليه، بالعربي والإنجليزي.</subtitle>
+  <link rel="alternate" href="https://egouda.xyz/ar/blog/"/>
+  <link rel="self" href="https://egouda.xyz/ar/blog/feed.xml"/>
+  <id>https://egouda.xyz/ar/blog/</id>
+  <updated>2026-12-13T12:00:00Z</updated>
+  <author><name>Essam Gouda</name></author>
+  <entry>
+    <title>ميزان: طبقة بيانات ذكية</title>
+    <link rel="alternate" href="https://egouda.xyz/ar/blog/mizan-masr-a-data-visual-layer/"/>
+    <id>https://egouda.xyz/ar/blog/mizan-masr-a-data-visual-layer/</id>
+    <published>2026-04-06T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>موقع شفافية لاقتصاد مصر — ميزانية، دين، أسعار، الجنيه، القانون — شغال بـAI agents بتوثق كل رقم وبتراجع ورا بعض.</summary>
+    <content type="html">&lt;blockquote&gt;&lt;p&gt;الإِسْنَادُ مِنَ الدِّينِ، وَلَوْلَا الإِسْنَادُ لَقَالَ مَنْ شَاءَ مَا شَاءَ&lt;/p&gt;
+&lt;p&gt;— عبد الله بن المبارك (ت. 181 هـ / 797 م)&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;تقليد الإسناد بسيط: كل ادعاء لازم يكون وراه سلسلة مصادر. مفيش سلسلة، مفيش ثقة.&lt;/p&gt;
+&lt;p&gt;من 1,400 سنة، العلماء حلوا مشكلة المعلومات المغلوطة. مكانوش بيصدقوا اللي حد بيقوله — كانوا بيسألوا &lt;em&gt;مين قالك، ومين قاله&lt;/em&gt;. حديث من غير سلسلة رواة ملوش قيمة. السلسلة هي الدليل.&lt;/p&gt;
+&lt;p&gt;المبدأ ده هو أساس &lt;a href="https://mizanmasr.com"&gt;ميزان&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id="s1"&gt;المشكلة&lt;/h2&gt;
+&lt;p&gt;بيانات الحكومة المصرية موجودة. أرقام ميزانية، أرقام دين، أسعار، أسعار صرف، نص القانون. بس متفرقة على PDFs حكومية، بوابات JavaScript، ومواقع بتتغير من غير ما حد يقولك. مفيش APIs. مفيش formats منظمة. مفيش مكان واحد تبص فيه. مفيش سلسلة حراسة للأرقام.&lt;/p&gt;
+&lt;p&gt;ميزان (ميزان — "scales") بيخليها مرئية. كله موثق. عربي وانجليزي.&lt;/p&gt;
+&lt;h2 id="s2"&gt;اتبنى من الصفر تاني&lt;/h2&gt;
+&lt;p&gt;أول نسخة كانت Next.js app على hosted database، مع data agent بيملى 26 جدول. كانت شغالة، بس كانت dashboard — وكل dashboard محتاج حد يفضل يغذيه.&lt;/p&gt;
+&lt;p&gt;ففي ديسمبر 2026 رميتها وبدأت من الأول. ميزان الجديد عبارة عن صفحة واحدة بتكبر لوحدها. شغال على server في بيتي. مفيش hosted backend، مفيش فاتورة شهرية.&lt;/p&gt;
+&lt;p&gt;الصفحة الرئيسية عبارة عن شجرة أسئلة — الـ"Bloom". خمس أسئلة كبار في الجذر: فلوس مصر بتروح فين، دولاراتها بتيجي منين، عليها ديون قد إيه، الأسعار بتزيد بسرعة قد إيه، وكام واحد مش لاقي شغل. كل إجابة عبارة عن chart لبيانات رسمية وتعليق قصير باللغتين. كل إجابة بتفتح أسئلة جديدة. أسئلة الفلوس بتفتح كشريط ماشي وبيتفرع بنفس طريقة تقسيمة الفلوس.&lt;/p&gt;
+&lt;h2 id="s3"&gt;ازاي السؤال بيكبر&lt;/h2&gt;
+&lt;p&gt;أربع مرات في اليوم، الـagents بتصحى:&lt;/p&gt;
+&lt;ol&gt;&lt;li&gt;&lt;strong&gt;Fetch&lt;/strong&gt; — بتسحب سلاسل بيانات جديدة من الـAPIs بتاعة World Bank وIMF. لو API واقع، بتخلي آخر نسخة سليمة.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Pick&lt;/strong&gt; — الـplanner بيبص على الشجرة ويختار السؤال الجاي اللي يستاهل يتسأل. بيكتب chart spec: أنهي سلسلة، وأنهي سنين. من غير أرقام.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Draw&lt;/strong&gt; — الكود بيحسب الـchart من الـcached data. الـmodel مبيلمسش ولا رقم.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Write&lt;/strong&gt; — الـwriter بيكتب مسودة التعليق بالإنجليزي والعربي.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Check&lt;/strong&gt; — كل رقم في التعليق لازم يكون موجود في داتا الـchart (كود، مش إحساس). وبعدها model تاني من &lt;em&gt;vendor مختلف&lt;/em&gt; بيراجع صحة الكلام كله.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Publish or set aside&lt;/strong&gt; — يعدي الـchecks الاتنين وينزل live. يفشل ويترفض، والسبب يتسجل.&lt;/li&gt;&lt;/ol&gt;
+&lt;p&gt;الـagents هم الـAI CLIs اللي مسجلين دخول أصلاً على الـserver — Antigravity للتخطيط والكتابة (هو الأحسن في العربي)، Codex للمراجعة، Claude لبناء أنواع charts جديدة. مفيش API keys. لو harness واقع، دوره بيروح لواحد تاني — بس المراجع عمره ما يكون نفس الـharness اللي كتب.&lt;/p&gt;
+&lt;h2 id="s4"&gt;الإسناد للعصر الحديث&lt;/h2&gt;
+&lt;p&gt;هنا الإسناد بيقابل الـAI.&lt;/p&gt;
+&lt;p&gt;العلماء كان عندهم &lt;a href="https://en.wikipedia.org/wiki/Biographical_evaluation"&gt;علم الجرح والتعديل&lt;/a&gt; — كانوا بيصنفوا الرواة كثقة أو ضعيف أو مرفوض. ميزان بيطبق نفس المنطق، والكود والـmodels هم النقاد:&lt;/p&gt;
+&lt;div class="table"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;الخطوة&lt;/th&gt;&lt;th&gt;مين بيراجع&lt;/th&gt;&lt;th&gt;إيه اللي يفشلها&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;الأرقام&lt;/td&gt;&lt;td&gt;الكود&lt;/td&gt;&lt;td&gt;أي رقم في التعليق مش موجود في داتا الـchart&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;الادعاء&lt;/td&gt;&lt;td&gt;model تاني، من vendor مختلف&lt;/td&gt;&lt;td&gt;أي حاجة الداتا متقدرش تجاوب عليها بدقة&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;المصدر&lt;/td&gt;&lt;td&gt;Chrome حقيقي، كل أسبوع&lt;/td&gt;&lt;td&gt;لينك ميت، صفحة غلط، أرقام مش مطابقة&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;الكلام&lt;/td&gt;&lt;td&gt;قائمة كلمات&lt;/td&gt;&lt;td&gt;مصطلحات معقدة قارئ عادي ميعرفهاش&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;الـroadmap القديمة كانت بتقول "راوي واحد مش كفاية أبداً." دلوقتي مبقاش واحد — اللي بيكتب واللي بيراجع عمرهم ما يكونوا نفس الـmodel.&lt;/p&gt;
+&lt;h2 id="s5"&gt;كل مصدر بيتفتح&lt;/h2&gt;
+&lt;p&gt;كل مرجع على الموقع عبارة عن لينك. مرة كل أسبوع، agent بيفتح كل واحد منهم في browser حقيقي على الـserver ويسأل تلات أسئلة: هل الصفحة حملت، هل فعلاً بتعرض الداتا الموثقة، وبالنسبة لخدمات البيانات الرسمية — هل أرقامهم لسه مطابقة للي ميزان بيعرضه؟&lt;/p&gt;
+&lt;p&gt;جنب كل مصدر، القراء بيشوفوا النتيجة بكلام بسيط. بعض المواقع الحكومية بتطلع للـautomated browsers شاشة "أثبت إنك إنسان". ده بيتسجل، ومبنحاولش نلف حواليه أبداً.&lt;/p&gt;
+&lt;h2 id="s6"&gt;أدوات لفلوسك إنت&lt;/h2&gt;
+&lt;p&gt;الـcharts عن البلد لطيفة. الأسئلة عن فلوسك &lt;em&gt;إنت&lt;/em&gt; أحلى. تلات أدوات شغالين في الـbrowser على نفس الداتا:&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;هل مرتبي مواكب الأسعار؟&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;&lt;strong&gt;تحويشتي كانت حافظت على قيمتها فين؟&lt;/strong&gt; — كاش، شهادة بنكية، دولار، ولا دهب&lt;/li&gt;&lt;li&gt;&lt;strong&gt;ضريبة دخلي بتروح فين؟&lt;/strong&gt; — ضريبتك حسب قانون 7 لسنة 2024، متقسمة بنفس طريقة إنفاق قانون موازنة 2026/27&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;موجودين على &lt;a href="https://mizanmasr.com/tools/"&gt;mizanmasr.com/tools&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id="s7"&gt;القانون ككود&lt;/h2&gt;
+&lt;p&gt;أحدث جزء: القانون المصري مكتوب بكود &lt;a href="https://lean-lang.org"&gt;Lean&lt;/a&gt; والـproof checker يقبله أو يرفضه. كل قاعدة محطوطة جنب النص الرسمي اللي جت منه، مع جملة بسيطة بتشرح معناها وأمثلة الكود بيحسبها بنفسه.&lt;/p&gt;
+&lt;p&gt;أي قاعدة بتنزل live بس لو Lean قبلها وmodel تاني وافق عليها. القواعد متاحة للكل وبرخصة MIT على &lt;a href="https://github.com/essamgouda97/lean-egyptian-law"&gt;lean-egyptian-law&lt;/a&gt;. الهدف هو كل قانون ومرسوم وقرار مصري. شوف &lt;a href="https://mizanmasr.com/law/"&gt;mizanmasr.com/law&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id="agents"&gt;اتفرج على الـagents وهي شغالة&lt;/h2&gt;
+&lt;p&gt;كنت عايز &lt;em&gt;أشوف&lt;/em&gt; ازاي الـagents بتلاقي وتضيف المعلومات. عشان كده &lt;a href="https://mizanmasr.com/about.html"&gt;صفحة about&lt;/a&gt; بتعيد تشغيل runs حقيقية خطوة بخطوة — wake، fetch، pick، draw، write، check، رأي تاني، publish أو ركن على جنب — ومعاها تفكير الـplanner نفسه واعتراضات المراجع.&lt;/p&gt;
+&lt;h2 id="ai"&gt;مبني لقراء الـAI كمان&lt;/h2&gt;
+&lt;p&gt;الناس بتسأل الـchatbots قبل ما تعمل بحث. فعشان كده كل build بيكتب كمان نسخ نضيفة للـAI agents: خريطة &lt;a href="https://mizanmasr.com/llms.txt"&gt;llms.txt&lt;/a&gt; لكل إجابة، نسخة markdown وJSON لكل واحدة وفيها كل رقم وسنته، والسلاسل السنوية الخام اللي وراهم. أي agent يقدر ينقل عن ميزان من غير ما يشغل JavaScript ولا يقرا chart.&lt;/p&gt;
+&lt;h2 id="s10"&gt;رايح فين&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;الجاي&lt;/strong&gt; — تقسيمة الميزانية بالتفصيل (أجور، دعم، استثمارات) من بيانات وزارة المالية نفسها. اتنين models بيستخرجوها كل واحد لوحده، والرقم مبيتقبلش غير لما يتفقوا ويوثقوا الصفحة.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;بعد كده&lt;/strong&gt; — الأسعار الشهرية من البنك المركزي، متتبع لالتزامات مصر مع الـIMF، وكل قانون في الـLean repo.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;الرؤية الأكبر&lt;/strong&gt; — نموذج الإسناد مش محدود على بيانات حكومية. ده نظام fact-checking عام. أي ادعاء، أي سلسلة مصادر، بيتراجع بالكود وبـmodels مكتبتوش. العلماء بنوا المنهجية لتوثيق المعرفة. الـagents تقدر تطبقها على كل حاجة.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;كل رقم وراه مصدر. كل مصدر بيتفتح كل أسبوع. كل تعليق بيتراجع من model مكتبهوش. علماء الإسناد فهموا ده من 1,400 سنة. احنا بس بنضيف agents.&lt;/p&gt;</content>
+  </entry>
+</feed>

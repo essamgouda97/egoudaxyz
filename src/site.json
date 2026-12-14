@@ -1,0 +1,212 @@
+{
+ "_about": "Words on the home page, in English (en) and Arabic (ar). tools/build.py renders both pages from this file. icon is a small drawing in letters; keep each line under 10 characters.",
+ "intro": {
+  "en": "I'm an ML engineer in Canada. I build whole systems, from the server in my house to the app on your phone. This page keeps track of all of them.",
+  "ar": "أنا ML engineer في كندا. ببني systems كاملة، من الـserver اللي في بيتي لحد الـapp اللي على تليفونك. الصفحة دي بتجمعهم كلهم."
+ },
+ "groups": [
+  {
+   "id": "live",
+   "title": {
+    "en": "Live",
+    "ar": "شغالة دلوقتي"
+   },
+   "note": {
+    "en": "Out in the world. Try them.",
+    "ar": "طلعت للناس. جربهم."
+   },
+   "projects": [
+    {
+     "name": {
+      "en": "Estimation Arena",
+      "ar": "Estimation Arena"
+     },
+     "href": "https://essamgouda97.github.io/estimation-arena/",
+     "link": {
+      "en": "[watch the ladder]",
+      "ar": "[شوف الترتيب]"
+     },
+     "text": {
+      "en": "Bots play the card game Estimation every night. Mine taught itself by playing against itself, and it's ranked first.",
+      "ar": "الـbots بتلعب كوتشينة Estimation كل ليلة. الـbot بتاعي علّم نفسه بنفسه من اللعب ضد نفسه، وطالع الأول."
+     },
+     "made": {
+      "en": "self-play and search, PyTorch",
+      "ar": "self-play و search، PyTorch"
+     },
+     "icon": " .---.\n |A  |---.\n | ^ |K  |\n '---| v |\n     '---'"
+    },
+    {
+     "name": {
+      "en": "ggCAD",
+      "ar": "ggCAD"
+     },
+     "href": "https://ggcad.egouda.xyz/",
+     "link": {
+      "en": "[try it]",
+      "ar": "[جربه]"
+     },
+     "text": {
+      "en": "Describe a part in words and it builds real CAD, checks it fits the printer, and reads my Bluetooth caliper.",
+      "ar": "اوصف قطعة بالكلام وهو يبني CAD حقيقي، يتأكد إنها تيجي على مقاس الـprinter، ويقرا من الـBluetooth caliper بتاعي."
+     },
+     "made": {
+      "en": "CadQuery, agents, Web Bluetooth",
+      "ar": "CadQuery، agents، Web Bluetooth"
+     },
+     "icon": "   _  _\n _| \\/ |_\n|  .--.  |\n|_ '--' _|\n  |_/\\_|"
+    },
+    {
+     "name": {
+      "en": "Mizan",
+      "ar": "ميزان"
+     },
+     "href": "https://mizanmasr.com/",
+     "link": {
+      "en": "[open mizanmasr.com]",
+      "ar": "[افتح mizanmasr.com]"
+     },
+     "text": {
+      "en": "Questions about Egypt's economy, answered with official data. Agents add new ones every day, cite every number and check each other's work.",
+      "ar": "أسئلة عن اقتصاد مصر، متجاوب عليها بـdata رسمية. الـagents بتضيف أسئلة جديدة كل يوم، بتحط مصدر لكل رقم، وتراجع شغل بعض."
+     },
+     "made": {
+      "en": "agents, open data, Lean",
+      "ar": "agents، open data، Lean"
+     },
+     "icon": "    _|_\n __/ | \\__\n \\_/ | \\_/\n     |\n   __|__"
+    },
+    {
+     "name": {
+      "en": "Recharj",
+      "ar": "Recharj"
+     },
+     "href": "https://recharj.ca/",
+     "link": {
+      "en": "[visit recharj.ca]",
+      "ar": "[زور recharj.ca]"
+     },
+     "text": {
+      "en": "Power-bank rental stations around Calgary. I built and run the public site.",
+      "ar": "محطات تأجير power banks في كالجاري. أنا اللي بنيت وبشغّل الموقع العام بتاعهم."
+     },
+     "icon": " .------.\n |####  |]\n |####  |]\n '------'\n   /\\/"
+    }
+   ]
+  },
+  {
+   "id": "building",
+   "title": {
+    "en": "Being built",
+    "ar": "لسه بتتبني"
+   },
+   "note": {
+    "en": "Still on the bench.",
+    "ar": "لسه في الورشة."
+   },
+   "projects": [
+    {
+     "name": {
+      "en": "Microduck",
+      "ar": "Microduck"
+     },
+     "text": {
+      "en": "A small walking robot. Rust drives the motors; learned policies choose where it walks.",
+      "ar": "روبوت صغير بيمشي. Rust بتشغّل المواتير، و learned policies بتختار هيمشي فين."
+     },
+     "made": {
+      "en": "Rust, PPO in MuJoCo",
+      "ar": "Rust، PPO في MuJoCo"
+     },
+     "icon": "    __\n __( o>\n \\ <_ )\n  `---'\n   ^ ^"
+    }
+   ]
+  },
+  {
+   "id": "experiments",
+   "title": {
+    "en": "Experiments",
+    "ar": "تجارب"
+   },
+   "note": {
+    "en": "Research to see what works.",
+    "ar": "أبحاث عشان نشوف إيه اللي بينفع."
+   },
+   "projects": [
+    {
+     "name": {
+      "en": "GG Research",
+      "ar": "GG Research"
+     },
+     "text": {
+      "en": "Agents pick Kaggle problems and run experiments on their own. Weak ideas fade, strong ones breed.",
+      "ar": "الـagents بتختار مسائل من Kaggle وتعمل تجارب لوحدها. الأفكار الضعيفة بتختفي، والقوية بتتكاثر."
+     },
+     "made": {
+      "en": "agents, evolutionary search",
+      "ar": "agents، evolutionary search"
+     },
+     "icon": "   |~|\n   | |\n  /   \\\n / ~~~ \\\n/_o_._o_\\"
+    },
+    {
+     "name": {
+      "en": "Inside a Model",
+      "ar": "Inside a Model"
+     },
+     "text": {
+      "en": "Hands-on lessons about what a small language model does inside, running on my own GPU.",
+      "ar": "دروس عملية عن اللي بيعمله الـsmall language model من جوه، شغالة على الـGPU بتاعي."
+     },
+     "made": {
+      "en": "PyTorch, interpretability",
+      "ar": "PyTorch، interpretability"
+     },
+     "icon": " o   o\n |\\ /|\n | X |\n |/ \\|\n o   o"
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": {
+    "en": "At home",
+    "ar": "في البيت"
+   },
+   "note": {
+    "en": "Private. They run on the server in my house.",
+    "ar": "خاصة. شغالة على الـserver اللي في بيتي."
+   },
+   "projects": [
+    {
+     "name": {
+      "en": "Home Twin",
+      "ar": "Home Twin"
+     },
+     "text": {
+      "en": "A true-scale 3D model of my home. It switches the lamps and finds my devices room by room.",
+      "ar": "موديل 3D لبيتي بمقاساته الحقيقية. بيولّع ويطفي اللمض، وبيلاقي أجهزتي أوضة بأوضة."
+     },
+     "made": {
+      "en": "three.js, Home Assistant, Bluetooth",
+      "ar": "three.js، Home Assistant، Bluetooth"
+     },
+     "icon": "    /\\\n   /  \\__\n  /____\\ |\n  |[] |  |\n  |___|__/"
+    },
+    {
+     "name": {
+      "en": "The machine",
+      "ar": "المكنة"
+     },
+     "text": {
+      "en": "One server in my house running about forty apps I host myself, this page included.",
+      "ar": "عندي server واحد في بيتي بيشغّل حوالي 40 app عاملهم host بنفسي، ومنهم الصفحة دي."
+     },
+     "made": {
+      "en": "Docker, a Cloudflare tunnel",
+      "ar": "Docker، Cloudflare tunnel"
+     },
+     "icon": " .------.\n |[==] o|\n |[==] o|\n |[==] o|\n '------'"
+    }
+   ]
+  }
+ ]
+}

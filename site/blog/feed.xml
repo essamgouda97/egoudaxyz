@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Writing · Essam Gouda</title>
+  <subtitle>Notes on what I build and why, in English and Arabic.</subtitle>
+  <link rel="alternate" href="https://egouda.xyz/blog/"/>
+  <link rel="self" href="https://egouda.xyz/blog/feed.xml"/>
+  <id>https://egouda.xyz/blog/</id>
+  <updated>2026-12-13T12:00:00Z</updated>
+  <author><name>Essam Gouda</name></author>
+  <entry>
+    <title>Mizan: AI data visual layer</title>
+    <link rel="alternate" href="https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/"/>
+    <id>https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/</id>
+    <published>2026-04-06T12:00:00Z</published>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>A civic transparency site for Egypt’s economy — budget, debt, prices, the pound, the law — run by AI agents that cite every number and check each other.</summary>
+    <content type="html">&lt;blockquote&gt;&lt;p lang="ar" dir="rtl"&gt;الإِسْنَادُ مِنَ الدِّينِ، وَلَوْلَا الإِسْنَادُ لَقَالَ مَنْ شَاءَ مَا شَاءَ&lt;/p&gt;
+&lt;p lang="ar" dir="rtl"&gt;— عبد الله بن المبارك (ت. 181 هـ / 797 م)&lt;/p&gt;&lt;/blockquote&gt;
+&lt;blockquote&gt;&lt;p&gt;"The isnad is part of the religion; were it not for the isnad, whoever wished would say whatever they wished."&lt;/p&gt;
+&lt;p&gt;— Abdullah ibn al-Mubarak (d. 181 AH / 797 CE)&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;The isnad tradition is simple: every claim must have a chain of sources. No chain, no trust.&lt;/p&gt;
+&lt;p&gt;1,400 years ago, Islamic scholars solved the misinformation problem. They didn't trust what someone said — they asked &lt;em&gt;who told you, and who told them&lt;/em&gt;. A hadith without a chain of narrators was worthless. The chain was the proof.&lt;/p&gt;
+&lt;p&gt;That principle is the backbone of &lt;a href="https://mizanmasr.com"&gt;Mizan&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id="the-problem"&gt;The problem&lt;/h2&gt;
+&lt;p&gt;Egyptian government data exists. Budget numbers, debt figures, prices, exchange rates, the text of the law. But it's scattered across government PDFs, JavaScript-rendered portals, and websites that change without notice. No APIs. No structured formats. No single place to look. No chain of custody for the numbers.&lt;/p&gt;
+&lt;p&gt;Mizan (ميزان — "scales") makes it visible. All cited. Arabic and English.&lt;/p&gt;
+&lt;h2 id="rebuilt-from-scratch"&gt;Rebuilt from scratch&lt;/h2&gt;
+&lt;p&gt;The first version was a Next.js app on a hosted database, with a data agent filling 26 tables. It worked, but it was a dashboard — and every dashboard needs someone to keep feeding it.&lt;/p&gt;
+&lt;p&gt;So in December 2026 I threw it away and started again. The new Mizan is one page that grows on its own. It runs on a server in my house. No hosted backend, no monthly bill.&lt;/p&gt;
+&lt;p&gt;The home page is a tree of questions — the "Bloom". Five big ones sit at the root: where does Egypt's money go, where do its dollars come from, how much does it owe, how fast are prices rising, and how many people can't find work. Every answer is a chart of official data and a short caption in both languages. Every answer opens new questions. Money questions open as a flowing ribbon that splits the way the money does.&lt;/p&gt;
+&lt;h2 id="how-a-question-grows"&gt;How a question grows&lt;/h2&gt;
+&lt;p&gt;Four times a day, the agents wake up:&lt;/p&gt;
+&lt;ol&gt;&lt;li&gt;&lt;strong&gt;Fetch&lt;/strong&gt; — pull fresh series from the World Bank and IMF APIs. If an API is down, keep the last good copy.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Pick&lt;/strong&gt; — the planner looks at the tree and picks the next question worth asking. It writes a chart spec: which series, which years. No numbers.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Draw&lt;/strong&gt; — code computes the chart from the cached data. The model never touches a number.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Write&lt;/strong&gt; — the writer drafts the caption in English and Arabic.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Check&lt;/strong&gt; — every number in the caption must exist in the chart data (code, not vibes). Then a second model from a &lt;em&gt;different vendor&lt;/em&gt; fact-checks the whole thing.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Publish or set aside&lt;/strong&gt; — pass both checks and it goes live. Fail and it's rejected, with the reason logged.&lt;/li&gt;&lt;/ol&gt;
+&lt;p&gt;The agents are the AI CLIs already signed in on the server — Antigravity for planning and writing (it's the best at Arabic), Codex for checking, Claude for building new chart types. No API keys. If one harness is down, its role falls back to another — but the checker is never the same harness as the writer.&lt;/p&gt;
+&lt;h2 id="isnad-for-the-modern-age"&gt;Isnad for the modern age&lt;/h2&gt;
+&lt;p&gt;This is where isnad meets AI.&lt;/p&gt;
+&lt;p&gt;The scholars had a &lt;a href="https://en.wikipedia.org/wiki/Biographical_evaluation"&gt;science of narrator criticism&lt;/a&gt; (&lt;em&gt;ilm al-jarh wa al-ta'dil&lt;/em&gt;) — they graded narrators as trustworthy, weak, or rejected. Mizan applies the same logic, with code and models as the critics:&lt;/p&gt;
+&lt;div class="table"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Step&lt;/th&gt;&lt;th&gt;Who checks&lt;/th&gt;&lt;th&gt;What fails it&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;The numbers&lt;/td&gt;&lt;td&gt;Code&lt;/td&gt;&lt;td&gt;Any number in the caption that isn't in the chart data&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;The claim&lt;/td&gt;&lt;td&gt;A second model, other vendor&lt;/td&gt;&lt;td&gt;Anything the data can't strictly answer&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;The source&lt;/td&gt;&lt;td&gt;Real Chrome, every week&lt;/td&gt;&lt;td&gt;A dead link, a wrong page, figures that don't match&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;The words&lt;/td&gt;&lt;td&gt;A word list&lt;/td&gt;&lt;td&gt;Jargon an ordinary reader wouldn't know&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;The old roadmap said "a single narrator is never enough." Now it isn't — the writer and the checker are never the same model.&lt;/p&gt;
+&lt;h2 id="every-source-gets-opened"&gt;Every source gets opened&lt;/h2&gt;
+&lt;p&gt;Every reference on the site is a link. Once a week, an agent opens each one in a real browser on the server and asks three questions: did the page load, does it actually show the cited data, and — for official data services — do their numbers still match what Mizan shows?&lt;/p&gt;
+&lt;p&gt;Next to each source, readers see the result in plain words. Some government sites show automated browsers a "prove you're human" screen. That gets recorded, never worked around.&lt;/p&gt;
+&lt;h2 id="tools-for-your-own-money"&gt;Tools for your own money&lt;/h2&gt;
+&lt;p&gt;Charts about the country are nice. Questions about &lt;em&gt;your&lt;/em&gt; money are better. Three tools run in the browser on the same data:&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Is my salary keeping up with prices?&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Where would my savings have held their value?&lt;/strong&gt; — cash, a bank deposit, dollars, or gold&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Where does my income tax go?&lt;/strong&gt; — your tax under Law 7 of 2024, split the way the 2026/27 budget law spends it&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;They're at &lt;a href="https://mizanmasr.com/tools/"&gt;mizanmasr.com/tools&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id="law-as-code"&gt;Law as code&lt;/h2&gt;
+&lt;p&gt;The newest part: Egyptian law written as &lt;a href="https://lean-lang.org"&gt;Lean&lt;/a&gt; code that a proof checker accepts or rejects. Each rule sits next to the official text it comes from, with a plain sentence on what it means and examples the code works out itself.&lt;/p&gt;
+&lt;p&gt;A rule only goes live if Lean accepts it and a second model agrees with it. The rules are public and MIT licensed at &lt;a href="https://github.com/essamgouda97/lean-egyptian-law"&gt;lean-egyptian-law&lt;/a&gt;. The goal is every Egyptian law, decree and decision. See &lt;a href="https://mizanmasr.com/law/"&gt;mizanmasr.com/law&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id="watch-the-agents-work"&gt;Watch the agents work&lt;/h2&gt;
+&lt;p&gt;I wanted to &lt;em&gt;see&lt;/em&gt; how the agents find and add information. So &lt;a href="https://mizanmasr.com/about.html"&gt;the about page&lt;/a&gt; replays real runs step by step — wake, fetch, pick, draw, write, check, second opinion, publish or set aside — with the planner's own reasoning and the checker's objections.&lt;/p&gt;
+&lt;h2 id="built-for-ai-readers-too"&gt;Built for AI readers too&lt;/h2&gt;
+&lt;p&gt;People ask chatbots before they search. So every build also writes clean copies for AI agents: an &lt;a href="https://mizanmasr.com/llms.txt"&gt;llms.txt&lt;/a&gt; map of every answer, a markdown and JSON copy of each one with every number and its year, and the raw yearly series behind them. An agent can quote Mizan without running JavaScript or reading a chart.&lt;/p&gt;
+&lt;h2 id="where-this-is-going"&gt;Where this is going&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Next up&lt;/strong&gt; — the detailed budget split (wages, subsidies, investment) from the Ministry of Finance's own statements. Two models extract it independently, and a figure is accepted only when they agree and cite the page.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;After that&lt;/strong&gt; — monthly prices from the central bank, a tracker for the commitments Egypt made to the IMF, and every law in the Lean repo.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The bigger vision&lt;/strong&gt; — the isnad model isn't limited to government data. It's a general fact-checking system. Any claim, any source chain, checked by code and by models that didn't write it. The scholars built the methodology for authenticating knowledge. Agents can scale it to everything.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Every number has a source. Every source gets opened every week. Every caption is checked by a model that didn't write it. The isnad scholars figured this out 1,400 years ago. We're just adding agents.&lt;/p&gt;</content>
+  </entry>
+</feed>
