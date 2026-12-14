@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ecefe3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121a33" media="(prefers-color-scheme: dark)">
+<meta name="text-scale" content="scale">
+<title>Mizan: AI data visual layer</title>
+<meta name="description" content="A civic transparency site for Egypt’s economy — budget, debt, prices, the pound, the law — run by AI agents that cite every number and check each other.">
+<link rel="canonical" href="https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/">
+<link rel="alternate" hreflang="en" href="https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/">
+<link rel="alternate" hreflang="ar" href="https://egouda.xyz/ar/blog/mizan-masr-a-data-visual-layer/">
+<link rel="alternate" type="application/atom+xml" title="Writing · Essam Gouda" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mizan: AI data visual layer">
+<meta property="og:description" content="A civic transparency site for Egypt’s economy — budget, debt, prices, the pound, the law — run by AI agents that cite every number and check each other.">
+<meta property="og:url" content="https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:site_name" content="Essam Gouda">
+<meta property="og:image" content="https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mizan: AI data visual layer">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-04-06">
+<meta property="article:modified_time" content="2026-12-13">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Mizan: AI data visual layer","description":"A civic transparency site for Egypt’s economy — budget, debt, prices, the pound, the law — run by AI agents that cite every number and check each other.","inLanguage":"en","url":"https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/","image":"https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/card.png","datePublished":"2026-04-06","dateModified":"2026-12-13","author":{"@type":"Person","name":"Essam Gouda","url":"https://egouda.xyz/"}}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/* Two looks, one page. By day: a field almanac (Doto + IBM Plex Mono). By night: a meadow
+   under the moon (Departure Mono, which also draws both pictures). The visitor's system setting picks one; the [ ] box in the
+   top bar swaps to the other for this visit. No script: the box is a checkbox read by :has().
+   tools/build.py inlines this file into every page and embeds Doto, Plex and Departure, so a page
+   is one request and the first layout already has its fonts. Arabic pages read right to left; use
+   logical properties (inline-start/end) so one stylesheet serves both. */
+@font-face { font-family: Doto; font-weight: 100 900; font-display: swap;
+  src: url(data:font/woff2;base64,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) format("woff2"); }
+@font-face { font-family: Plex; font-display: swap;
+  src: url(data:font/woff2;base64,d09GMgABAAAAABGIAA4AAAAAIbgAABE1AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbIBwwBmAAgSYREAq6HK0bATYCJAOBQguBQgAEIAUGByAbfhmjooaRVpAAf5nAjSHQP7QinfFFJUKYijqi5Lm1JW41PEeX8LxeQViv43zzAvwHcYaPkGT2B9rmP+CYOAyspkJUFLCogyPSQ462kImx1l61riJ+KUt/5OJXtTq3KAI8MMRZLDazyRli1//Smf+v5IP3di9AWJSpiSW2fSc7Mwea9EB2qy2aEFThMhVDlRzPY7f320Er8QhaAiVBaQJxiyCQTNME77Aus61namCTWs++vkdW4mFhbtRKCpDzRQUxmSSgAMD/raV2pmV3V3UnC2gjVFMJJFyFp7+Tybs5hD3c8kFwQ3spogIE26rZEG4RVRQL08aVjKmsMBrdGFu7u/4TMbMx3P8qXhqIcDD3ozyQACTZzOQqkiRihk6OlP+I0xUqRppMDgJoEAAwNWXMpxlfqgxl8DL3kd5ZUHxE+udAMT0GHtIESFuECsgXWwkA9nCzpBVUUdASyXRqIpVMAaD8TX2T1tHJJN3BtKSQ/v8OoAdIGXRGciHHPUwlMZmEx2eiIOkR2yIMjLzay9XSCWmzwBL5ameqUAcVFrEwNUUFU2+j9UgtiOGGUsFKrBmorawsfJp5aJnZOXgFGaEM3DAmYSFNbHScGrn46bVoQMAFkFDQTMdArVMWAABoW/GdL18BEnsA+gdACIBrH9o7KTH6OZScO8lOpt4rKX9bSjopNPR7NwptoE71Wy/vnLaYwtQWSbYAwtMX8Kb5XnNbBeBEFbeNWIGT104M9nBnpxC1wJYKFrvVZTkcFqlPCqxmSdhLQZwEa2wpV7psvGK3a8IZkNtUhZIFu5AzMrEO/p2c9j3x2onv0AJrtzKlsPBhdxbH0DWrMNgAaIgbMlKHP2ggpU2+fn9Hj2RKz5/Ptzlt1UmD5wgN53ezfYoxBKlnriESm5ONJHl6ejjWkIWjxUorZrao1vWXix2pvHzFHZXSW3dgArXW4EcMGCLxfUUrh9nZUWW7Iycwx5AsE1s/W+Y+Q3X11hOBUgdRIIhM1J4bVJNc53NL2URvyxlL/M2GvjUntzxWxfzROJ6fwDFIiBYzVJAfvgDfBr6BDPf7PweM+0OiBIEVt/LzY3gCCFQHKtZNlGqM0YeeYFYoi5Pks2O2rLpwAIBLZIQbL00Z5SgiQZqKIWwCkqTw1jqzaBmK6nddqNp1MRDCrcuyBeCIhmDszEgU2mNGKDZcsEG5uYGw5l5Q1CPCRzNJF5RV95Rl7ZeInpXS0lIcWzq93ZUhtRxLO0TR2RN5E0TjYSw1Hl9vCXDdZ+HYFfqYU5pP3sf15OQAcjM0A0QJiKOk2WUcIydrTzJn+Q00iQIZiD3JVkY5kgRRVJ+1XE9WDgDKtFjVqNNWnZx14pLWxSQ7c8g4iUc4hxyDq39MYJ06BSn9e+KXvcJkffy8DeRl2dkZFhBdf36+HUwlmw8TsyCAR/mQLSdWvk1xq1ERv2yda/j2E3nUDqXBtDVo0Tj9reombkHz1KG0sGlaYumNdPUQBeHpSDYCBMpARjGUTyuyAsKKAAYiTiLk+g5b2+Aw3vf9WunuC5rHjVj21nsVTMCLwoNKjf3qFz4nwwtnO2bi9wGk5yhTRavOvHcd6ceSLztte+isqDz5gpxG+tL48zDvvg+zEKIFXSCTZoC7r+jv+1ZHIdJbQSMIVO8yz1mWbG8oZnzsqavYFrhHDGXhMInMBdG0WWC1dpLDNOPA2b3nus6zkzE6nbJogdX078WXzmDy/fdm+V0r3fwU8K7TE21wsdX8mVBPcfESQ9zr5S4xs/R1FdTeYqePWAbmWKdWp+sXSM8FqG3Gl2/+m5cbcXh180hgA5o1UowfYDJF+H5+b6mlSGNtBXgI55C/cLP+CFIjnrBBvhfcfSDFsoicVADfbDzRfjcZysz2j+vuPL2NElSw9/+Lt6jVKH893QzkZa/GtylxczORUt7jcCS4rhhZAIUE94WIJrOTe8aeMFcaiuuLa+2qdlXqi7WCKYFM/JqbbBXFm1LbAXUSo1g1qxXSCAvyxYsJZpgOaPqFUrIoP96j84rEIpjayBSc/eQQctsA9PiCSiCVwhkZ2wxO+JowAzWU4Sm2SUedYIRSj1jlKFSscrp83X9d9gPazmaSRJFMVZOOgkdMA1dT4lMjn79EkiBJSJRaCJkiWfFZEYzro7TD6URhKFWKRzjCJWVBa9md/Nfrl58bzpPlN/1P0fgSz1cXeaFs7C8yv3/tO+BSM8wQ4b5VVPyxUY6kx9MkjZXyhKL4KEXI+87JNmpGFLSA6QLZ4ZJ5v3mlbZnGw++3Z43P1M0lvuLoWhNMtI30XmERm+Ep8FFfKZWkfe1p1eup/lPVmddYG2xvTZI9SvnX0dFYnWx79GJe0B18qX76TA1/TL7ySBq7b8sP5UsN1CRbpdbd6rFaupwDc6pq/6yXo8JK//aswh8F4Z5wY6HFxFWWlAX0md45FlTAzxKug5ZPcDkia53d2rNx2TIEAr0GhMBfqTM5CFMg4Cr4T36Z+fF8U91/oKbX+Pj1xuKoWl0SrTd5edX2ZpT46Y0KSQUnFhSxA2xRcJArN5TXrom2GeCMh/ld5Pin+Mo6ro6CmnoTyOk1AZ7GxGpXa9hRtcnHU8gJXr2+JFzNX5LLDo6e4srt5bWnoz1691usodEudoKQzjZbjNBouLRoHBvvkSvR+ovYgwMPUIj1+Uehos613LZi8SxUI765ICk0P19oHkF+lburBQWoy5onrXs4sfgxdqupn/NYESoSFKIaW540ef7Vq3taXknOeZ/XOyNos+lLMjUPyWVsXOsyOcU3GlVry4rK1qhUgzM8BBH4Xr+3VzTFdEdiLXZcbVZjqtx3qr15MRzsA5wb2YzsG5z+oRBZfFEcm37nEjYOHSv/xiiYxyf2uW+mczTEzwtdn+CvIEHi/MH21577vjb6LD2AX8ehwfBw08MYcgRfdhyUiE2F3JyQSG8YKC+ry7Rif2PMFtQf4zKHxQsjOg5z3c1AO4ITIjYBErrSx1OZSto16pLoAG5Tpo2LqjUl7QoFZnA3EDbCcRgi14UWCk5Y9UKF+Ctkd9ma/XUEfneG5D7jMOxetBv7YgX13wBmtOARI9GAfvAsdhlkdHe/cmOLyS/SqBzissyvD/+ZjtOPf6fhiAVfDtrTpaaYxFQxdqq9nq3WiYQ5o2jk0Q+9p9U56AFjvRKV2y5gy/Kx/LXOR7/BvlmEJ4STHmCaJPJjOILDX+MUt/WNhi+RIbgQ4EERxVx3M9F/M+AfQLre6KJ0uS/TPJe7QH2bGv+vzTlL7UXqvY5ZTTf+nXRo8w3XuZEat2cYXqbgU/2r8Vf3FTmw4dqND/5q9L3heAKBLKBOR68e26sl/Rh8VPf0b2LwvzYxt6sT2xIj+D3omfgu1BFp1KrM/1Mu2h1WcYGVhxUL6T9Z6tAqpUiByusO/bcZVdyqEFTcVmz5HKroyxZNXL5cNS2rMOYVZL9gZq4ZTplkevDF3b3dledhTqYMrzEz72YVpCihZeKJZYsvX7yInGVP3LIQRF/PrB7tu8RMIYTil6yhb1xW168hK4Ti49YZ35isJjVcb6KuHHDIuL1zHrvw8MjEUpk5T5J93sxc05XyUgnhWtw9S5Hqazgmwexu1LLd8FHQBQ+pGGoiTsgZ8poDCMMl+SXDla6HDyaopUXmiD1finc2ptoaGBjy/OGiWo3OePFfKyR5owMfEnFiFiXcd++Pjl95/2xvh+E4Md9uhaeb36Nti/1K2nstzvisBVXTap1dcSccsyc4HPGh74JNgISuC1fUhwtW+7wFaypwmy4ttMbri5O+Ja1FvCXMIBS9coY3vEW8SV55r+IDUUIo/n+ko7u1FVuOnBPOP6M4IZPLTijOwNfHB9zpfnkmh1IWylniYr8oD0bi3cn+3bcO+C4Rc+Nef4cn4aq05axo7mlTJb0RRPSWIaxjckVIpnU0GLVVe8x0Z5IQ42wrZLUtjswkeqvZx55yl6Nme72qfMyaZEsSGjlHi9iRJbPBO28+Mf8rK98KxyeOV1Eb9syWyWbv8flVx4nNrpS+MqePbzYjCHCuazP8cv802N5kS6ACuMwX4ENIOWEv3JzyMi18oUUZjYAya1gaIY7QyvsEbWvjWHg30rLbP9b0SfR1byu+xrcB8W7wrGl6gwBy+o+n26KPEIcQ3yGXtZQfPB2Ef9rHeAusr9vX8w4aZMwVe5ohzWu/IgjpIQq6ruhTzvnM7MzznOB/Hnitz1YlXD6OjF9YOX/cCnkv+758SYq2KZO0KIbqMB3VVnBI3OwoqJLjRR2F1lJhtnHzBunjZxdC8larRVeVUGOqrq3BKvw/PBko12dIpM7sA0xUzDaaCx5Fngrt2yCQsm2fBoqUZaaMyOjvP5he6ipi2VwGLU3jMDg9FlgwGrBJP1/wbZexa7TpXvJ5BH6dV5MxPWHbnzVljsKhEldVVQnxrp9VU4ploCO//2CaDPzHtDicRprR6bRWRrpMiblLF0EpvdrPVWHMqMZVts4yL+g7N2tdwGkgpG3fomPuGrTMXjRU3CCrYhF3fSyFyeJymmnmy2F5vhe4yJhfucL+/Ms2+lyQ0NXh4qeKrRKL0/MjrVdHqPCBlp4edOGq+fC9tB+dHouk2PpaqFhlsnlQVbaqEbXbGwf4arZ6MVOtMkVpqdXrLT3IvSBnwlW2zjovINjofbiKo6iz2FVZxSTePfKVOMA35wT8zb9JLzMVIXlGYf5jr0LXQ1y7lH8vCc3hsdoPPtWOsu7XCKQmCY2xGE4KgnMsQWqMEi3ZaLALgkN71oxsbvXFqK94NWUmCcopv/jSuzyLJFVp1sJTcxc6YpWaWP7erv7iA/WtAWG9iuAp0NyQvN9cS937dqnaHJs719ypzqb3/eGg5npNETzoWLd7eV3qDLHNJlYtdMW5p/l7+ae54jMGteEM7KMSbALqz9g+tIGEJiLlp+eTREFtAGuX92YagHo/y5EFBV8WUF8IvHDtJ/Unyp/I968f9FIieiylRl9dpzKjL9sKttTNtOVVVDjy8SKjpJxlcmPFvA7OB2W13VVamWtq+uxNh91XHL66GGtQ59MpEAgkr7gP2ZuXIcUPY4QLNR9yH3FCyRxxH7Y39Q1+OLoiV/PKtFc0MPhHbABoRsWHONqC01MFY5S7DL6Rjbk0LszI5jPuUsZq/j9ToOUcEl/R3HaKFv5KfZ8pPs5H+MfFzPepvy4UOW9rIPcPHjM/8/9sTZ0uFRzNemKFBYPwyJA8E9U3BgygXR9eF1VwJysqKya5wWrDJZbDEsv5yHQIB+j02sBpdIVpBVwyjy48+zSaiT6tfdP25hAIQ4PaRhedh+1vrNJvyV69Ur+Z94Z1wYS1EnbjPUvAl8U3vIgY3n9pYUgrbH2Sb5vcOpBRNDvVcY8RNkbr+bVXHvofAXi2+/eyeswEUNUvPYs9+5LjnQWlfdi7WOt3njk5QLT4xT89vWdpZaUXiC0CUaH3eciuEZmtl02qGmQYNVpj5G4rZntntbVMi2liGDKjpvHb45gk8zeT0Mg5VsIJzOruSIhpFgzL1uqTv33/rlusfMZI//tzAwrx38ImzlYDeQADgAQGQLoj0xtHmZ+iacwLfOimn6L+8dQfOkhOhrtTfVnhd9+lPMi6+RQJANmTlwO/KJOpqt+cEilfAoD3VJQpEIAPthZO/P/v/8fMurAVABKR/zVA/1TvJs8Z6F/y3PyDkVZfEZj0WhFUDKwM2vVo1g2n1L7qVZwfU6CJTjE1Ba8SASatQkJq4Ag2XsMwuJp0AUWpvJLNxZEvTYWKCqifYrPSNfVqOnk09lP52KK7y0gOcEnUnO5Bj4+gVbfgkHp6EkGCQUpOc2BvtNJ1TQcJ2vInbN2maWmnpMHaMIpxqp9qfyQf) format("woff2"); }
+@font-face { font-family: Departure; font-display: swap;
+  src: url(data:font/woff2;base64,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) format("woff2"); }
+/* "Reem Kufi" is added per language by tools/build.py: only the letters of the name on English
+   pages, the whole Arabic alphabet on Arabic pages. */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ecefe3, #121a33);
+  --ink: light-dark(#1f3529, #d9dce8);
+  --title: light-dark(#1f3529, #ece7cf);
+  --soft: light-dark(#4b6746, #9aa1c2);
+  --mark: light-dark(#2f5a3a, #86b394);
+  --link: light-dark(#1f3529, #f2c14e);
+  --rule: light-dark(#bcc7ae, #2c3762);
+  /* day */
+  --latin: Plex; --font: Plex, ui-monospace, Menlo, Consolas, monospace;
+  --head: 900 1em/0.9 Doto, ui-monospace, monospace;
+  --night-clip: inset(0 0 100% 0); --night-fade: 0; --night-seen: hidden; --day-seen: visible;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --latin: Departure; --font: Departure, ui-monospace, Menlo, Consolas, monospace;
+    --head: 400 1em/1 Departure, ui-monospace, monospace;
+    --night-clip: inset(0); --night-fade: 1; --night-seen: visible; --day-seen: hidden;
+  }
+  :root:has(#flip:checked) {
+    color-scheme: light;
+    --latin: Plex; --font: Plex, ui-monospace, Menlo, Consolas, monospace;
+    --head: 900 1em/0.9 Doto, ui-monospace, monospace;
+    --night-clip: inset(0 0 100% 0); --night-fade: 0; --night-seen: hidden; --day-seen: visible;
+  }
+}
+@media (prefers-color-scheme: light) {
+  :root:has(#flip:checked) {
+    color-scheme: dark;
+    --latin: Departure; --font: Departure, ui-monospace, Menlo, Consolas, monospace;
+    --head: 400 1em/1 Departure, ui-monospace, monospace;
+    --night-clip: inset(0); --night-fade: 1; --night-seen: visible; --day-seen: hidden;
+  }
+}
+
+* { box-sizing: border-box; }
+:where(body, body *) { transition: color 0.9s, background-color 0.9s, border-color 0.9s; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.6; overflow-x: clip; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+nav { font-size: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0; list-style: none; margin: 0; padding: 0; }
+nav a, .flip { display: inline-block; padding: 0.7rem 0.3rem; }
+nav li:first-child a { padding-inline-start: 0; }
+nav .end { display: flex; align-items: center; }
+.flip { margin-inline-end: -0.3rem; }
+
+.flip { cursor: pointer; color: var(--soft); white-space: nowrap; }
+.flip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.flip::before { content: "[ ] "; white-space: pre; }
+.flip:has(:checked)::before { content: "[x] "; }
+.flip:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 0; }
+.flip .to-day { display: none; }
+@media (prefers-color-scheme: dark) { .flip .to-night { display: none; } .flip .to-day { display: inline; } }
+
+.art, .meadow { container-type: inline-size; display: grid; }
+.art { margin: 1.25rem 0 0; }
+.art pre, .meadow pre { grid-area: 1 / 1; margin: 0; overflow: hidden;
+  /* 100 columns across the full width; Departure Mono is 0.636em wide */
+  font: 400 calc(100cqi / 63.7) / 1.15 Departure, ui-monospace, monospace; }
+.art pre { padding: 0.5rem 0; }
+pre { direction: ltr; text-align: left; }
+pre i { font-style: normal; }
+/* Without script: the night picture lies on top of the day one and a 0.9 s step-wipe swaps
+   them. With sky.js (class js) the swap is instant and a drawn scene plays over both. */
+.day { background: #ecefe3; color: #6c8c66; visibility: var(--day-seen); transition: visibility 0.9s; }
+.night { background: #121a33; color: #8c93b4; clip-path: var(--night-clip); visibility: var(--night-seen);
+  transition: clip-path 0.9s steps(26), visibility 0.9s; }
+@media (prefers-reduced-motion: reduce) {
+  .night { clip-path: none; opacity: var(--night-fade); transition: opacity 0.5s, visibility 0.5s; }
+}
+.art.js .day, .art.js .night { transition: none; }
+.live { visibility: hidden; color: #6c8c66; transition: color 2.6s; }
+.live.to-night { color: #8c93b4; }
+.art.playing .live { visibility: visible; }
+.art.playing .day, .art.playing .night { visibility: hidden; }
+/* While the scene plays the whole page shares one sky: the body goes through dusk (amber, then
+   violet) or dawn (violet, then rose) behind the see-through picture, and the text turns light
+   or dark at the moment the sky does. sky.js sets the class and where to start. */
+html.dusk body { animation: dusk 2.6s linear var(--sky-start, 0s) both; }
+html.dawn body { animation: dawn 2.6s linear var(--sky-start, 0s) both; }
+@keyframes dusk { 0% { background: #ecefe3; } 30% { background: #e9c39a; } 58% { background: #4a3f6b; } 100% { background: #121a33; } }
+@keyframes dawn { 0% { background: #121a33; } 42% { background: #4a3f6b; } 70% { background: #edc0a4; } 100% { background: #ecefe3; } }
+html.dusk :is(body, body *) { transition: color 0.3s 1.2s, border-color 0.3s 1.2s, outline-color 0.3s 1.2s; }
+html.dawn :is(body, body *) { transition: color 0.3s 1.5s, border-color 0.3s 1.5s, outline-color 0.3s 1.5s; }
+.art .s { color: #c47a0c; } .art .f { color: #a3b394; } .art .m { color: #6c8c66; }
+.art .n, .art .p { color: #2f5a3a; } .art .h { color: #1f3529; font-weight: 700; }
+.art .o { color: #ece7cf; } .art .t { color: #aab1d6; } .art .w { color: #26325a; }
+.art .g { color: #34446e; } .art .r { color: #4f7a68; } .art .c { color: #d9dce8; }
+.art .l, .art [class^=y] { color: #f2c14e; text-shadow: 0 0 6px #f2c14e; }
+.art .za { color: #e0904a; } .art .zv { color: #9a7fd6; }
+/* the fireflies blink three times once it is night, then rest */
+@media (prefers-reduced-motion: no-preference) {
+  @media (prefers-color-scheme: dark) { :root:not(:has(#flip:checked)) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
+  @media (prefers-color-scheme: light) { :root:has(#flip:checked) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
+  .night .y1 { --wait: 1.7s; } .night .y2 { --wait: 2.5s; }
+  .art.js .night .y0 { --wait: 2.6s; } .art.js .night .y1 { --wait: 3.4s; } .art.js .night .y2 { --wait: 4.2s; }
+}
+.meadow { margin-top: 2.5rem; }
+.meadow pre { font-size: max(calc(100cqi / 63.7), 0.5rem); }   /* phones see a closer crop */
+.meadow .q { color: var(--mark); } .meadow .k { color: light-dark(#c47a0c, #f2c14e); }
+.meadow .u { color: light-dark(#8a5a3c, #b8a6dc); }
+@keyframes blink { 50% { opacity: 0.15; } }
+
+h1 { font: var(--head); font-size: clamp(2.6rem, 1.6rem + 5vw, 5.2rem); color: var(--title); margin: 1.75rem 0 0; letter-spacing: -0.01em; text-wrap: balance; }
+h1 .other { display: block; unicode-bidi: isolate; font: 400 0.36em/1.6 "Reem Kufi", serif; color: var(--mark); letter-spacing: 0; margin-top: 0.3rem; }
+h1 .other:lang(en) { font: var(--head); font-size: 0.42em; }
+.intro { font-size: 1.06rem; max-width: 60ch; text-wrap: pretty; }
+h2 { font: var(--head); font-size: 1.75rem; line-height: 1.05; color: var(--title); margin: 3rem 0 0.25rem; }
+.note { color: var(--soft); margin: 0 0 0.75rem; }
+.projects { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.projects > li { display: grid; grid-template-columns: 10ch minmax(0, 1fr); gap: 0 1.25ch; align-items: start; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.projects pre { margin: 0.15rem 0 0; font: 400 0.8rem/1.15 Departure, ui-monospace, monospace; color: var(--mark); }
+h3 { display: inline; font-size: 1em; font-weight: 400; color: var(--title); margin: 0 1ch 0 0; }
+.projects p { margin: 0.25rem 0 0; text-wrap: pretty; }
+.projects small { display: block; color: var(--soft); font-size: 0.86rem; margin-top: 0.25rem; }
+@media (max-width: 22em) { .projects > li { grid-template-columns: minmax(0, 1fr); } .projects pre { margin-bottom: 0.5rem; } }
+footer { margin-top: 3.5rem; color: var(--soft); }
+footer p { margin: 0.4rem 0; max-width: 60ch; }
+
+/* Arabic pages: headings in Reem Kufi (Latin words in them keep the page's own face), body text in
+   the system's Arabic face (SF Arabic, Noto, Segoe UI), a touch larger, with taller lines. The
+   generic "monospace" is left out on purpose: browsers fill Arabic in it with Courier New. */
+:lang(ar) body { font-family: var(--latin), "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif; font-size: 1.06rem; line-height: 1.85; }
+:lang(ar) :is(h1, h2, .post h3) { font-family: Doto, Departure, "Reem Kufi", system-ui, sans-serif; font-weight: 700; line-height: 1.3; letter-spacing: 0; }
+:lang(ar) nav, :lang(ar) .flip { font-family: Plex, "Reem Kufi", system-ui, sans-serif; }
+:lang(ar) h1 { font-size: clamp(2.4rem, 1.6rem + 4vw, 4.2rem); }
+
+/* Writing: the list on the home page and on /blog/ */
+.posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.posts li { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+.posts a { font-size: 1.05em; }
+.posts time, .posts .lang { color: var(--soft); font-size: 0.86rem; }
+.posts time { display: block; }
+.posts p { margin: 0.2rem 0 0; text-wrap: pretty; }
+.feed { color: var(--soft); font-size: 0.9rem; }
+
+/* One post */
+.back { display: inline-block; margin-top: 1.5rem; font-size: 0.9rem; padding: 0.4rem 0; }
+.post h1 { font-size: clamp(2rem, 1.3rem + 3.6vw, 3.6rem); line-height: 1.05; margin-top: 0.75rem; }
+.byline { color: var(--soft); font-size: 0.9rem; margin: 0.9rem 0 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1.2ch; align-items: baseline; }
+.byline a, .byline button { color: var(--link); }
+.share { font: inherit; background: none; border: 0; padding: 0.4rem 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.body { margin-top: 2rem; font-size: 1.04rem; line-height: 1.75; }
+.body > * { max-width: 68ch; }
+.body h2 { font-size: 1.5rem; margin: 2.6rem 0 0.4rem; }
+.body h3 { display: block; font-size: 1.1em; font-weight: 700; margin: 2rem 0 0.25rem; }
+.body p, .body ul, .body ol { margin: 0.9rem 0; text-wrap: pretty; }
+.body li { margin: 0.35rem 0; }
+.body ul, .body ol { padding-inline-start: 2.2ch; }
+.body blockquote { margin: 1.4rem 0; padding: 0.1rem 0 0.1rem 2ch; border-inline-start: 3px solid var(--mark); color: var(--soft); }
+.body [dir=rtl] { font-family: "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif; font-size: 1.12em; }
+.body [dir=ltr]:lang(en) { font-family: var(--font); }
+.body hr { border: 0; margin: 2.5rem 0; text-align: center; color: var(--soft); }
+.body hr::after { content: ". . ~ * ~ . ."; white-space: pre; letter-spacing: 0.3ch; }
+.body code { font: 0.92em Plex, ui-monospace, monospace; background: light-dark(#dfe4d2, #1b2547); padding: 0.05em 0.35ch; border-radius: 2px; }
+.body pre { overflow-x: auto; background: light-dark(#dfe4d2, #1b2547); padding: 0.8rem 1ch; font: 0.86rem/1.5 Plex, ui-monospace, monospace; max-width: 100%; }
+.body pre code { background: none; padding: 0; font: inherit; }
+.body figure { margin: 1.6rem 0; max-width: 100%; }
+.body figure.ascii pre { background: none; padding: 0; color: var(--mark); font: 400 clamp(0.6rem, 2.2vw, 0.95rem)/1.15 Departure, ui-monospace, monospace; }
+.body figcaption { color: var(--soft); font-size: 0.86rem; margin-top: 0.4rem; }
+.body img { max-width: 100%; height: auto; display: block; }
+.body .table { overflow-x: auto; max-width: 100%; margin: 1.2rem 0; }
+.body table { border-collapse: collapse; font-size: 0.92rem; min-width: 28rem; }
+.body th, .body td { text-align: start; vertical-align: top; padding: 0.45rem 0; padding-inline-end: 1.2ch; border-bottom: 1px solid var(--rule); }
+.body th { color: var(--title); font-weight: 700; }
+.body strong { color: var(--title); }
+.body :is(h2, h3) { scroll-margin-top: 1rem; }
+@font-face { font-family: "Reem Kufi"; font-weight: 400 700; font-display: swap; src: url("/fonts/reem-kufi-name.woff2") format("woff2"); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main">
+  <ul>
+    <li><a href="/">[home]</a></li>
+    <li><a href="/blog/">[writing]</a></li>
+  </ul>
+  <div class="end">
+    <a href="/ar/blog/mizan-masr-a-data-visual-layer/" hreflang="ar" lang="ar">[عربي]</a>
+    <label class="flip"><input type="checkbox" id="flip"><span class="to-night">night</span><span class="to-day">day</span></label>
+  </div>
+</nav>
+
+<main class="post">
+<a class="back" href="/blog/">← all writing</a>
+<article>
+<h1>Mizan: AI data visual layer</h1>
+<p class="byline"><time datetime="2026-04-06">6 April 2026</time> <span>updated <time datetime="2026-12-13">13 December 2026</time></span> <span>6 min read</span> <a class="share" href="mailto:?subject=Mizan%3A%20AI%20data%20visual%20layer&amp;body=https%3A%2F%2Fegouda.xyz%2Fblog%2Fmizan-masr-a-data-visual-layer%2F" data-url="https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/" data-title="Mizan: AI data visual layer" data-copied="[link copied]">[share]</a> <a href="/ar/blog/mizan-masr-a-data-visual-layer/" hreflang="ar" lang="ar">[اقرأها بالعربي]</a></p>
+<div class="body">
+<blockquote><p lang="ar" dir="rtl">الإِسْنَادُ مِنَ الدِّينِ، وَلَوْلَا الإِسْنَادُ لَقَالَ مَنْ شَاءَ مَا شَاءَ</p>
+<p lang="ar" dir="rtl">— عبد الله بن المبارك (ت. 181 هـ / 797 م)</p></blockquote>
+<blockquote><p>"The isnad is part of the religion; were it not for the isnad, whoever wished would say whatever they wished."</p>
+<p>— Abdullah ibn al-Mubarak (d. 181 AH / 797 CE)</p></blockquote>
+<p>The isnad tradition is simple: every claim must have a chain of sources. No chain, no trust.</p>
+<p>1,400 years ago, Islamic scholars solved the misinformation problem. They didn't trust what someone said — they asked <em>who told you, and who told them</em>. A hadith without a chain of narrators was worthless. The chain was the proof.</p>
+<p>That principle is the backbone of <a href="https://mizanmasr.com">Mizan</a>.</p>
+<h2 id="the-problem">The problem</h2>
+<p>Egyptian government data exists. Budget numbers, debt figures, prices, exchange rates, the text of the law. But it's scattered across government PDFs, JavaScript-rendered portals, and websites that change without notice. No APIs. No structured formats. No single place to look. No chain of custody for the numbers.</p>
+<p>Mizan (ميزان — "scales") makes it visible. All cited. Arabic and English.</p>
+<h2 id="rebuilt-from-scratch">Rebuilt from scratch</h2>
+<p>The first version was a Next.js app on a hosted database, with a data agent filling 26 tables. It worked, but it was a dashboard — and every dashboard needs someone to keep feeding it.</p>
+<p>So in December 2026 I threw it away and started again. The new Mizan is one page that grows on its own. It runs on a server in my house. No hosted backend, no monthly bill.</p>
+<p>The home page is a tree of questions — the "Bloom". Five big ones sit at the root: where does Egypt's money go, where do its dollars come from, how much does it owe, how fast are prices rising, and how many people can't find work. Every answer is a chart of official data and a short caption in both languages. Every answer opens new questions. Money questions open as a flowing ribbon that splits the way the money does.</p>
+<h2 id="how-a-question-grows">How a question grows</h2>
+<p>Four times a day, the agents wake up:</p>
+<ol><li><strong>Fetch</strong> — pull fresh series from the World Bank and IMF APIs. If an API is down, keep the last good copy.</li><li><strong>Pick</strong> — the planner looks at the tree and picks the next question worth asking. It writes a chart spec: which series, which years. No numbers.</li><li><strong>Draw</strong> — code computes the chart from the cached data. The model never touches a number.</li><li><strong>Write</strong> — the writer drafts the caption in English and Arabic.</li><li><strong>Check</strong> — every number in the caption must exist in the chart data (code, not vibes). Then a second model from a <em>different vendor</em> fact-checks the whole thing.</li><li><strong>Publish or set aside</strong> — pass both checks and it goes live. Fail and it's rejected, with the reason logged.</li></ol>
+<p>The agents are the AI CLIs already signed in on the server — Antigravity for planning and writing (it's the best at Arabic), Codex for checking, Claude for building new chart types. No API keys. If one harness is down, its role falls back to another — but the checker is never the same harness as the writer.</p>
+<h2 id="isnad-for-the-modern-age">Isnad for the modern age</h2>
+<p>This is where isnad meets AI.</p>
+<p>The scholars had a <a href="https://en.wikipedia.org/wiki/Biographical_evaluation">science of narrator criticism</a> (<em>ilm al-jarh wa al-ta'dil</em>) — they graded narrators as trustworthy, weak, or rejected. Mizan applies the same logic, with code and models as the critics:</p>
+<div class="table"><table><thead><tr><th>Step</th><th>Who checks</th><th>What fails it</th></tr></thead><tbody><tr><td>The numbers</td><td>Code</td><td>Any number in the caption that isn't in the chart data</td></tr><tr><td>The claim</td><td>A second model, other vendor</td><td>Anything the data can't strictly answer</td></tr><tr><td>The source</td><td>Real Chrome, every week</td><td>A dead link, a wrong page, figures that don't match</td></tr><tr><td>The words</td><td>A word list</td><td>Jargon an ordinary reader wouldn't know</td></tr></tbody></table></div>
+<p>The old roadmap said "a single narrator is never enough." Now it isn't — the writer and the checker are never the same model.</p>
+<h2 id="every-source-gets-opened">Every source gets opened</h2>
+<p>Every reference on the site is a link. Once a week, an agent opens each one in a real browser on the server and asks three questions: did the page load, does it actually show the cited data, and — for official data services — do their numbers still match what Mizan shows?</p>
+<p>Next to each source, readers see the result in plain words. Some government sites show automated browsers a "prove you're human" screen. That gets recorded, never worked around.</p>
+<h2 id="tools-for-your-own-money">Tools for your own money</h2>
+<p>Charts about the country are nice. Questions about <em>your</em> money are better. Three tools run in the browser on the same data:</p>
+<ul><li><strong>Is my salary keeping up with prices?</strong></li><li><strong>Where would my savings have held their value?</strong> — cash, a bank deposit, dollars, or gold</li><li><strong>Where does my income tax go?</strong> — your tax under Law 7 of 2024, split the way the 2026/27 budget law spends it</li></ul>
+<p>They're at <a href="https://mizanmasr.com/tools/">mizanmasr.com/tools</a>.</p>
+<h2 id="law-as-code">Law as code</h2>
+<p>The newest part: Egyptian law written as <a href="https://lean-lang.org">Lean</a> code that a proof checker accepts or rejects. Each rule sits next to the official text it comes from, with a plain sentence on what it means and examples the code works out itself.</p>
+<p>A rule only goes live if Lean accepts it and a second model agrees with it. The rules are public and MIT licensed at <a href="https://github.com/essamgouda97/lean-egyptian-law">lean-egyptian-law</a>. The goal is every Egyptian law, decree and decision. See <a href="https://mizanmasr.com/law/">mizanmasr.com/law</a>.</p>
+<h2 id="watch-the-agents-work">Watch the agents work</h2>
+<p>I wanted to <em>see</em> how the agents find and add information. So <a href="https://mizanmasr.com/about.html">the about page</a> replays real runs step by step — wake, fetch, pick, draw, write, check, second opinion, publish or set aside — with the planner's own reasoning and the checker's objections.</p>
+<h2 id="built-for-ai-readers-too">Built for AI readers too</h2>
+<p>People ask chatbots before they search. So every build also writes clean copies for AI agents: an <a href="https://mizanmasr.com/llms.txt">llms.txt</a> map of every answer, a markdown and JSON copy of each one with every number and its year, and the raw yearly series behind them. An agent can quote Mizan without running JavaScript or reading a chart.</p>
+<h2 id="where-this-is-going">Where this is going</h2>
+<p><strong>Next up</strong> — the detailed budget split (wages, subsidies, investment) from the Ministry of Finance's own statements. Two models extract it independently, and a figure is accepted only when they agree and cite the page.</p>
+<p><strong>After that</strong> — monthly prices from the central bank, a tracker for the commitments Egypt made to the IMF, and every law in the Lean repo.</p>
+<p><strong>The bigger vision</strong> — the isnad model isn't limited to government data. It's a general fact-checking system. Any claim, any source chain, checked by code and by models that didn't write it. The scholars built the methodology for authenticating knowledge. Agents can scale it to everything.</p>
+<hr>
+<p>Every number has a source. Every source gets opened every week. Every caption is checked by a model that didn't write it. The isnad scholars figured this out 1,400 years ago. We're just adding agents.</p>
+</div>
+</article>
+</main>
+
+<footer>
+  <p>Thoughts on this? Write to me at <a href="mailto:egouda@bokralabs.com">egouda@bokralabs.com</a></p>
+  <p>Code on <a href="https://github.com/essamgouda97">github</a></p>
+  <div class="meadow">
+<!-- meadow -->
+<pre aria-hidden="true">                               <i class=k>@</i>     <i class=k>*</i>             <i class=k>*</i>      <i class=k>@</i>   <i class=k>o</i>            <i class=k>*</i>    <i class=k>@</i>       <i class=k>*</i>
+<i class=q>'|</i>  <i class=q>'</i> <i class=k>*</i><i class=q>'</i> <i class=q>.|</i> <i class=q>/</i> <i class=k>@</i><i class=q>..'</i><i class=k>*</i>  <i class=q>',</i><i class=k>*</i>  <i class=q>/</i>   <i class=q>,|</i>  <i class=q>/</i>  <i class=q>|</i> <i class=q>/</i> <i class=q>|</i> <i class=q>'\|</i><i class=k>*</i>    <i class=q>|'/</i>   <i class=q>\|`</i>  <i class=q>|'</i> <i class=q>,</i>   <i class=k>@</i>  <i class=q>,</i> <i class=q>\|</i> <i class=q>/</i>  <i class=q>|'</i> <i class=q>\//,/|</i>  <i class=q>|,</i> <i class=k>@</i>  <i class=q>.</i> <i class=q>`</i>
+<i class=q>,,</i> <i class=q>.|</i> <i class=q>|</i>  <i class=q>`\\</i>  <i class=q>|`</i> <i class=q>'|</i> <i class=q>.,</i>  <i class=u>.-.</i>   <i class=q>\|'</i> <i class=q>/\\|</i>  <i class=q>`'</i> <i class=q>,'.|</i> <i class=q>.</i> <i class=q>\|</i>  <i class=q>`,\\|/</i> <i class=q>`|</i>   <i class=q>\'`|</i>  <i class=u>.-.</i>    <i class=q>\|</i>  <i class=q>|\</i>  <i class=q>\|.,</i> <i class=q>|</i> <i class=q>|,'</i> <i class=q>,`</i>
+<i class=q>|,''\||'`./`/.|</i> <i class=q>.\|/.,\</i><i class=u>(___)</i><i class=q>''</i> <i class=q>|.,.,'||'|/\</i> <i class=q>/\||'.,|,./|,.|,\</i> <i class=q>||\'/</i> <i class=q>\|'</i><i class=u>(___)</i><i class=q>/\</i>  <i class=q>|</i> <i class=q>/</i> <i class=q>`.,'|,</i> <i class=q>``'|</i> <i class=q>/`</i> <i class=q>`</i>
+<i class=q>///;,/|:,\|\:/|/;:|\,//</i>  <i class=u>|</i>  <i class=q>;|;|;\;\</i> <i class=q>|,;/|//,/|::,:||</i> <i class=q>:/:\|,::|::;|\,|,</i>  <i class=u>|</i>   <i class=q>///||:/;\:,|</i> <i class=q>|;\||:::;|</i></pre>
+  </div>
+</footer>
+</div>
+<script type="module" src="/share.js"></script>
+</body>
+</html>
