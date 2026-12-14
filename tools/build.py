@@ -319,7 +319,8 @@ def home(lang, site, posts):
               'jobTitle': 'Senior ML Engineer', 'sameAs': [GITHUB],
               'alumniOf': ['University of Alberta', 'University of Nottingham']}
     return page(lang, path=home_path(lang), title=w['name'], description=w['description'], body='\n'.join(parts),
-                alternate=home_path(other), og_type='profile', og_description=w['og_description'], scripts=('/sky.js',), jsonld=person)
+                alternate=home_path(other), og_type='profile', og_description=w['og_description'], scripts=('/sky.js',), jsonld=person,
+                image=f'{home_path(lang)}card.png', image_alt=w['night_art'])
 
 
 # ---------------------------------------------------------------- posts
@@ -494,6 +495,56 @@ CARD_COLOURS = {'bg': (18, 26, 51), 'title': (236, 231, 207), 'soft': (154, 161,
                 'k': (242, 193, 78), 'u': (184, 166, 220), '': (140, 147, 180)}
 
 
+NIGHT_COLOURS = {'o': (236, 231, 207), 't': (170, 177, 214), 'w': (38, 50, 90), 'g': (52, 68, 110), 'r': (79, 122, 104),
+                 'c': (217, 220, 232), 'l': (242, 193, 78), 'y': (242, 193, 78), '': (140, 147, 180)}
+
+
+def home_card(lang, out):
+    """1200x630 picture for links to the home page: the night picture from the top of the page,
+    the moon over the meadow and the lit cabin, with the name in the sky."""
+    from PIL import Image, ImageDraw, ImageFont
+    img = Image.new('RGB', (CARD_W, CARD_H), CARD_COLOURS['bg'])
+    d = ImageDraw.Draw(img)
+    cell_w, cell_h = 12, 21                      # 100 columns across, the page's own proportions
+    mono = ImageFont.truetype(str(SITE / 'fonts/departure-mono.woff2'), 19)
+    rows = NIGHT.count('\n') + 1
+    x0, y0 = 0, CARD_H - cell_h * rows
+    rtl = lang == 'ar'
+    if rtl:
+        face = ImageFont.truetype(str(SITE / 'fonts/reem-kufi-arabic.woff2'), 96, layout_engine=ImageFont.Layout.RAQM)
+        face.set_variation_by_axes([700])
+        name, opts, tag = WORDS['ar']['name'], {'direction': 'rtl', 'language': 'ar'}, 'egouda.xyz/ar'
+    else:
+        face = ImageFont.truetype(str(SITE / 'fonts/doto.woff2'), 96)
+        face.set_variation_by_axes([900])
+        name, opts, tag = 'Essam Gouda', {}, 'egouda.xyz'
+    small = ImageFont.truetype(str(SITE / 'fonts/departure-mono.woff2'), 30)
+    left = 300
+    name_box = d.textbbox((left, 70), name, font=face, **opts) if not rtl else d.textbbox((CARD_W - 60, 70), name, font=face, anchor='ra', **opts)
+    clear = (name_box[0] - 30, 0, name_box[2] + 30, name_box[3] + 24)
+    col, row = 0, 0
+    for cls, inner, plain in re.findall(r'<i class=(\w+)>(.*?)</i>|([^<]+)', NIGHT, re.S):
+        text = html.unescape(inner if cls else plain)
+        colour = NIGHT_COLOURS.get(cls[:1] if cls else '', NIGHT_COLOURS[''])
+        for ch in text:
+            if ch == '\n':
+                row, col = row + 1, 0
+                continue
+            x, y = x0 + col * cell_w, y0 + row * cell_h
+            inside = clear[0] <= x <= clear[2] and clear[1] <= y <= clear[3]
+            if ch != ' ' and not inside:
+                d.text((x, y), ch, font=mono, fill=colour)
+            col += 1
+    if rtl:
+        d.text((CARD_W - 60, 34), tag, font=small, fill=CARD_COLOURS['soft'], anchor='ra')
+        d.text((CARD_W - 60, 70), name, font=face, fill=CARD_COLOURS['title'], anchor='ra', **opts)
+    else:
+        d.text((left, 34), tag, font=small, fill=CARD_COLOURS['soft'])
+        d.text((left, 70), name, font=face, fill=CARD_COLOURS['title'])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out, optimize=True)
+
+
 def card(lang, title, out):
     """1200x630 picture for link previews: the title over the meadow, in the night look."""
     from PIL import Image, ImageDraw, ImageFont
@@ -585,6 +636,12 @@ def main():
     written = set()
     for lang in WORDS:
         write(out_file(home_path(lang)), home(lang, site, posts), written)
+        png = out_file(home_path(lang)).parent / 'card.png'
+        stamp = hashlib.sha256(f'{lang}|{WORDS[lang]["name"]}|{NIGHT}'.encode()).hexdigest()[:16]
+        mark = png.parent / '.card'
+        if not png.exists() or not mark.exists() or mark.read_text() != stamp:
+            home_card(lang, png)
+            mark.write_text(stamp)
         write(out_file(blog_path(lang)), blog_index(lang, posts), written)
         write(SITE / blog_path(lang).strip('/') / 'feed.xml', atom(lang, posts), written)
     for post in posts:
