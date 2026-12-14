@@ -1,7 +1,9 @@
 /* Two looks, one page. By day: a field almanac (Doto + IBM Plex Mono). By night: a meadow
-   under the moon (Departure Mono, which also draws both pictures). The visitor's system setting picks one; the [ ] box in the
-   top bar swaps to the other. The box is a checkbox read by :has(); a small script in <head>
-   remembers the choice and sets .flipped on <html> until the box is restored (PREFS in build.py).
+   under the moon (Departure Mono, which also draws both pictures). The device's own setting picks
+   one; the [look] panel in the top bar can pick day or night instead, and the letters, the text
+   size and the motion. The panel is radio buttons read by :has(), so it works without script; a
+   small script in <head> (PREFS in build.py) remembers the choices and puts them on <html> as
+   classes (look-night, letters-plain, size-l, motion-still) until the radios are restored.
    tools/build.py inlines this file into every page and embeds Doto, Plex and Departure, so a page
    is one request and the first layout already has its fonts. Arabic pages read right to left; use
    logical properties (inline-start/end) so one stylesheet serves both. */
@@ -15,7 +17,6 @@
    pages, the whole Arabic alphabet on Arabic pages. */
 
 :root {
-  color-scheme: light dark;
   --bg: light-dark(#ecefe3, #121a33);
   --ink: light-dark(#1f3529, #d9dce8);
   --title: light-dark(#1f3529, #ece7cf);
@@ -24,31 +25,35 @@
   --link: light-dark(#1f3529, #f2c14e);
   --rule: light-dark(#bcc7ae, #2c3762);
   /* day */
+  color-scheme: light;
   --latin: Plex; --font: Plex, ui-monospace, Menlo, Consolas, monospace;
   --head: 900 1em/0.9 Doto, ui-monospace, monospace;
   --night-clip: inset(0 0 100% 0); --night-fade: 0; --night-seen: hidden; --day-seen: visible;
 }
+/* night: the device is dark and day isn't picked, or night is picked */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --latin: Departure; --font: Departure, ui-monospace, Menlo, Consolas, monospace;
-    --head: 400 1em/1 Departure, ui-monospace, monospace;
-    --night-clip: inset(0); --night-fade: 1; --night-seen: visible; --day-seen: hidden;
-  }
-  :root:is(.flipped, :has(#flip:checked)) {
-    color-scheme: light;
-    --latin: Plex; --font: Plex, ui-monospace, Menlo, Consolas, monospace;
-    --head: 900 1em/0.9 Doto, ui-monospace, monospace;
-    --night-clip: inset(0 0 100% 0); --night-fade: 0; --night-seen: hidden; --day-seen: visible;
-  }
-}
-@media (prefers-color-scheme: light) {
-  :root:is(.flipped, :has(#flip:checked)) {
+  :root:not(.look-day, :has(#look-day:checked)) {
     color-scheme: dark;
     --latin: Departure; --font: Departure, ui-monospace, Menlo, Consolas, monospace;
     --head: 400 1em/1 Departure, ui-monospace, monospace;
     --night-clip: inset(0); --night-fade: 1; --night-seen: visible; --day-seen: hidden;
   }
 }
+:root:is(.look-night, :has(#look-night:checked)) {
+    color-scheme: dark;
+    --latin: Departure; --font: Departure, ui-monospace, Menlo, Consolas, monospace;
+    --head: 400 1em/1 Departure, ui-monospace, monospace;
+    --night-clip: inset(0); --night-fade: 1; --night-seen: visible; --day-seen: hidden;
+}
+/* letters picked in the panel; "auto" keeps the look's own */
+:root:is(.letters-almanac, :has(#letters-almanac:checked)) {
+  --latin: Plex; --font: Plex, ui-monospace, Menlo, Consolas, monospace; --head: 900 1em/0.9 Doto, ui-monospace, monospace; }
+:root:is(.letters-terminal, :has(#letters-terminal:checked)) {
+  --latin: Departure; --font: Departure, ui-monospace, Menlo, Consolas, monospace; --head: 400 1em/1 Departure, ui-monospace, monospace; }
+:root:is(.letters-plain, :has(#letters-plain:checked)) {
+  --latin: system-ui; --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --head: 700 1em/1.05 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+:root:is(.size-s, :has(#size-s:checked)) { font-size: 90%; }
+:root:is(.size-l, :has(#size-l:checked)) { font-size: 115%; }
 
 * { box-sizing: border-box; }
 :where(body, body *) { transition: color 0.9s, background-color 0.9s, border-color 0.9s; }
@@ -60,18 +65,50 @@ a:hover { text-decoration-thickness: 2px; }
 
 nav { font-size: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; }
 nav ul { display: flex; flex-wrap: wrap; gap: 0; list-style: none; margin: 0; padding: 0; }
-nav a, .flip { display: inline-block; padding: 0.7rem 0.3rem; }
+nav a, .look summary { display: inline-block; padding: 0.7rem 0.3rem; }
 nav li:first-child a { padding-inline-start: 0; }
 nav .end { display: flex; align-items: center; }
-.flip { margin-inline-end: -0.3rem; }
 
-.flip { cursor: pointer; color: var(--soft); white-space: nowrap; }
-.flip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
-.flip::before { content: "[ ] "; white-space: pre; }
-.flipped .flip::before, .flip:has(:checked)::before { content: "[x] "; }
-.flip:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 0; }
-.flip .to-day { display: none; }
-@media (prefers-color-scheme: dark) { .flip .to-night { display: none; } .flip .to-day { display: inline; } }
+/* [look]: a small panel of choices. It drops down under the bar; on a phone it is a sheet from
+   the bottom. Each choice shows what it does. */
+.look { position: relative; }
+.look summary { list-style: none; cursor: pointer; color: var(--soft); white-space: nowrap; margin-inline-end: -0.3rem; }
+.look summary::-webkit-details-marker { display: none; }
+.look[open] summary { color: var(--link); }
+.dial { position: absolute; z-index: 5; inset-inline-end: 0; top: 100%; width: min(23rem, calc(100vw - 2rem));
+  background: var(--bg); color: var(--ink); border: 1px solid var(--ink); padding: 0.7rem 0.9rem 0.2rem;
+  box-shadow: 0.4rem 0.4rem 0 color-mix(in srgb, var(--ink) 16%, transparent); font-size: 0.86rem; }
+.dial fieldset { border: 0; margin: 0 0 0.7rem; padding: 0; min-width: 0; }
+.dial legend { color: var(--soft); padding: 0; margin-bottom: 0.3rem; }
+.dial .opts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.4rem; }
+.dial label { display: grid; align-content: center; justify-items: center; gap: 0.15rem; min-height: 3.2rem; padding: 0.35rem 0.2rem;
+  border: 1px dashed color-mix(in srgb, var(--ink) 45%, transparent); cursor: pointer; text-align: center; line-height: 1.2; }
+.dial label:has(:checked) { border-style: solid; border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--link); }
+.dial label:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 1px; }
+.dial input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.dial i { font-style: normal; display: block; }
+.chip { width: 2.6em; padding: 0.1em 0; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); font: 0.9rem/1.2 Plex, ui-monospace, monospace; }
+.chip.c-day { background: #ecefe3; color: #1f3529; } .chip.c-night { background: #121a33; color: #f2c14e; }
+.chip.c-auto { background: linear-gradient(90deg, #ecefe3 50%, #121a33 50%); color: #6c8c66; }
+.face { font-size: 1.05rem; }
+.face.almanac { font: 900 1.1rem/1 Doto, monospace; } .face.terminal { font: 1.05rem/1 Departure, monospace; }
+.face.plain { font: 600 1.05rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.face.auto { font: 1.05rem/1 var(--font); }
+.size { line-height: 1; }
+.dial .glyph { font: 0.9rem/1 Departure, ui-monospace, monospace; color: var(--mark); white-space: pre; }
+@media (prefers-reduced-motion: no-preference) {
+  .look[open] .dial { animation: dial-in 0.16s ease-out; }
+  .dial .glyph.gentle { animation: blink 2.4s ease-in-out infinite; }
+}
+@keyframes dial-in { from { opacity: 0; transform: translateY(-0.3rem); } }
+@media (max-width: 40em) {
+  .dial { position: fixed; inset: auto 0 0 0; width: auto; max-height: 85dvh; overflow-y: auto; border-width: 1px 0 0;
+    padding: 0.9rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); box-shadow: 0 -0.4rem 0 color-mix(in srgb, var(--ink) 12%, transparent); font-size: 0.9rem; }
+  @keyframes dial-in { from { transform: translateY(100%); } }
+}
+/* motion: still stops the pictures and the drawings, as reduced motion does */
+:root:is(.motion-still, :has(#motion-still:checked)) :is(.night [class^=y], .dial .glyph) { animation: none !important; }
+:root:is(.motion-still, :has(#motion-still:checked)) .night { clip-path: none; opacity: var(--night-fade); transition: opacity 0.5s, visibility 0.5s; }
 
 .art, .meadow { container-type: inline-size; display: grid; }
 .art { margin: 1.25rem 0 0; }
@@ -111,8 +148,8 @@ html.dawn :is(body, body *) { transition: color 0.3s 1.5s, border-color 0.3s 1.5
 .art .za { color: #e0904a; } .art .zv { color: #9a7fd6; }
 /* the fireflies blink three times once it is night, then rest */
 @media (prefers-reduced-motion: no-preference) {
-  @media (prefers-color-scheme: dark) { :root:not(.flipped, :has(#flip:checked)) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
-  @media (prefers-color-scheme: light) { :root:is(.flipped, :has(#flip:checked)) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
+  @media (prefers-color-scheme: dark) { :root:not(.look-day, :has(#look-day:checked)) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
+  :root:is(.look-night, :has(#look-night:checked)) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; }
   .night .y1 { --wait: 1.7s; } .night .y2 { --wait: 2.5s; }
   .art.js .night .y0 { --wait: 2.6s; } .art.js .night .y1 { --wait: 3.4s; } .art.js .night .y2 { --wait: 4.2s; }
 }
@@ -143,7 +180,7 @@ footer p { margin: 0.4rem 0; max-width: 60ch; }
    generic "monospace" is left out on purpose: browsers fill Arabic in it with Courier New. */
 :lang(ar) body { font-family: var(--latin), "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif; font-size: 1.06rem; line-height: 1.85; }
 :lang(ar) :is(h1, h2, .post h3) { font-family: Doto, Departure, "Reem Kufi", system-ui, sans-serif; font-weight: 700; line-height: 1.3; letter-spacing: 0; }
-:lang(ar) nav, :lang(ar) .flip { font-family: Plex, "Reem Kufi", system-ui, sans-serif; }
+:lang(ar) nav, :lang(ar) .dial { font-family: Plex, "Reem Kufi", system-ui, sans-serif; }
 :lang(ar) h1 { font-size: clamp(2.4rem, 1.6rem + 4vw, 4.2rem); }
 
 /* Writing: the list on the home page and on /blog/ */
@@ -194,6 +231,8 @@ footer p { margin: 0.4rem 0; max-width: 60ch; }
 .anim .pause:has(:checked) span::before { content: "[play]"; }
 .anim .pause:has(:focus-visible) { outline: 2px solid var(--link); }
 .anim:has(.pause :checked) pre { animation-play-state: paused; }
+:root:is(.motion-still, :has(#motion-still:checked)) .anim pre { animation: none; transform: translateY(calc((1 - 1 / var(--n)) * -100%)); }
+:root:is(.motion-still, :has(#motion-still:checked)) .anim .pause { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .anim pre { animation: none; transform: translateY(calc((1 - 1 / var(--n)) * -100%)); }
   .anim .pause { display: none; }
