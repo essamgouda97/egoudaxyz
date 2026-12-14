@@ -79,13 +79,13 @@ nav { font-size: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-
 nav ul { display: flex; flex-wrap: wrap; gap: 0; list-style: none; margin: 0; padding: 0; }
 nav a, .flip { display: inline-block; padding: 0.7rem 0.3rem; }
 nav li:first-child a { padding-left: 0; }
-.flip { padding-right: 0; }
+.flip { margin-right: -0.3rem; }
 
 .flip { cursor: pointer; color: var(--soft); white-space: nowrap; }
 .flip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 .flip::before { content: "[ ] "; white-space: pre; }
 .flip:has(:checked)::before { content: "[x] "; }
-.flip:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: -2px; }
+.flip:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 0; }
 .flip .to-day { display: none; }
 @media (prefers-color-scheme: dark) { .flip .to-night { display: none; } .flip .to-day { display: inline; } }
 
@@ -105,16 +105,19 @@ pre i { font-style: normal; }
   .night { clip-path: none; opacity: var(--night-fade); transition: opacity 0.5s, visibility 0.5s; }
 }
 .art.js .day, .art.js .night { transition: none; }
-.live { visibility: hidden; background: #ecefe3; color: #6c8c66; transition: color 2.6s; }
-.live.to-night { background: #121a33; color: #8c93b4; }
-/* the sky behind the letters goes through dusk (amber, then violet) or dawn (violet, then rose) */
-.art.playing .live { animation: dawn 2.6s linear both; }
-.art.playing .live.to-night { animation-name: dusk; }
-@keyframes dusk { 0% { background: #ecefe3; } 30% { background: #e9c39a; } 58% { background: #4a3f6b; } 100% { background: #121a33; } }
-@keyframes dawn { 0% { background: #121a33; } 42% { background: #4a3f6b; } 70% { background: #edc0a4; } 100% { background: #ecefe3; } }
-html:has(.art.js) :is(body, body *) { transition-duration: 2s; }
+.live { visibility: hidden; color: #6c8c66; transition: color 2.6s; }
+.live.to-night { color: #8c93b4; }
 .art.playing .live { visibility: visible; }
 .art.playing .day, .art.playing .night { visibility: hidden; }
+/* While the scene plays the whole page shares one sky: the body goes through dusk (amber, then
+   violet) or dawn (violet, then rose) behind the see-through picture, and the text turns light
+   or dark at the moment the sky does. sky.js sets the class and where to start. */
+html.dusk body { animation: dusk 2.6s linear var(--sky-start, 0s) both; }
+html.dawn body { animation: dawn 2.6s linear var(--sky-start, 0s) both; }
+@keyframes dusk { 0% { background: #ecefe3; } 30% { background: #e9c39a; } 58% { background: #4a3f6b; } 100% { background: #121a33; } }
+@keyframes dawn { 0% { background: #121a33; } 42% { background: #4a3f6b; } 70% { background: #edc0a4; } 100% { background: #ecefe3; } }
+html.dusk :is(body, body *) { transition: color 0.3s 1.2s, border-color 0.3s 1.2s, outline-color 0.3s 1.2s; }
+html.dawn :is(body, body *) { transition: color 0.3s 1.5s, border-color 0.3s 1.5s, outline-color 0.3s 1.5s; }
 .art .s { color: #c47a0c; } .art .f { color: #a3b394; } .art .m { color: #6c8c66; }
 .art .n, .art .p { color: #2f5a3a; } .art .h { color: #1f3529; font-weight: 700; }
 .art .o { color: #ece7cf; } .art .t { color: #aab1d6; } .art .w { color: #26325a; }

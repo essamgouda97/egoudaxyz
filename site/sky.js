@@ -3,11 +3,13 @@
 // The page works without this file: CSS already swaps the two pictures with a short wipe.
 // When it loads, switching instead plays a small scene. Going to night, the sun sinks behind
 // the ridges, dusk sweeps down the sky as a band of scrambling letters (violet above, amber at
-// the horizon), the moon rises, the stars come out one by one, then the fireflies, and the
-// cabin lamp switches on last. Going to day plays the same scene backwards as a sunrise.
+// the horizon) while the whole page's background goes amber, then violet, the moon rises, the
+// stars come out one by one, then the fireflies, and the cabin lamp switches on last. Going to
+// day plays the same scene backwards as a sunrise.
 // Switching again midway turns it round from wherever it is. Nothing runs before or after.
 // With reduced motion the CSS crossfade stays and this does nothing.
 
+const root = document.documentElement;
 const art = document.querySelector('.art');
 const flip = document.getElementById('flip');
 const prefersDark = matchMedia('(prefers-color-scheme: dark)');
@@ -134,7 +136,7 @@ function tick(now) {
     live.innerHTML = render(scene(toNight ? progress : 1 - progress));
   }
   if (progress < 1) raf = requestAnimationFrame(tick);
-  else { raf = 0; art.classList.remove('playing'); }
+  else { raf = 0; art.classList.remove('playing'); root.classList.remove('dusk', 'dawn'); }
 }
 
 function change() {
@@ -144,7 +146,10 @@ function change() {
   toNight = target;
   started = performance.now();
   live.classList.toggle('to-night', toNight);
-  live.style.animationDelay = `${-from * DURATION}ms`;   // the sky colour picks up where it was
+  // the whole page's sky (html.dusk / html.dawn in the CSS) picks up where it was
+  root.classList.remove('dusk', 'dawn');
+  root.style.setProperty('--sky-start', `${-from * DURATION}ms`);
+  root.classList.add(toNight ? 'dusk' : 'dawn');
   art.classList.add('playing');
   if (!raf) raf = requestAnimationFrame(tick);
 }
