@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
-  <title>Writing · Essam Gouda</title>
+  <title>Blogs · Essam Gouda</title>
   <subtitle>Notes on what I build and why, in English and Arabic.</subtitle>
   <link rel="alternate" href="https://egouda.xyz/blog/"/>
   <link rel="self" href="https://egouda.xyz/blog/feed.xml"/>

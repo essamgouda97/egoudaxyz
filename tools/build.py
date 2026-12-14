@@ -61,13 +61,13 @@ WORDS = {
         'description': 'Essam Gouda is an ML engineer in Canada who builds whole systems, from the server in '
                        'his house to the app on your phone. Everything he has built, and what he writes about it.',
         'og_description': "ML engineer. Everything I've built, grown from one machine in my house.",
-        'menu': 'Main', 'home': '[home]', 'writing': '[writing]', 'resume': '[resume]',
+        'menu': 'Main', 'home': '[home]', 'writing': '[blogs]', 'resume': '[resume]',
         'switch': '[عربي]', 'night': 'night', 'day': 'day',
         'day_art': 'Drawing in letters: the sun over three ridges of pine forest, with a small hut on the nearest hill.',
         'night_art': 'Drawing in letters: a crescent moon over a meadow, pine trees, fireflies and a small cabin with a lit window.',
-        'writing_title': 'Writing', 'writing_note': 'Notes on what I build and why.',
-        'all_writing': '[all writing]', 'back': '← all writing',
-        'blog_title': 'Writing', 'blog_intro': 'Notes on what I build and why, in English and Arabic.',
+        'writing_title': 'Blogs', 'writing_note': 'Notes on what I build and why.',
+        'all_writing': '[all blogs]', 'back': '← all blogs',
+        'blog_title': 'Blogs', 'blog_intro': 'Notes on what I build and why, in English and Arabic.',
         'feed': 'Follow with any feed reader: [feed]', 'no_posts': 'Nothing here yet.',
         'only_other': 'in Arabic', 'updated': 'updated', 'minutes': '{} min read',
         'share': '[share]', 'copied': '[link copied]', 'read_other': '[اقرأها بالعربي]',
@@ -79,13 +79,13 @@ WORDS = {
         'description': 'عصام جودة مهندس ML في كندا، بيبني أنظمة كاملة، من الـserver اللي في بيته لحد الـapp '
                        'اللي على موبايلك. كل حاجة بناها، واللي بيكتبه عنها.',
         'og_description': 'مهندس ML. كل حاجة بنيتها، طالعة من جهاز واحد في بيتي.',
-        'menu': 'الرئيسية', 'home': '[الرئيسية]', 'writing': '[كتابات]', 'resume': '[السيرة]',
+        'menu': 'الرئيسية', 'home': '[الرئيسية]', 'writing': '[تدوينات]', 'resume': '[السيرة]',
         'switch': '[english]', 'night': 'ليل', 'day': 'نهار',
         'day_art': 'رسمة بالحروف: الشمس فوق تلات صفوف من غابات الصنوبر، وكوخ صغير على أقرب تل.',
         'night_art': 'رسمة بالحروف: هلال فوق مرج، شجر صنوبر، يراعات، وكوخ صغير شباكه منور.',
-        'writing_title': 'كتابات', 'writing_note': 'عن الحاجات اللي ببنيها وليه.',
-        'all_writing': '[كل الكتابات]', 'back': '→ كل الكتابات',
-        'blog_title': 'كتابات', 'blog_intro': 'عن الحاجات اللي ببنيها وليه، بالعربي والإنجليزي.',
+        'writing_title': 'تدوينات', 'writing_note': 'عن الحاجات اللي ببنيها وليه.',
+        'all_writing': '[كل التدوينات]', 'back': '→ كل التدوينات',
+        'blog_title': 'تدوينات', 'blog_intro': 'عن الحاجات اللي ببنيها وليه، بالعربي والإنجليزي.',
         'feed': 'تابع من أي feed reader: [feed]', 'no_posts': 'لسه مفيش حاجة هنا.',
         'only_other': 'بالإنجليزي', 'updated': 'اتحدثت', 'minutes': '{} دقايق قراءة',
         'share': '[شارك]', 'copied': '[اتنسخ اللينك]', 'read_other': '[read it in English]',
@@ -147,6 +147,29 @@ def stylesheet(lang):
 
 # ---------------------------------------------------------------- the frame of every page
 
+# Remembers the visitor's own choices on this device (localStorage, nothing sent anywhere):
+# - language: picking the other language with its switch link makes later visits open pages in
+#   that language when a version exists;
+# - day/night: a look that differs from the device's own setting is kept on every page, and
+#   flipping back to the device's setting forgets it.
+# It runs in <head> so the right page and look show from the first paint. The served CSP allows
+# exactly this script by its hash: change it here and the hash in home-server's
+# services/egouda-site/nginx.conf together (build.py checks PREFS_SHA256 and prints the new one).
+PREFS = ("(()=>{try{const s=localStorage,d=document.documentElement,l=s.getItem('lang'),"
+         "a=l&&l!==d.lang&&document.querySelector('link[rel=alternate][hreflang=\"'+l+'\"]');"
+         "if(a){location.replace(new URL(a.href).pathname);return}"
+         "const dark=matchMedia('(prefers-color-scheme: dark)').matches,look=s.getItem('look'),"
+         "flipped=look&&(look==='night')!==dark;if(flipped)d.classList.add('flipped');"
+         "document.addEventListener('readystatechange',()=>{const f=document.getElementById('flip');"
+         "if(f&&flipped&&!f.checked)f.checked=true;d.classList.remove('flipped')},{once:true});"
+         "document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('a[data-lang]');"
+         "if(t)s.setItem('lang',t.dataset.lang)});"
+         "document.addEventListener('change',e=>{if(e.target.id!=='flip')return;"
+         "const dark=matchMedia('(prefers-color-scheme: dark)').matches;"
+         "e.target.checked?s.setItem('look',dark?'day':'night'):s.removeItem('look')})}catch(e){}})()")
+PREFS_SHA256 = 'HCjaYb5YBZNOKK9dSLlnDSJoQ/iYOxM7thfdgLZMnGw='
+
+
 def page(lang, *, path, title, description, body, alternate=None, og_type='website', image=None,
          image_alt='', og_description=None, noindex=False, scripts=(), jsonld=None, published=None, modified=None):
     w = WORDS[lang]
@@ -193,7 +216,7 @@ def page(lang, *, path, title, description, body, alternate=None, og_type='websi
         head.append('<script type="application/ld+json">\n'
                     + json.dumps(jsonld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '\n</script>')
     head += ['<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
-             f'<style>\n{stylesheet(lang)}</style>', '</head>', '<body>', '<div class="wrap">']
+             f'<script>{PREFS}</script>', f'<style>\n{stylesheet(lang)}</style>', '</head>', '<body>', '<div class="wrap">']
     is_home = path == home_path(lang)
     links = ([('writing', blog_path(lang)), ('resume', '/resume/')] if is_home
              else [('home', home_path(lang)), ('writing', blog_path(lang))])
@@ -201,7 +224,7 @@ def page(lang, *, path, title, description, body, alternate=None, og_type='websi
     nav += [f'    <li><a href="{href}"{" aria-current=\"page\"" if href == path else ""}>{esc(w[key])}</a></li>'
             for key, href in links]
     nav += ['  </ul>', '  <div class="end">',
-            f'    <a href="{switch_to}" hreflang="{other}" lang="{other}">{esc(w["switch"])}</a>',
+            f'    <a href="{switch_to}" hreflang="{other}" lang="{other}" data-lang="{other}">{esc(w["switch"])}</a>',
             f'    <label class="flip"><input type="checkbox" id="flip"><span class="to-night">{esc(w["night"])}</span>'
             f'<span class="to-day">{esc(w["day"])}</span></label>',
             '  </div>', '</nav>']
@@ -257,7 +280,7 @@ def home(lang, site, posts):
                   '<ul class="projects">'] + [project_html(p, lang) for p in group['projects']] + ['</ul>']
     listed = [p for p in posts if p['listed']]
     if listed:
-        parts += ['', f'<h2 id="writing">{esc(w["writing_title"])}</h2>', f'<p class="note">{esc(w["writing_note"])}</p>',
+        parts += ['', f'<h2 id="blogs">{esc(w["writing_title"])}</h2>', f'<p class="note">{esc(w["writing_note"])}</p>',
                   post_list(lang, listed, 5),
                   f'<p class="feed"><a href="{blog_path(lang)}">{esc(w["all_writing"])}</a></p>']
     parts.append('</main>')
@@ -345,7 +368,7 @@ def post_page(post, lang):
     byline.append(f'<a class="share" href="{mail}" data-url="{url}" data-title="{esc(v["title"])}" '
                   f'data-copied="{esc(w["copied"])}">{esc(w["share"])}</a>')
     if alternate:
-        byline.append(f'<a href="{alternate}" hreflang="{other}" lang="{other}">{esc(w["read_other"])}</a>')
+        byline.append(f'<a href="{alternate}" hreflang="{other}" lang="{other}" data-lang="{other}">{esc(w["read_other"])}</a>')
     article = '\n'.join([
         '<main class="post">',
         f'<a class="back" href="{blog_path(lang)}">{esc(w["back"])}</a>',
@@ -521,6 +544,10 @@ def write(path, text, written):
 
 def main():
     global DAY, NIGHT, MEADOW, MEADOW_RAW
+    served = base64.b64encode(hashlib.sha256(PREFS.encode()).digest()).decode()
+    if served != PREFS_SHA256:
+        raise SystemExit(f"PREFS changed: set PREFS_SHA256 = 'HCjaYb5YBZNOKK9dSLlnDSJoQ/iYOxM7thfdgLZMnGw=' here and 'sha256-{served}' in "
+                         "the script-src of home-server's services/egouda-site/nginx.conf")
     DAY, NIGHT, MEADOW_RAW = scenes.day(), scenes.night(), scenes.meadow()
     MEADOW = MEADOW_RAW
     site = json.loads((SRC / 'site.json').read_text(encoding='utf-8'))

@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/">
 <link rel="alternate" hreflang="en" href="https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/">
 <link rel="alternate" hreflang="ar" href="https://egouda.xyz/ar/blog/mizan-masr-a-data-visual-layer/">
-<link rel="alternate" type="application/atom+xml" title="Writing · Essam Gouda" href="/blog/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Blogs · Essam Gouda" href="/blog/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Mizan: AI data visual layer">
 <meta property="og:description" content="A civic transparency site for Egypt’s economy — budget, debt, prices, the pound, the law — run by AI agents that cite every number and check each other.">
@@ -30,10 +30,12 @@
 {"@context":"https://schema.org","@type":"BlogPosting","headline":"Mizan: AI data visual layer","description":"A civic transparency site for Egypt’s economy — budget, debt, prices, the pound, the law — run by AI agents that cite every number and check each other.","inLanguage":"en","url":"https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/","image":"https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/card.png","datePublished":"2026-04-06","dateModified":"2026-12-13","author":{"@type":"Person","name":"Essam Gouda","url":"https://egouda.xyz/"}}
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>(()=>{try{const s=localStorage,d=document.documentElement,l=s.getItem('lang'),a=l&&l!==d.lang&&document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){location.replace(new URL(a.href).pathname);return}const dark=matchMedia('(prefers-color-scheme: dark)').matches,look=s.getItem('look'),flipped=look&&(look==='night')!==dark;if(flipped)d.classList.add('flipped');document.addEventListener('readystatechange',()=>{const f=document.getElementById('flip');if(f&&flipped&&!f.checked)f.checked=true;d.classList.remove('flipped')},{once:true});document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('a[data-lang]');if(t)s.setItem('lang',t.dataset.lang)});document.addEventListener('change',e=>{if(e.target.id!=='flip')return;const dark=matchMedia('(prefers-color-scheme: dark)').matches;e.target.checked?s.setItem('look',dark?'day':'night'):s.removeItem('look')})}catch(e){}})()</script>
 <style>
 /* Two looks, one page. By day: a field almanac (Doto + IBM Plex Mono). By night: a meadow
    under the moon (Departure Mono, which also draws both pictures). The visitor's system setting picks one; the [ ] box in the
-   top bar swaps to the other for this visit. No script: the box is a checkbox read by :has().
+   top bar swaps to the other. The box is a checkbox read by :has(); a small script in <head>
+   remembers the choice and sets .flipped on <html> until the box is restored (PREFS in build.py).
    tools/build.py inlines this file into every page and embeds Doto, Plex and Departure, so a page
    is one request and the first layout already has its fonts. Arabic pages read right to left; use
    logical properties (inline-start/end) so one stylesheet serves both. */
@@ -66,7 +68,7 @@
     --head: 400 1em/1 Departure, ui-monospace, monospace;
     --night-clip: inset(0); --night-fade: 1; --night-seen: visible; --day-seen: hidden;
   }
-  :root:has(#flip:checked) {
+  :root:is(.flipped, :has(#flip:checked)) {
     color-scheme: light;
     --latin: Plex; --font: Plex, ui-monospace, Menlo, Consolas, monospace;
     --head: 900 1em/0.9 Doto, ui-monospace, monospace;
@@ -74,7 +76,7 @@
   }
 }
 @media (prefers-color-scheme: light) {
-  :root:has(#flip:checked) {
+  :root:is(.flipped, :has(#flip:checked)) {
     color-scheme: dark;
     --latin: Departure; --font: Departure, ui-monospace, Menlo, Consolas, monospace;
     --head: 400 1em/1 Departure, ui-monospace, monospace;
@@ -100,7 +102,7 @@ nav .end { display: flex; align-items: center; }
 .flip { cursor: pointer; color: var(--soft); white-space: nowrap; }
 .flip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 .flip::before { content: "[ ] "; white-space: pre; }
-.flip:has(:checked)::before { content: "[x] "; }
+.flipped .flip::before, .flip:has(:checked)::before { content: "[x] "; }
 .flip:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 0; }
 .flip .to-day { display: none; }
 @media (prefers-color-scheme: dark) { .flip .to-night { display: none; } .flip .to-day { display: inline; } }
@@ -143,8 +145,8 @@ html.dawn :is(body, body *) { transition: color 0.3s 1.5s, border-color 0.3s 1.5
 .art .za { color: #e0904a; } .art .zv { color: #9a7fd6; }
 /* the fireflies blink three times once it is night, then rest */
 @media (prefers-reduced-motion: no-preference) {
-  @media (prefers-color-scheme: dark) { :root:not(:has(#flip:checked)) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
-  @media (prefers-color-scheme: light) { :root:has(#flip:checked) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
+  @media (prefers-color-scheme: dark) { :root:not(.flipped, :has(#flip:checked)) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
+  @media (prefers-color-scheme: light) { :root:is(.flipped, :has(#flip:checked)) .night [class^=y] { animation: blink 2.4s ease-in-out var(--wait, 0.9s) 3 backwards; } }
   .night .y1 { --wait: 1.7s; } .night .y2 { --wait: 2.5s; }
   .art.js .night .y0 { --wait: 2.6s; } .art.js .night .y1 { --wait: 3.4s; } .art.js .night .y2 { --wait: 4.2s; }
 }
@@ -226,19 +228,19 @@ footer p { margin: 0.4rem 0; max-width: 60ch; }
 <nav aria-label="Main">
   <ul>
     <li><a href="/">[home]</a></li>
-    <li><a href="/blog/">[writing]</a></li>
+    <li><a href="/blog/">[blogs]</a></li>
   </ul>
   <div class="end">
-    <a href="/ar/blog/mizan-masr-a-data-visual-layer/" hreflang="ar" lang="ar">[عربي]</a>
+    <a href="/ar/blog/mizan-masr-a-data-visual-layer/" hreflang="ar" lang="ar" data-lang="ar">[عربي]</a>
     <label class="flip"><input type="checkbox" id="flip"><span class="to-night">night</span><span class="to-day">day</span></label>
   </div>
 </nav>
 
 <main class="post">
-<a class="back" href="/blog/">← all writing</a>
+<a class="back" href="/blog/">← all blogs</a>
 <article>
 <h1>Mizan: AI data visual layer</h1>
-<p class="byline"><time datetime="2026-04-06">6 April 2026</time> <span>updated <time datetime="2026-12-13">13 December 2026</time></span> <span>6 min read</span> <a class="share" href="mailto:?subject=Mizan%3A%20AI%20data%20visual%20layer&amp;body=https%3A%2F%2Fegouda.xyz%2Fblog%2Fmizan-masr-a-data-visual-layer%2F" data-url="https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/" data-title="Mizan: AI data visual layer" data-copied="[link copied]">[share]</a> <a href="/ar/blog/mizan-masr-a-data-visual-layer/" hreflang="ar" lang="ar">[اقرأها بالعربي]</a></p>
+<p class="byline"><time datetime="2026-04-06">6 April 2026</time> <span>updated <time datetime="2026-12-13">13 December 2026</time></span> <span>6 min read</span> <a class="share" href="mailto:?subject=Mizan%3A%20AI%20data%20visual%20layer&amp;body=https%3A%2F%2Fegouda.xyz%2Fblog%2Fmizan-masr-a-data-visual-layer%2F" data-url="https://egouda.xyz/blog/mizan-masr-a-data-visual-layer/" data-title="Mizan: AI data visual layer" data-copied="[link copied]">[share]</a> <a href="/ar/blog/mizan-masr-a-data-visual-layer/" hreflang="ar" lang="ar" data-lang="ar">[اقرأها بالعربي]</a></p>
 <div class="body">
 <blockquote><p lang="ar" dir="rtl">الإِسْنَادُ مِنَ الدِّينِ، وَلَوْلَا الإِسْنَادُ لَقَالَ مَنْ شَاءَ مَا شَاءَ</p>
 <p lang="ar" dir="rtl">— عبد الله بن المبارك (ت. 181 هـ / 797 م)</p></blockquote>
