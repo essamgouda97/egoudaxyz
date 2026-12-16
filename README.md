@@ -53,6 +53,10 @@ python3 -m http.server 8765 --directory site
 
 Then open http://127.0.0.1:8765/.
 
+`site/.well-known/appspecific/com.tesla.3p.public-key.pem` is not a page: it is the public half
+of the key Home Assistant signs car commands with. Tesla reads it from this domain, so removing
+or changing it breaks the car link. The private half never leaves the home server.
+
 ## Deploy
 
 `main` is production. The home server serves `site/` from a checkout of this repository
